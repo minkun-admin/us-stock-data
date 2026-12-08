@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [images/queries.json, images/fetch_images.py, .github/workflows/images.yml]
+    paths: [images/queries.json, images/queries2.json, images/fetch_images.py, .github/workflows/images.yml]
 
 permissions:
   contents: write
@@ -22,8 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 사진 후보 받기
-        run: python images/fetch_images.py
+      - name: 사진 후보 받기(다시 찾기)
+        run: QFILE=images/queries2.json OUT=images/candidates2.json SUF=r PER_KEY=8 python images/fetch_images.py
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"

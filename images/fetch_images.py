@@ -8,7 +8,7 @@ import json, os, re, time, urllib.parse, urllib.request
 UA = {"User-Agent": "us-stock-data-bot/1.0 (https://github.com/minkun-admin/us-stock-data; personal dashboard)"}
 API = "https://commons.wikimedia.org/w/api.php"
 OK = re.compile(r"^(public domain|pd|cc0|cc[- ]by(-sa)?[- ]?\d|cc[- ]by(-sa)?$)", re.I)
-PER_KEY = 6
+PER_KEY = int(os.environ.get("PER_KEY", "6"))
 
 
 def get(url):
@@ -39,7 +39,10 @@ def search(q, n=10):
     return out
 
 
-Q = json.load(open("images/queries.json", encoding="utf-8"))
+QF = os.environ.get("QFILE", "images/queries.json")
+OUT = os.environ.get("OUT", "images/candidates.json")
+SUF = os.environ.get("SUF", "")
+Q = json.load(open(QF, encoding="utf-8"))
 os.makedirs("images/cand", exist_ok=True)
 cand = {}
 for key, qs in Q.items():
@@ -58,7 +61,7 @@ for key, qs in Q.items():
             break
         time.sleep(0.5)
     for n, c in enumerate(got):
-        fn = f"images/cand/{key.replace(':', '_')}_{n}.jpg"
+        fn = f"images/cand/{key.replace(':', '_')}_{SUF}{n}.jpg"
         try:
             open(fn, "wb").write(get(c["thumb"]))
             c["file"] = fn
@@ -67,4 +70,4 @@ for key, qs in Q.items():
         time.sleep(0.3)
     cand[key] = [c for c in got if c.get("file")]
     print(key, len(cand[key]))
-json.dump(cand, open("images/candidates.json", "w"), ensure_ascii=False, indent=1)
+json.dump(cand, open(OUT, "w"), ensure_ascii=False, indent=1)

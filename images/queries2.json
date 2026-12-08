@@ -1,0 +1,47 @@
+{
+ "semi:2": [
+  "semiconductor fab cleanroom",
+  "cleanroom wafer fab",
+  "semiconductor manufacturing plant"
+ ],
+ "semi_eq:1": [
+  "lithography machine semiconductor",
+  "semiconductor manufacturing equipment",
+  "wafer processing equipment"
+ ],
+ "semi_eq:4": [
+  "photoresist",
+  "silicon wafers box",
+  "wafer spin coating"
+ ],
+ "substrate:3": [
+  "glass core substrate",
+  "glass wafer substrate",
+  "through glass via"
+ ],
+ "battery:3": [
+  "graphite anode battery",
+  "battery separator film",
+  "lithium battery anode"
+ ],
+ "nuclear:2": [
+  "steam generator nuclear",
+  "gate valve",
+  "nuclear power plant piping"
+ ],
+ "ship:3": [
+  "LNG carrier cargo tank",
+  "pipe flange",
+  "pipe fitting elbow"
+ ],
+ "construction:2": [
+  "oil refinery",
+  "petrochemical plant",
+  "chemical plant construction"
+ ],
+ "hydrogen:1": [
+  "fuel cell power plant",
+  "stationary fuel cell",
+  "PEM fuel cell stack"
+ ]
+}
