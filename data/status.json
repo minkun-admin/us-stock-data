@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:51:38Z",
+ "updated": "2026-12-08T04:31:26Z",
  "fails": [],
  "sources": {
   "SMH": "from_yahoo",
@@ -84,6 +84,8 @@
   "EVMN": "from_yahoo",
   "IMVT": "from_yahoo",
   "CMPX": "from_yahoo",
+  "^GSPC": "from_yahoo",
+  "^IXIC": "from_yahoo",
   "BTC-USD": "from_yahoo"
  }
 }
