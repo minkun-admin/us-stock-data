@@ -1,0 +1,208 @@
+{
+ "years": 5,
+ "sets": {
+  "etf": [
+   {
+    "id": "us_SMH",
+    "title": "반도체 · SMH",
+    "stocks": [
+     {
+      "code": "SMH",
+      "name": "SMH 반도체"
+     }
+    ]
+   },
+   {
+    "id": "us_BOTZ",
+    "title": "로봇 · BOTZ",
+    "stocks": [
+     {
+      "code": "BOTZ",
+      "name": "BOTZ 로봇"
+     }
+    ]
+   },
+   {
+    "id": "us_SKYY",
+    "title": "클라우드 · SKYY",
+    "stocks": [
+     {
+      "code": "SKYY",
+      "name": "SKYY 클라우드"
+     }
+    ]
+   },
+   {
+    "id": "us_CIBR",
+    "title": "사이버보안 · CIBR",
+    "stocks": [
+     {
+      "code": "CIBR",
+      "name": "CIBR 사이버보안"
+     }
+    ]
+   },
+   {
+    "id": "us_IDRV",
+    "title": "전기차·자율주행 · IDRV",
+    "stocks": [
+     {
+      "code": "IDRV",
+      "name": "IDRV 전기차·자율주행"
+     }
+    ]
+   },
+   {
+    "id": "us_ARKX",
+    "title": "우주항공 · ARKX",
+    "stocks": [
+     {
+      "code": "ARKX",
+      "name": "ARKX 우주항공"
+     }
+    ]
+   },
+   {
+    "id": "us_XLU",
+    "title": "전력인프라 · XLU",
+    "stocks": [
+     {
+      "code": "XLU",
+      "name": "XLU 전력인프라"
+     }
+    ]
+   },
+   {
+    "id": "us_URA",
+    "title": "우라늄·원자력 · URA",
+    "stocks": [
+     {
+      "code": "URA",
+      "name": "URA 우라늄·원자력"
+     }
+    ]
+   },
+   {
+    "id": "us_TAN",
+    "title": "태양광 · TAN",
+    "stocks": [
+     {
+      "code": "TAN",
+      "name": "TAN 태양광"
+     }
+    ]
+   },
+   {
+    "id": "us_HYDR",
+    "title": "수소 · HYDR",
+    "stocks": [
+     {
+      "code": "HYDR",
+      "name": "HYDR 수소"
+     }
+    ]
+   },
+   {
+    "id": "us_LIT",
+    "title": "리튬 · LIT",
+    "stocks": [
+     {
+      "code": "LIT",
+      "name": "LIT 리튬"
+     }
+    ]
+   },
+   {
+    "id": "us_XBI",
+    "title": "바이오 · XBI",
+    "stocks": [
+     {
+      "code": "XBI",
+      "name": "XBI 바이오"
+     }
+    ]
+   },
+   {
+    "id": "us_XLV",
+    "title": "헬스케어 · XLV",
+    "stocks": [
+     {
+      "code": "XLV",
+      "name": "XLV 헬스케어"
+     }
+    ]
+   },
+   {
+    "id": "us_XLF",
+    "title": "금융 · XLF",
+    "stocks": [
+     {
+      "code": "XLF",
+      "name": "XLF 금융"
+     }
+    ]
+   },
+   {
+    "id": "us_XLP",
+    "title": "필수소비재 · XLP",
+    "stocks": [
+     {
+      "code": "XLP",
+      "name": "XLP 필수소비재"
+     }
+    ]
+   },
+   {
+    "id": "us_XLB",
+    "title": "소재 · XLB",
+    "stocks": [
+     {
+      "code": "XLB",
+      "name": "XLB 소재"
+     }
+    ]
+   },
+   {
+    "id": "us_XLI",
+    "title": "산업재 · XLI",
+    "stocks": [
+     {
+      "code": "XLI",
+      "name": "XLI 산업재"
+     }
+    ]
+   },
+   {
+    "id": "us_XLE",
+    "title": "에너지 · XLE",
+    "stocks": [
+     {
+      "code": "XLE",
+      "name": "XLE 에너지"
+     }
+    ]
+   },
+   {
+    "id": "us_VNQ",
+    "title": "부동산 · VNQ",
+    "stocks": [
+     {
+      "code": "VNQ",
+      "name": "VNQ 부동산"
+     }
+    ]
+   },
+   {
+    "id": "us_PPA",
+    "title": "방산·항공우주 · PPA",
+    "stocks": [
+     {
+      "code": "PPA",
+      "name": "PPA 방산·항공우주"
+     }
+    ]
+   }
+  ],
+  "stock": []
+ }
+}

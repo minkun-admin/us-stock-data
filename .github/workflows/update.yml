@@ -1,0 +1,38 @@
+name: 미국 시세 갱신
+
+on:
+  schedule:
+    # 화~토 06:17 한국시간(UTC 21:17, 미국 장 마감 뒤)
+    - cron: "17 21 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tickers.json, fetch.py, .github/workflows/update.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 시세 받기
+        run: python fetch.py
+      - name: 바뀐 데이터 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "시세 갱신 $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
