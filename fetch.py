@@ -11,6 +11,7 @@ import csv, datetime, io, json, os, time, urllib.request
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 CFG = json.load(open("tickers.json", encoding="utf-8"))
 YEARS = CFG.get("years", 5)
+DEBUG = {}
 START = (datetime.date.today() - datetime.timedelta(days=int(YEARS * 365.25) + 10)).isoformat()
 
 
@@ -32,6 +33,11 @@ def yahoo_rows(t, rng):
     if out is None:
         raise err
     off = out["meta"].get("gmtoffset", 0)
+    m = out["meta"]
+    DEBUG.setdefault(t, {})[rng] = {"n": len(out.get("timestamp") or []), "last_ts": (out.get("timestamp") or [None])[-3:],
+                                    "last_close": out["indicators"]["quote"][0]["close"][-3:],
+                                    "rmt": m.get("regularMarketTime"), "rmp": m.get("regularMarketPrice"),
+                                    "range": m.get("range"), "tp": m.get("currentTradingPeriod")}
     q = out["indicators"]["quote"][0]
     rows = []
     for i, ts in enumerate(out.get("timestamp") or []):
@@ -125,5 +131,6 @@ for set_id, groups in CFG["sets"].items():
     json.dump(prices, open(f"data/{set_id}_prices.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(quotes, open(f"data/{set_id}_quotes.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(set_id, "prices", len(prices), "quotes", len(quotes))
+status["debug"] = {k: DEBUG[k] for k in list(DEBUG)[:2]}
 json.dump(status, open("data/status.json", "w"), ensure_ascii=False, indent=1)
 print("fails", status["fails"])
