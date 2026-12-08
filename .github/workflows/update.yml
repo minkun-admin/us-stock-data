@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tickers.json, fetch.py, .github/workflows/update.yml]
+    paths: [tickers.json, fetch.py, flow.py, kr_flow.json, .github/workflows/update.yml]
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +27,9 @@ jobs:
           python-version: "3.12"
       - name: 시세 받기
         run: python fetch.py
+      - name: 국내 수급 받기
+        continue-on-error: true
+        run: python flow.py
       - name: 바뀐 데이터 저장
         run: |
           git config user.name "github-actions[bot]"

@@ -1,0 +1,15 @@
+{
+ "kospi_top": 20,
+ "kosdaq_top": 10,
+ "top_per_sector": 5,
+ "mine": [
+  {"code": "042700", "name": "한미반도체"},
+  {"code": "000660", "name": "SK하이닉스"},
+  {"code": "034020", "name": "두산에너빌리티"},
+  {"code": "015760", "name": "한국전력"},
+  {"code": "457550", "name": "우진엔텍"},
+  {"code": "298040", "name": "효성중공업"},
+  {"code": "010120", "name": "LS ELECTRIC"},
+  {"code": "062040", "name": "산일전기"}
+ ]
+}
