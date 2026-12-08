@@ -62,6 +62,7 @@ for mk, cnt in (("KOSPI", CFG.get("kospi_top", 20)), ("KOSDAQ", CFG.get("kosdaq_
                                   "rank": k + 1, "mcap": jo(n(s["marketValue"]))}
 for k, s in enumerate(CFG.get("mine", [])):
     targets.setdefault(s["code"], {"code": s["code"], "name": s["name"], "market": "", "set": "mine", "rank": 100 + k, "mcap": None})
+    targets[s["code"]]["mine"] = True
 
 sectors = get("https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100")["groups"]
 members = {}
