@@ -1,0 +1,218 @@
+{
+ "power:1": [
+  "high voltage power cable drum",
+  "overhead power line transmission tower"
+ ],
+ "power:2": [
+  "power transformer substation",
+  "electrical substation transformer"
+ ],
+ "power:3": [
+  "switchgear",
+  "circuit breaker switchgear panel"
+ ],
+ "power:4": [
+  "cable laying vessel",
+  "submarine power cable"
+ ],
+ "semi:1": [
+  "DRAM chips memory module",
+  "silicon wafer"
+ ],
+ "semi:2": [
+  "semiconductor fabrication plant cleanroom",
+  "wafer fab cleanroom"
+ ],
+ "semi:3": [
+  "integrated circuit die",
+  "microcontroller chip"
+ ],
+ "semi_eq:1": [
+  "chemical vapor deposition reactor",
+  "semiconductor process equipment cleanroom"
+ ],
+ "semi_eq:2": [
+  "wire bonding",
+  "flip chip"
+ ],
+ "semi_eq:3": [
+  "wafer probe station",
+  "probe card"
+ ],
+ "semi_eq:4": [
+  "photoresist",
+  "spin coater wafer"
+ ],
+ "substrate:1": [
+  "ball grid array",
+  "BGA package substrate"
+ ],
+ "substrate:2": [
+  "server motherboard",
+  "multilayer printed circuit board"
+ ],
+ "substrate:3": [
+  "glass wafer",
+  "glass substrate"
+ ],
+ "telecom:1": [
+  "cell site antennas",
+  "mobile phone base station antenna"
+ ],
+ "telecom:2": [
+  "optical fiber cable",
+  "SFP transceiver"
+ ],
+ "telecom:3": [
+  "RF power amplifier",
+  "GaN transistor"
+ ],
+ "robot:1": [
+  "humanoid robot",
+  "collaborative robot"
+ ],
+ "robot:2": [
+  "harmonic drive",
+  "servomotor"
+ ],
+ "robot:3": [
+  "industrial robot arm",
+  "industrial robots automobile factory"
+ ],
+ "battery:1": [
+  "lithium-ion battery cell",
+  "pouch cell battery"
+ ],
+ "battery:2": [
+  "lithium cobalt oxide",
+  "cathode material powder battery"
+ ],
+ "battery:3": [
+  "graphite powder",
+  "battery separator"
+ ],
+ "battery:4": [
+  "battery manufacturing",
+  "electrode coating machine"
+ ],
+ "bio:1": [
+  "bioreactor",
+  "biopharmaceutical manufacturing"
+ ],
+ "bio:2": [
+  "monoclonal antibody vial",
+  "injection vial"
+ ],
+ "bio:3": [
+  "pharmaceutical tablets",
+  "drug discovery laboratory"
+ ],
+ "bio:4": [
+  "antibody structure",
+  "antibody-drug conjugate"
+ ],
+ "nuclear:1": [
+  "reactor pressure vessel",
+  "nuclear reactor vessel"
+ ],
+ "nuclear:2": [
+  "industrial valves power plant",
+  "heat exchanger"
+ ],
+ "nuclear:3": [
+  "nuclear power plant",
+  "Kori Nuclear Power Plant"
+ ],
+ "defense:1": [
+  "K9 Thunder",
+  "K2 Black Panther"
+ ],
+ "defense:2": [
+  "surface-to-air missile launcher",
+  "military radar"
+ ],
+ "defense:3": [
+  "artillery shells",
+  "ammunition"
+ ],
+ "ship:1": [
+  "shipyard Korea",
+  "LNG carrier"
+ ],
+ "ship:2": [
+  "marine diesel engine",
+  "ship engine room"
+ ],
+ "ship:3": [
+  "LNG tank",
+  "pipe fittings"
+ ],
+ "construction:1": [
+  "tower crane construction site",
+  "apartment construction"
+ ],
+ "construction:2": [
+  "refinery construction",
+  "power plant construction"
+ ],
+ "construction:3": [
+  "cement plant",
+  "cement"
+ ],
+ "aerospace:1": [
+  "Nuri rocket",
+  "rocket launch"
+ ],
+ "aerospace:2": [
+  "satellite cleanroom",
+  "satellite assembly"
+ ],
+ "aerospace:3": [
+  "satellite ground station",
+  "parabolic antenna"
+ ],
+ "security:1": [
+  "data center server room",
+  "server racks"
+ ],
+ "security:2": [
+  "fingerprint scanner",
+  "smart card chip"
+ ],
+ "security:3": [
+  "CCTV camera",
+  "access control"
+ ],
+ "solar:1": [
+  "polycrystalline silicon",
+  "polysilicon"
+ ],
+ "solar:2": [
+  "solar panels",
+  "solar cell"
+ ],
+ "wind:1": [
+  "wind turbine tower",
+  "offshore wind monopile"
+ ],
+ "wind:2": [
+  "wind turbine nacelle",
+  "wind turbine blade"
+ ],
+ "wind:3": [
+  "offshore wind farm installation vessel",
+  "submarine cable laying"
+ ],
+ "hydrogen:1": [
+  "fuel cell power plant",
+  "fuel cell stack"
+ ],
+ "hydrogen:2": [
+  "Hyundai Nexo",
+  "hydrogen tank"
+ ],
+ "hydrogen:3": [
+  "hydrogen fueling station",
+  "hydrogen station"
+ ]
+}
