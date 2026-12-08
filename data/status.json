@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:15:32Z",
+ "updated": "2026-12-08T02:21:52Z",
  "fails": [],
  "sources": {
   "SMH": "from_yahoo",
@@ -21,6 +21,8 @@
   "XLI": "from_yahoo",
   "XLE": "from_yahoo",
   "VNQ": "from_yahoo",
-  "PPA": "from_yahoo"
+  "PPA": "from_yahoo",
+  "IBB": "from_yahoo",
+  "BTC-USD": "from_yahoo"
  }
 }
