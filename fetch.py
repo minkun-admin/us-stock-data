@@ -95,7 +95,8 @@ def fetch(t):
 
 
 def r2(x):
-    return round(float(x), 4)
+    x = float(x)
+    return round(x, 2) if abs(x) >= 1 else round(x, 4)
 
 
 os.makedirs("data", exist_ok=True)

@@ -203,7 +203,382 @@
     ]
    }
   ],
-  "stock": []
+  "stock": [
+   {
+    "id": "us_s_semi_idx",
+    "title": "반도체 · 지수·ETF",
+    "stocks": [
+     {
+      "code": "SMH",
+      "name": "VanEck 반도체 ETF"
+     },
+     {
+      "code": "^SOX",
+      "name": "필라델피아 반도체 지수"
+     },
+     {
+      "code": "DRAM",
+      "name": "DRAM ETF"
+     }
+    ]
+   },
+   {
+    "id": "us_s_semi_design",
+    "title": "반도체 · 설계 및 파운드리",
+    "stocks": [
+     {
+      "code": "AVGO",
+      "name": "브로드컴"
+     },
+     {
+      "code": "ARM",
+      "name": "Arm"
+     },
+     {
+      "code": "TSM",
+      "name": "TSMC"
+     },
+     {
+      "code": "INTC",
+      "name": "인텔"
+     },
+     {
+      "code": "AMD",
+      "name": "AMD"
+     }
+    ]
+   },
+   {
+    "id": "us_s_semi_equip",
+    "title": "반도체 · 장비",
+    "stocks": [
+     {
+      "code": "ASML",
+      "name": "ASML"
+     },
+     {
+      "code": "AMAT",
+      "name": "어플라이드 머티어리얼즈"
+     },
+     {
+      "code": "LRCX",
+      "name": "램리서치"
+     },
+     {
+      "code": "KLAC",
+      "name": "KLA"
+     }
+    ]
+   },
+   {
+    "id": "us_s_semi_pkg",
+    "title": "반도체 · 테스트 및 패키징",
+    "stocks": [
+     {
+      "code": "AMKR",
+      "name": "앰코 테크놀로지"
+     },
+     {
+      "code": "ASX",
+      "name": "ASE"
+     }
+    ]
+   },
+   {
+    "id": "us_s_semi_mem",
+    "title": "반도체 · 메모리 및 저장장치",
+    "stocks": [
+     {
+      "code": "WDC",
+      "name": "웨스턴 디지털"
+     },
+     {
+      "code": "SKHY",
+      "name": "SK하이닉스 ADR"
+     },
+     {
+      "code": "STX",
+      "name": "씨게이트"
+     },
+     {
+      "code": "MU",
+      "name": "마이크론"
+     },
+     {
+      "code": "SNDK",
+      "name": "샌디스크"
+     }
+    ]
+   },
+   {
+    "id": "us_s_semi_power",
+    "title": "반도체 · 전력반도체",
+    "stocks": [
+     {
+      "code": "MPWR",
+      "name": "모놀리틱 파워"
+     },
+     {
+      "code": "MCHP",
+      "name": "마이크로칩"
+     },
+     {
+      "code": "ON",
+      "name": "온세미"
+     },
+     {
+      "code": "NVTS",
+      "name": "나비타스"
+     }
+    ]
+   },
+   {
+    "id": "us_s_semi_ai",
+    "title": "반도체 · AI 반도체·연결",
+    "stocks": [
+     {
+      "code": "MRVL",
+      "name": "마벨"
+     },
+     {
+      "code": "CRDO",
+      "name": "크레도"
+     },
+     {
+      "code": "ALAB",
+      "name": "아스테라 랩스"
+     },
+     {
+      "code": "CLS",
+      "name": "셀레스티카"
+     }
+    ]
+   },
+   {
+    "id": "us_s_en_nuke",
+    "title": "에너지 · 원전",
+    "stocks": [
+     {
+      "code": "OKLO",
+      "name": "오클로"
+     },
+     {
+      "code": "FRMI",
+      "name": "페르미 아메리카"
+     },
+     {
+      "code": "SMR",
+      "name": "뉴스케일 파워"
+     },
+     {
+      "code": "LEU",
+      "name": "센트러스 에너지"
+     },
+     {
+      "code": "XE",
+      "name": "X-에너지"
+     }
+    ]
+   },
+   {
+    "id": "us_s_en_uran",
+    "title": "에너지 · 우라늄",
+    "stocks": [
+     {
+      "code": "CCJ",
+      "name": "카메코"
+     },
+     {
+      "code": "URA",
+      "name": "우라늄 ETF"
+     }
+    ]
+   },
+   {
+    "id": "us_s_en_solar",
+    "title": "에너지 · 태양광",
+    "stocks": [
+     {
+      "code": "SEDG",
+      "name": "솔라엣지"
+     },
+     {
+      "code": "FSLR",
+      "name": "퍼스트 솔라"
+     },
+     {
+      "code": "ENPH",
+      "name": "인페이즈"
+     },
+     {
+      "code": "JKS",
+      "name": "징코솔라"
+     }
+    ]
+   },
+   {
+    "id": "us_s_en_power",
+    "title": "에너지 · 전력기기 및 인프라",
+    "stocks": [
+     {
+      "code": "VST",
+      "name": "비스트라"
+     },
+     {
+      "code": "CEG",
+      "name": "콘스텔레이션"
+     },
+     {
+      "code": "FLNC",
+      "name": "플루언스"
+     },
+     {
+      "code": "ETN",
+      "name": "이튼"
+     },
+     {
+      "code": "GEV",
+      "name": "GE 버노바"
+     },
+     {
+      "code": "BE",
+      "name": "블룸 에너지"
+     }
+    ]
+   },
+   {
+    "id": "us_s_en_grid",
+    "title": "에너지 · 송배전 인프라",
+    "stocks": [
+     {
+      "code": "HUBB",
+      "name": "허벨"
+     },
+     {
+      "code": "POWL",
+      "name": "파웰"
+     },
+     {
+      "code": "PWR",
+      "name": "콴타 서비스"
+     }
+    ]
+   },
+   {
+    "id": "us_s_en_lith",
+    "title": "에너지 · 리튬/소재",
+    "stocks": [
+     {
+      "code": "ALB",
+      "name": "앨버말"
+     }
+    ]
+   },
+   {
+    "id": "us_s_bio_idx",
+    "title": "바이오 · 지수·ETF",
+    "stocks": [
+     {
+      "code": "IBB",
+      "name": "나스닥 바이오 ETF"
+     },
+     {
+      "code": "XBI",
+      "name": "SPDR 바이오 ETF"
+     }
+    ]
+   },
+   {
+    "id": "us_s_bio_rna",
+    "title": "바이오 · RNA",
+    "stocks": [
+     {
+      "code": "IONS",
+      "name": "아이오니스"
+     },
+     {
+      "code": "ARWR",
+      "name": "애로우헤드"
+     },
+     {
+      "code": "WVE",
+      "name": "웨이브 라이프사이언스"
+     }
+    ]
+   },
+   {
+    "id": "us_s_bio_mash",
+    "title": "바이오 · MASH",
+    "stocks": [
+     {
+      "code": "MDGL",
+      "name": "마드리갈"
+     }
+    ]
+   },
+   {
+    "id": "us_s_bio_obes",
+    "title": "바이오 · 비만치료제",
+    "stocks": [
+     {
+      "code": "LLY",
+      "name": "일라이릴리"
+     },
+     {
+      "code": "NVO",
+      "name": "노보 노디스크"
+     },
+     {
+      "code": "GPCR",
+      "name": "스트럭처 테라퓨틱스"
+     },
+     {
+      "code": "VKTX",
+      "name": "바이킹 테라퓨틱스"
+     }
+    ]
+   },
+   {
+    "id": "us_s_bio_pharma",
+    "title": "바이오 · 제약",
+    "stocks": [
+     {
+      "code": "MRNA",
+      "name": "모더나"
+     },
+     {
+      "code": "PFE",
+      "name": "화이자"
+     },
+     {
+      "code": "JNJ",
+      "name": "존슨앤존슨"
+     },
+     {
+      "code": "MRK",
+      "name": "머크"
+     }
+    ]
+   },
+   {
+    "id": "us_s_bio_etc",
+    "title": "바이오 · 기타",
+    "stocks": [
+     {
+      "code": "EVMN",
+      "name": "에보뮨"
+     },
+     {
+      "code": "IMVT",
+      "name": "이뮤노반트"
+     },
+     {
+      "code": "CMPX",
+      "name": "컴패스 테라퓨틱스"
+     }
+    ]
+   }
+  ]
  },
  "series": {
   "ibb": {
