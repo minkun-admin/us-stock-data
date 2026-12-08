@@ -19,11 +19,11 @@ def get(url):
     return urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
 
 
-def from_yahoo(t):
+def yahoo_rows(t, rng):
     out = None
     for host in ("query1", "query2"):
         try:
-            j = json.loads(get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{t}?range={YEARS}y&interval=1d&includePrePost=false&events=div%2Csplit"))
+            j = json.loads(get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{t}?range={rng}&interval=1d&includePrePost=false&events=div%2Csplit"))
             out = j["chart"]["result"][0]
             break
         except Exception as e:  # 다른 주소로 한 번 더
@@ -42,6 +42,17 @@ def from_yahoo(t):
         o, h, l, v = q["open"][i], q["high"][i], q["low"][i], q["volume"][i]
         rows.append((d, c, o or c, h or c, l or c, v or 0))
     return rows
+
+
+def from_yahoo(t):
+    # 긴 기간(5y) 응답에는 가장 최근 하루가 빠질 때가 있어서, 최근 1개월을 따로 받아 덮어쓴다
+    rows = {r[0]: r for r in yahoo_rows(t, f"{YEARS}y")}
+    try:
+        time.sleep(0.3)
+        rows.update({r[0]: r for r in yahoo_rows(t, "1mo")})
+    except Exception:
+        pass
+    return list(rows.values())
 
 
 def from_stooq(t):
