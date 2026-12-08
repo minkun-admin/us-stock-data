@@ -11,7 +11,6 @@ import csv, datetime, io, json, os, time, urllib.request
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 CFG = json.load(open("tickers.json", encoding="utf-8"))
 YEARS = CFG.get("years", 5)
-DEBUG = {}
 START = (datetime.date.today() - datetime.timedelta(days=int(YEARS * 365.25) + 10)).isoformat()
 
 
@@ -33,19 +32,25 @@ def yahoo_rows(t, rng):
     if out is None:
         raise err
     off = out["meta"].get("gmtoffset", 0)
-    m = out["meta"]
-    DEBUG.setdefault(t, {})[rng] = {"n": len(out.get("timestamp") or []), "last_ts": (out.get("timestamp") or [None])[-3:],
-                                    "last_close": out["indicators"]["quote"][0]["close"][-3:],
-                                    "rmt": m.get("regularMarketTime"), "rmp": m.get("regularMarketPrice"),
-                                    "range": m.get("range"), "tp": m.get("currentTradingPeriod")}
     q = out["indicators"]["quote"][0]
     rows = []
     for i, ts in enumerate(out.get("timestamp") or []):
         c = q["close"][i]
+        o, h, l, v = q["open"][i], q["high"][i], q["low"][i], q["volume"][i]
+        if c is None and i == len(out["timestamp"]) - 1:
+            # 장이 끝났는데 마지막 봉의 종가가 아직 비어 있으면 요약 정보(meta)의 종가로 채운다
+            m = out["meta"]
+            rend = ((m.get("currentTradingPeriod") or {}).get("regular") or {}).get("end") or 0
+            same_day = datetime.datetime.utcfromtimestamp((m.get("regularMarketTime") or 0) + off).date() == datetime.datetime.utcfromtimestamp(ts + off).date()
+            if m.get("regularMarketPrice") and same_day and (m.get("regularMarketTime") or 0) >= rend:
+                c = m["regularMarketPrice"]
+                h = h or m.get("regularMarketDayHigh")
+                l = l or m.get("regularMarketDayLow")
+                v = v or m.get("regularMarketVolume")
+                o = o or (rows[-1][1] if rows else c)
         if c is None:
             continue
         d = datetime.datetime.utcfromtimestamp(ts + off).date().isoformat()
-        o, h, l, v = q["open"][i], q["high"][i], q["low"][i], q["volume"][i]
         rows.append((d, c, o or c, h or c, l or c, v or 0))
     return rows
 
@@ -131,6 +136,5 @@ for set_id, groups in CFG["sets"].items():
     json.dump(prices, open(f"data/{set_id}_prices.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(quotes, open(f"data/{set_id}_quotes.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(set_id, "prices", len(prices), "quotes", len(quotes))
-status["debug"] = {k: DEBUG[k] for k in list(DEBUG)[:2]}
 json.dump(status, open("data/status.json", "w"), ensure_ascii=False, indent=1)
 print("fails", status["fails"])
