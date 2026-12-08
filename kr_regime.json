@@ -1,0 +1,116 @@
+{
+ "sectors": [
+  {
+   "code": "091160",
+   "name": "KODEX 반도체"
+  },
+  {
+   "code": "305720",
+   "name": "KODEX 2차전지산업"
+  },
+  {
+   "code": "244580",
+   "name": "KODEX 바이오"
+  },
+  {
+   "code": "445290",
+   "name": "KODEX 로봇액티브"
+  },
+  {
+   "code": "434730",
+   "name": "HANARO 원자력iSelect"
+  },
+  {
+   "code": "487240",
+   "name": "KODEX AI전력핵심설비"
+  },
+  {
+   "code": "112610",
+   "name": "씨에스윈드(풍력)"
+  },
+  {
+   "code": "457990",
+   "name": "PLUS 태양광&ESS"
+  },
+  {
+   "code": "494670",
+   "name": "TIGER 조선TOP10"
+  },
+  {
+   "code": "117680",
+   "name": "KODEX 철강"
+  },
+  {
+   "code": "091180",
+   "name": "KODEX 자동차"
+  },
+  {
+   "code": "385520",
+   "name": "KODEX 자율주행액티브"
+  },
+  {
+   "code": "117460",
+   "name": "KODEX 에너지화학"
+  },
+  {
+   "code": "160580",
+   "name": "TIGER 구리실물"
+  },
+  {
+   "code": "394670",
+   "name": "TIGER 글로벌리튬&2차전지"
+  }
+ ],
+ "themes": [
+  {
+   "id": "kr_semi",
+   "name": "반도체",
+   "stocks": [
+    {
+     "code": "042700",
+     "name": "한미반도체"
+    },
+    {
+     "code": "000660",
+     "name": "SK하이닉스"
+    }
+   ]
+  },
+  {
+   "id": "kr_power",
+   "name": "원전·전력",
+   "stocks": [
+    {
+     "code": "034020",
+     "name": "두산에너빌리티"
+    },
+    {
+     "code": "015760",
+     "name": "한국전력"
+    },
+    {
+     "code": "457550",
+     "name": "우진엔텍"
+    }
+   ]
+  },
+  {
+   "id": "kr_grid",
+   "name": "전력기기",
+   "stocks": [
+    {
+     "code": "298040",
+     "name": "효성중공업"
+    },
+    {
+     "code": "010120",
+     "name": "LS ELECTRIC"
+    },
+    {
+     "code": "062040",
+     "name": "산일전기"
+    }
+   ]
+  }
+ ]
+}

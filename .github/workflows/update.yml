@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tickers.json, fetch.py, flow.py, kr_flow.json, .github/workflows/update.yml]
+    paths: [tickers.json, fetch.py, flow.py, kr_flow.json, regime.py, kr_regime.json, .github/workflows/update.yml]
 
 permissions:
   contents: write
@@ -30,6 +30,9 @@ jobs:
       - name: 국내 수급 받기
         continue-on-error: true
         run: python flow.py
+      - name: 시장 상태(레짐) 계산
+        continue-on-error: true
+        run: python regime.py
       - name: 바뀐 데이터 저장
         run: |
           git config user.name "github-actions[bot]"

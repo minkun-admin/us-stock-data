@@ -578,6 +578,22 @@
      }
     ]
    }
+  ],
+  "index": [
+   {
+    "id": "us_idx",
+    "title": "미국 지수",
+    "stocks": [
+     {
+      "code": "^GSPC",
+      "name": "S&P 500"
+     },
+     {
+      "code": "^IXIC",
+      "name": "NASDAQ 종합"
+     }
+    ]
+   }
   ]
  },
  "series": {
