@@ -1,0 +1,52 @@
+"""산업 지도: industry_map.json(산업·단계·종목)에 네이버 증권 일별 종가(최근 약 6개월)를 붙여 data/industry.json 으로 저장한다.
+
+한 줄 = 한 산업의 한 종목
+{ind, indName, indDesc, stages:[[단계 이름, 설명], ...], stage(1부터), code, name, product, px:[[날짜, 종가], ...]}
+"""
+import concurrent.futures as cf, datetime, json, re, time, urllib.request
+
+UA = {"User-Agent": "Mozilla/5.0"}
+DAYS = 200
+
+
+def closes(code):
+    end = datetime.date.today()
+    start = end - datetime.timedelta(days=DAYS)
+    u = (f"https://m.stock.naver.com/front-api/external/chart/domestic/info?symbol={code}&requestType=1"
+         f"&startTime={start:%Y%m%d}&endTime={end:%Y%m%d}&timeframe=day")
+    for k in range(3):
+        try:
+            t = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20).read().decode("utf-8")
+            break
+        except Exception:
+            if k == 2:
+                raise
+            time.sleep(1.5)
+    rows = [(f"{r[0][:4]}-{r[0][4:6]}-{r[0][6:]}", float(r[1])) for r in re.findall(r'\["(\d{8})",\s*[\d.]+,\s*[\d.]+,\s*[\d.]+,\s*([\d.]+)', t)]
+    kst = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
+    if rows and rows[-1][0] == kst.strftime("%Y-%m-%d") and kst.hour < 16:
+        rows = rows[:-1]  # 장중 값 제외
+    return [[d, c] for d, c in rows]
+
+
+m = json.load(open("industry_map.json", encoding="utf-8"))
+codes = {s[0] for ind in m for s in ind["stocks"]}
+px, fails = {}, []
+with cf.ThreadPoolExecutor(6) as ex:
+    fut = {ex.submit(closes, c): c for c in codes}
+    for f in cf.as_completed(fut):
+        try:
+            px[fut[f]] = f.result()
+        except Exception:
+            fails.append(fut[f])
+out = []
+for ind in m:
+    for code, name, stage, product in ind["stocks"]:
+        out.append({"ind": ind["id"], "indName": ind["name"], "indDesc": ind["desc"], "stages": ind["stages"],
+                    "stage": stage, "code": code, "name": name, "product": product, "px": px.get(code, [])})
+if len(px) < len(codes) * 0.5:
+    raise SystemExit(f"too many fails {len(fails)}")
+json.dump(out, open("data/industry.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "fails": fails},
+          open("data/industry_status.json", "w"), ensure_ascii=False)
+print("rows", len(out), "codes", len(codes), "fails", fails)
