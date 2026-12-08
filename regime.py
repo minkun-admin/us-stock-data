@@ -182,7 +182,16 @@ def run(mkt, A, B, ftd_pct, sectors, themes, keep_days=520):
                     pct = c / X[i - 1]["c"] - 1
                     if pct >= ftd_pct and X[i]["v"] > X[i - 1]["v"]:
                         ftd = True
-            if ftd:
+            newhigh = i >= 60 and A[i]["c"] >= max(r["c"] for r in A[i - 59: i + 1]) and not below_a and not below_b
+            if not ftd and newhigh:
+                # FTD 없이도 두 지수가 50일선 위 + 대표 지수 60일 신고가면 상승 재개로 본다
+                state = "UR"
+                cleared = i
+                dd = 0
+                gs = i
+                peak = {"a": A[i]["c"], "b": B[i]["c"]}
+                flow = {"a": low["a"] or 0, "b": low["b"] or 0}
+            elif ftd:
                 state = "CU"
                 cleared = i
                 last_ftd = d
@@ -194,6 +203,8 @@ def run(mkt, A, B, ftd_pct, sectors, themes, keep_days=520):
                 state = "RA" if (rally["a"] is not None or rally["b"] is not None) else "MC"
         if state != prev:
             since = d
+        if cleared == i:
+            wa = wb = 0
         s_w, s_s, s_n = br_s[d]
         t_w, t_s, t_n = br_t[d]
         l1 = -10 if state in GREEN and (dd >= 4 or below_a) else 0
