@@ -204,5 +204,21 @@
    }
   ],
   "stock": []
+ },
+ "series": {
+  "ibb": {
+   "symbol": "IBB",
+   "freq": "weekly",
+   "dp": 2,
+   "days": 1195,
+   "note": "유가·금·금리 대시보드 IBB(주간)"
+  },
+  "btc": {
+   "symbol": "BTC-USD",
+   "freq": "daily",
+   "dp": 0,
+   "days": 1195,
+   "note": "유가·금·금리 대시보드 비트코인(일별, UTC 날짜)"
+  }
  }
 }

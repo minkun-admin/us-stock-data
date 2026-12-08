@@ -136,5 +136,27 @@ for set_id, groups in CFG["sets"].items():
     json.dump(prices, open(f"data/{set_id}_prices.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(quotes, open(f"data/{set_id}_quotes.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(set_id, "prices", len(prices), "quotes", len(quotes))
+# 단일 지표(다른 대시보드용): [{date, value}] 날짜 오름차순
+for sid, sc in CFG.get("series", {}).items():
+    rows, src = fetch(sc["symbol"])
+    time.sleep(0.4)
+    if not rows:
+        status["fails"].append(sc["symbol"])
+        continue
+    status["sources"][sc["symbol"]] = src
+    if sc["symbol"].endswith("-USD"):  # 코인은 UTC 날짜 기준, 아직 안 끝난 오늘 줄은 뺀다
+        today = datetime.datetime.utcnow().date().isoformat()
+        rows = [r for r in rows if r[0] < today]
+    if sc.get("freq") == "weekly":  # 주마다 마지막 거래일 하나만 남긴다
+        wk = {}
+        for r in rows:
+            y, w, _ = datetime.date.fromisoformat(r[0]).isocalendar()
+            wk[(y, w)] = r
+        rows = sorted(wk.values())
+    start = (datetime.date.today() - datetime.timedelta(days=sc.get("days", 1195))).isoformat()
+    dp = sc.get("dp", 2)
+    out = [{"date": r[0], "value": (round(r[1]) if dp == 0 else round(r[1], dp))} for r in rows if r[0] >= start]
+    json.dump(out, open(f"data/series_{sid}.json", "w"), separators=(",", ":"))
+    print(sid, len(out), out[-1])
 json.dump(status, open("data/status.json", "w"), ensure_ascii=False, indent=1)
 print("fails", status["fails"])
