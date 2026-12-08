@@ -78,6 +78,22 @@ def dd_series(rows):
     return out
 
 
+def acc_series(rows):
+    """날마다 그날까지 살아 있는 가중 매집일(큰손이 산 흔적) 합.
+    지수가 0.2% 이상 올랐고 거래량이 전날보다 많은 날 = 1, 1.5% 이상 급등이면 1.5.
+    25거래일이 지나거나 지수가 그날 종가보다 5% 넘게 빠지면 사라진다."""
+    active, out = [], []
+    for i, r in enumerate(rows):
+        if i > 0:
+            p = rows[i - 1]
+            pct = r["c"] / p["c"] - 1
+            if pct >= 0.002 and r["v"] > p["v"]:
+                active.append([i, r["c"], 1.5 if pct >= 0.015 else 1])
+        active = [a for a in active if i - a[0] < 25 and r["c"] > a[1] * 0.95]
+        out.append(sum(a[2] for a in active))
+    return out
+
+
 def ma_state(closes):
     """종가 목록 → 날마다 '강세'(+1)/'침체'(-1)/그 외(0). 50일선 위·50일선 오름 = 강세, 아래·내림 = 침체."""
     m = sma(closes, 50)
@@ -139,6 +155,7 @@ def run(mkt, A, B, ftd_pct, sectors, themes, keep_days=520):
     out = []
     ma = {k: (sma([r["c"] for r in X], 50), sma([r["c"] for r in X], 200), sma([r["v"] for r in X], 50)) for k, X in (("a", A), ("b", B))}
     dda, ddb = dd_series(A), dd_series(B)
+    aca, acb = acc_series(A), acc_series(B)
     cleared = -1  # FTD 이후 그 전 분배일은 무시
     br_s, br_t = breadth(sectors, dates), breadth(theme_closes(themes), dates)
     state, since = "MC", dates[0]
@@ -216,8 +233,8 @@ def run(mkt, A, B, ftd_pct, sectors, themes, keep_days=520):
         r2 = lambda x: None if x is None else round(x, 2)
         out.append({"mkt": mkt, "date": d, "st": state, "since": since, "ftd": 1 if ftd else 0, "lastFtd": last_ftd,
                     "lo": lo, "hi": hi, "l1": l1, "l2": l2, "l3": l3,
-                    "ac": r2(A[i]["c"]), "av": A[i]["v"], "a50": r2(a50), "a200": r2(ma["a"][1][i]), "avm": r2(ma["a"][2][i]), "add": wa,
-                    "bc": r2(B[i]["c"]), "bv": B[i]["v"], "b50": r2(b50), "b200": r2(ma["b"][1][i]), "bvm": r2(ma["b"][2][i]), "bdd": wb,
+                    "ac": r2(A[i]["c"]), "av": A[i]["v"], "a50": r2(a50), "a200": r2(ma["a"][1][i]), "avm": r2(ma["a"][2][i]), "add": wa, "aac": aca[i],
+                    "bc": r2(B[i]["c"]), "bv": B[i]["v"], "b50": r2(b50), "b200": r2(ma["b"][1][i]), "bvm": r2(ma["b"][2][i]), "bdd": wb, "bac": acb[i],
                     "sw": s_w, "ss": s_s, "sn": s_n, "tw": t_w, "ts": t_s, "tn": t_n})
     return out[-keep_days:]
 
