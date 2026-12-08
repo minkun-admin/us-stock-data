@@ -6,7 +6,7 @@
 import concurrent.futures as cf, datetime, json, re, time, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0"}
-DAYS = 200
+DAYS = 400
 
 
 def closes(code):
