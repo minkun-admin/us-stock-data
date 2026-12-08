@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-08T02:07:31Z",
+ "fails": [],
+ "sources": {
+  "SMH": "from_yahoo",
+  "BOTZ": "from_yahoo",
+  "SKYY": "from_yahoo",
+  "CIBR": "from_yahoo",
+  "IDRV": "from_yahoo",
+  "ARKX": "from_yahoo",
+  "XLU": "from_yahoo",
+  "URA": "from_yahoo",
+  "TAN": "from_yahoo",
+  "HYDR": "from_yahoo",
+  "LIT": "from_yahoo",
+  "XBI": "from_yahoo",
+  "XLV": "from_yahoo",
+  "XLF": "from_yahoo",
+  "XLP": "from_yahoo",
+  "XLB": "from_yahoo",
+  "XLI": "from_yahoo",
+  "XLE": "from_yahoo",
+  "VNQ": "from_yahoo",
+  "PPA": "from_yahoo"
+ }
+}
