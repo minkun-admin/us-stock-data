@@ -22,6 +22,7 @@ import pandas as pd
 import yfinance as yf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 OUT = os.path.join(HERE, "us")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 EXCH = {"NMS": "NASDAQ", "NGM": "NASDAQ", "NCM": "NASDAQ", "NASDAQ": "NASDAQ", "NYQ": "NYSE", "NYSE": "NYSE",
@@ -288,6 +289,15 @@ def main():
                 if tk in old_s:
                     S[tk] = old_s[tk]
                     W[tk] = old_w.get(tk, [])
+    # 분기 실적 흐름: SEC에서 최근 10개 분기를 받을 수 있으면 야후 5개 분기 대신 사용
+    try:
+        import sec_q
+        cut = (dt.date.today() - dt.timedelta(days=200)).strftime("%Y.%m.")
+        for tk, q in sec_q.update(sorted(S), log).items():
+            if tk in S and len(q) >= 6 and q[-1][0] >= cut and q[-1][1]:
+                S[tk]["k"]["q"] = q
+    except Exception as e:
+        log("SEC 분기 실적 실패(야후 5개 분기 사용):", e)
     if len(S) < len(tickers) * 0.6:
         log("성공한 종목이 너무 적어 저장하지 않음:", len(S))
         sys.exit(1)
