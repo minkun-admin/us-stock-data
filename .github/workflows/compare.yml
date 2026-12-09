@@ -1,0 +1,40 @@
+name: 종목 비교 차트(미국) 데이터 갱신
+
+on:
+  schedule:
+    # 화~토 06:47 한국시간(UTC 21:47, 미국 장 마감 뒤, 기존 시세 갱신 다음)
+    - cron: "47 21 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [compare/fetch_us.py, compare/kr_names.json, .github/workflows/compare.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 프로그램 설치
+        run: pip install yfinance==1.8.0 lxml
+      - name: S&P500·나스닥100 시세·지표 받기
+        run: python compare/fetch_us.py
+      - name: 바뀐 데이터 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add compare
+          git diff --cached --quiet && exit 0
+          git commit -m "비교 차트(미국) 갱신 $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs origin main
+          git push
