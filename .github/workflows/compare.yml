@@ -6,7 +6,7 @@ on:
     - cron: "47 21 * * 1-5"
   workflow_dispatch:
   push:
-    branches: [main, compare-us]
+    branches: [main]
     paths: [compare/fetch_us.py, compare/kr_names.json, .github/workflows/compare.yml]
 
 permissions:

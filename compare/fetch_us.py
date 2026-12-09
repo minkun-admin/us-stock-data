@@ -169,6 +169,8 @@ def one(tk):
     k["quick"] = r2(qr * 100) if qr is not None else None
     for kk in ("per", "fper", "pbr", "psr"):
         k[kk] = r2(k[kk])
+    if k["pbr"] is not None and k["pbr"] > 300:  # 해외 기업(ADR)은 통화가 섞여 PBR이 비정상으로 나올 때가 있음
+        k["pbr"] = None
 
     # 분기 손익: 최근 4분기 합, 최근 5분기 추이, 전년 같은 분기 대비 성장률
     try:
