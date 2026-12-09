@@ -1,0 +1,41 @@
+name: 종목 비교 차트(국내 공시) 데이터 갱신
+
+on:
+  schedule:
+    # 평일 14:23 한국시간(UTC 05:23). 오후 4시 37분 비교 차트 갱신 전에 끝나도록
+    - cron: "23 5 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main, compare-q]
+    paths: [compare/fetch_kr_dart.py, .github/workflows/compare-kr.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  dart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 국내 공시(DART) 받기 — 10개 분기 실적, 주식 수 늘린 공시, 최대주주 지분율, 영업현금흐름, 배당성향
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python compare/fetch_kr_dart.py
+      - name: 바뀐 데이터 저장
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add compare
+          git diff --cached --quiet && exit 0
+          git commit -m "비교 차트(국내 공시) 갱신 $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
+          git push
