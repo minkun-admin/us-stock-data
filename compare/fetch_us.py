@@ -43,33 +43,42 @@ def retry(fn, tries=3, wait=4):
 
 
 # ---------- 종목 목록 ----------
-def wiki_table(url, col_ticker, col_name):
+def wiki_table(url):
+    """위키백과 표에서 (티커, 회사명) 목록을 찾는다. 열 이름이 바뀌어도 되도록 후보를 여러 개 본다."""
     req = urllib.request.Request(url, headers=UA)
     html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+    best = []
     for t in pd.read_html(io.StringIO(html)):
-        cols = [str(c) for c in t.columns]
-        if col_ticker in cols and col_name in cols:
-            return [(str(r[col_ticker]).strip().replace(".", "-"), str(r[col_name]).strip()) for _, r in t.iterrows()]
-    raise RuntimeError("table not found: " + url)
+        cols = {str(c[-1] if isinstance(c, tuple) else c).strip(): c for c in t.columns}
+        tc = next((cols[c] for c in ("Symbol", "Ticker", "Ticker symbol") if c in cols), None)
+        nc = next((cols[c] for c in ("Security", "Company", "Name") if c in cols), None)
+        if tc is None or nc is None:
+            continue
+        rows = [(str(r[tc]).strip().replace(".", "-"), str(r[nc]).strip()) for _, r in t.iterrows()]
+        rows = [x for x in rows if x[0] and x[0] != "nan" and len(x[0]) <= 6]
+        if len(rows) > len(best):
+            best = rows
+    if not best:
+        raise RuntimeError("table not found: " + url)
+    return best
 
 
 def universe():
     cache = os.path.join(HERE, "universe.json")
-    try:
-        spx = wiki_table("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "Symbol", "Security")
-        ndx = wiki_table("https://en.wikipedia.org/wiki/Nasdaq-100", "Ticker", "Company")
-        uni = {}
-        for t, n in spx + ndx:
-            if t and t != "nan":
+    uni = {}
+    for url in ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "https://en.wikipedia.org/wiki/Nasdaq-100"):
+        try:
+            rows = wiki_table(url)
+            log("종목 목록", url.rsplit("/", 1)[-1], len(rows))
+            for t, n in rows:
                 uni.setdefault(t, n)
-        if len(uni) < 450:
-            raise RuntimeError(f"too few tickers: {len(uni)}")
+        except Exception as e:
+            log("종목 목록 받기 실패:", url, e)
+    if len(uni) >= 450:
         json.dump(uni, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
-        log("종목 목록(위키백과)", len(uni))
         return uni
-    except Exception as e:
-        log("종목 목록 받기 실패, 저장된 목록 사용:", e)
-        return json.load(open(cache, encoding="utf-8"))
+    log("목록이 너무 짧아 저장된 목록 사용", len(uni))
+    return json.load(open(cache, encoding="utf-8"))
 
 
 def korean_names():
