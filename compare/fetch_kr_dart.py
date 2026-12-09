@@ -250,17 +250,18 @@ def latest_report(raw, cc):
 
 
 def hold_of(cc, y, rc):
+    """최대주주+특수관계인 보통주 지분율. 보고서마다 '주식 종류'·'합계' 표기가 달라서 여러 경우를 본다."""
     d = api("hyslrSttus.json", corp_code=cc, bsns_year=y, reprt_code=rc)
-    total, rows = None, d.get("list", [])
-    for r in rows:
-        if "보통" in (r.get("stock_knd") or "") and (r.get("nm") or "").replace(" ", "") in ("계", "합계"):
-            total = amount(r.get("trmend_posesn_stock_qota_rt"))
-    if total is None:
-        vals = [amount(r.get("trmend_posesn_stock_qota_rt")) for r in rows
-                if "보통" in (r.get("stock_knd") or "") and (r.get("nm") or "").replace(" ", "") not in ("계", "합계")]
-        vals = [v for v in vals if v is not None]
-        total = round(sum(vals), 2) if vals else None
-    return total
+    rows = d.get("list", [])
+    common = lambda r: "우선" not in (r.get("stock_knd") or "") and "종류" not in (r.get("stock_knd") or "")
+    is_sum = lambda r: (r.get("nm") or "").replace(" ", "") in ("계", "합계", "소계") or (r.get("relate") or "").replace(" ", "") in ("계", "합계")
+    sums = [amount(r.get("trmend_posesn_stock_qota_rt")) for r in rows if common(r) and is_sum(r)]
+    sums = [v for v in sums if v is not None and v > 0]
+    if sums:
+        return max(sums)
+    vals = [amount(r.get("trmend_posesn_stock_qota_rt")) for r in rows if common(r) and not is_sum(r)]
+    vals = [v for v in vals if v is not None]
+    return round(sum(vals), 2) if vals else None
 
 
 def ocf_of(cc, y, rc):
@@ -298,7 +299,7 @@ def extras(corps, raw, qdata):
         c = cache.get(cc, {})
         if lr:
             per = f"{lr[0]}.{lr[2]}."
-            if (c.get("hold") or [None])[0] != per:
+            if (c.get("hold") or [None])[0] != per or (c.get("hold") or [0, None])[1] in (None, 0):  # 비었던 것은 다시
                 jobs.append(("hold", cc, lr, per))
             if (c.get("ocf") or [None])[0] != per:
                 jobs.append(("ocf", cc, lr, per))
