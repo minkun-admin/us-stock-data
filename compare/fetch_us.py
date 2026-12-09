@@ -59,7 +59,8 @@ def wiki_table(url):
         if len(rows) > len(best):
             best = rows
     if not best:
-        raise RuntimeError("table not found: " + url)
+        heads = [[str(c) for c in t.columns][:6] for t in pd.read_html(io.StringIO(html))[:8]]
+        raise RuntimeError("table not found: " + url + " " + str(heads))
     return best
 
 
@@ -74,6 +75,9 @@ def universe():
                 uni.setdefault(t, n)
         except Exception as e:
             log("종목 목록 받기 실패:", url, e)
+    # 나스닥100 중 S&P500에 없는 종목(위키백과 표를 못 읽을 때 대비)
+    for t in ("ASML", "ARM", "AZN", "PDD", "MELI", "SHOP", "CCEP", "TRI", "MSTR", "GFS", "ZS", "TEAM", "MDB", "CDW", "BIIB", "ON", "DASH", "TTD"):
+        uni.setdefault(t, t)
     if len(uni) >= 450:
         json.dump(uni, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
         return uni
@@ -245,15 +249,31 @@ def main():
     log("받을 종목", len(tickers))
 
     def job(tk):
-        time.sleep(0.3)
+        time.sleep(0.5)
         try:
             return tk, one(tk), None
         except Exception as e:
             return tk, None, e
 
+    results = {}
+
+    with ThreadPoolExecutor(3) as ex:
+        for i, (tk, res, err) in enumerate(ex.map(job, tickers), 1):
+            results[tk] = (res, err)
+            if i % 50 == 0:
+                log(i, "실패", sum(1 for v in results.values() if not v[0]))
+    retry_list = [tk for tk, (res, _) in results.items() if not res]
+    if retry_list:  # 야후가 잠깐 막았을 수 있어서, 실패한 종목은 쉬었다가 하나씩 다시
+        log("다시 시도", len(retry_list), "예:", str(results[retry_list[0]][1])[:200])
+        time.sleep(60)
+        for tk in retry_list:
+            time.sleep(2)
+            _, res, err = job(tk)
+            results[tk] = (res, err)
     S, W, fails, done = {}, {}, [], 0
-    with ThreadPoolExecutor(4) as ex:
-        for tk, res, err in ex.map(job, tickers):
+    for tk in tickers:
+        res, err = results[tk]
+        if True:
             done += 1
             if res:
                 rec, w = res
@@ -266,8 +286,6 @@ def main():
                 if tk in old_s:
                     S[tk] = old_s[tk]
                     W[tk] = old_w.get(tk, [])
-            if done % 50 == 0:
-                log(done, "실패", len(fails))
     if len(S) < len(tickers) * 0.6:
         log("성공한 종목이 너무 적어 저장하지 않음:", len(S))
         sys.exit(1)

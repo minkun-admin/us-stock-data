@@ -36,5 +36,5 @@ jobs:
           git add compare
           git diff --cached --quiet && exit 0
           git commit -m "비교 차트(미국) 갱신 $(date -u +%Y-%m-%d)"
-          git pull --rebase -X theirs origin main
+          git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
           git push
