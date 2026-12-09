@@ -13,7 +13,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "us_q.json")
-UA = {"User-Agent": "us-stock-data compare chart minkun-admin@users.noreply.github.com", "Accept-Encoding": "gzip"}
+UA = {"User-Agent": "minkun-admin us-stock-data minkun-admin@users.noreply.github.com", "Accept-Encoding": "gzip", "Accept": "application/json"}
 REV = ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
        "RevenueFromContractWithCustomerIncludingAssessedTax", "RevenuesNetOfInterestExpense", "SalesRevenueGoodsNet"]
 OP = ["OperatingIncomeLoss"]
@@ -67,15 +67,16 @@ def ten_quarters(facts):
     return [[end[:4] + "." + end[5:7] + ".", round(rev[end]), round(op[end]) if end in op else None] for end in ends]
 
 
-def update(tickers, log=print):
+def update(tickers, log=print, ciks=None):
     cache = {}
     if os.path.exists(CACHE):
         cache = json.load(open(CACHE, encoding="utf-8"))
+    cik = {t.upper(): c for t, c in (ciks or {}).items()}  # 위키백과 S&P500 표의 CIK
     try:
-        cik = {v["ticker"].upper(): v["cik_str"] for v in get_json("https://www.sec.gov/files/company_tickers.json").values()}
+        for v in get_json("https://www.sec.gov/files/company_tickers.json").values():
+            cik.setdefault(v["ticker"].upper(), v["cik_str"])
     except Exception as e:
-        log("SEC 종목 번호 받기 실패, 저장된 값만 사용:", e)
-        return {t: c["q"] for t, c in cache.items()}
+        log("SEC 종목 번호 목록 실패(위키백과 CIK 사용):", e, len(cik))
     today = dt.date.today()
     todo = [t for t in tickers if t.upper() in cik and (t not in cache or (today - d(cache[t]["upd"])).days >= 6)]
     log("SEC 분기 실적 받을 종목", len(todo), "/ 저장된 종목", len(cache))
@@ -88,6 +89,9 @@ def update(tickers, log=print):
             cache[t] = {"upd": today.isoformat(), "q": q}
             ok += 1
         except Exception as e:
+            if ok == 0 and len([1 for x in todo[:todo.index(t) + 1]]) == 5:
+                log("SEC 실패 예:", t, e)
+                break  # 처음 5개가 모두 실패하면 막힌 것으로 보고 그만
             cache.setdefault(t, {"upd": today.isoformat(), "q": []})
             cache[t]["upd"] = today.isoformat()
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)

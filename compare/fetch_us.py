@@ -55,7 +55,8 @@ def wiki_table(url):
         nc = next((cols[c] for c in ("Security", "Company", "Name") if c in cols), None)
         if tc is None or nc is None:
             continue
-        rows = [(str(r[tc]).strip().replace(".", "-"), str(r[nc]).strip()) for _, r in t.iterrows()]
+        kc = cols.get("CIK")
+        rows = [(str(r[tc]).strip().replace(".", "-"), str(r[nc]).strip(), str(r[kc]).strip() if kc is not None else "") for _, r in t.iterrows()]
         rows = [x for x in rows if x[0] and x[0] != "nan" and len(x[0]) <= 6]
         if len(rows) > len(best):
             best = rows
@@ -65,6 +66,9 @@ def wiki_table(url):
     return best
 
 
+CIKS = {}
+
+
 def universe():
     cache = os.path.join(HERE, "universe.json")
     uni = {}
@@ -72,8 +76,10 @@ def universe():
         try:
             rows = wiki_table(url)
             log("종목 목록", url.rsplit("/", 1)[-1], len(rows))
-            for t, n in rows:
+            for t, n, cik in rows:
                 uni.setdefault(t, n)
+                if cik.isdigit():
+                    CIKS[t] = int(cik)
         except Exception as e:
             log("종목 목록 받기 실패:", url, e)
     # 나스닥100 중 S&P500에 없는 종목(위키백과 표를 못 읽을 때 대비)
@@ -293,7 +299,7 @@ def main():
     try:
         import sec_q
         cut = (dt.date.today() - dt.timedelta(days=200)).strftime("%Y.%m.")
-        for tk, q in sec_q.update(sorted(S), log).items():
+        for tk, q in sec_q.update(sorted(S), log, CIKS).items():
             if tk in S and len(q) >= 6 and q[-1][0] >= cut and q[-1][1]:
                 S[tk]["k"]["q"] = q
     except Exception as e:
