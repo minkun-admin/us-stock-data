@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, compare-q]
-    paths: [compare/fetch_us.py, compare/sec_q.py, compare/fetch_kr_q.py, compare/kr_names.json, .github/workflows/compare.yml]
+    paths: [compare/fetch_us.py, compare/fetch_kr_q.py, compare/kr_names.json, .github/workflows/compare.yml]
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - name: 프로그램 설치
         run: pip install yfinance==1.8.0 lxml
-      - name: S&P500·나스닥100 시세·지표 받기 (+ SEC 10개 분기 실적)
+      - name: S&P500·나스닥100 시세·지표 받기
         run: python compare/fetch_us.py
       - name: 국내 10개 분기 실적 받기 (DART, 인증키 있을 때만)
         env:

@@ -18,6 +18,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "kr_q.json")
@@ -32,14 +33,33 @@ def log(*a):
 
 def get(path, **params):
     url = API + path + "?" + urllib.parse.urlencode(dict(crtfc_key=KEY, **params))
-    for i in range(4):
+    for i in range(3):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(url, timeout=30) as r:
                 return r.read()
         except Exception:
-            if i == 3:
+            if i == 2:
                 raise
-            time.sleep(3 * (i + 1))
+            time.sleep(2 * (i + 1))
+
+
+def listed():
+    """지금 상장된 코스피·코스닥 주식 코드 (네이버). 실패하면 None(= DART 목록 전체 사용)."""
+    out = set()
+    try:
+        for m in ("KOSPI", "KOSDAQ"):
+            page = 1
+            while True:
+                url = f"https://m.stock.naver.com/api/stocks/marketValue/{m}?page={page}&pageSize=100"
+                d = json.loads(urllib.request.urlopen(url, timeout=30).read())
+                out.update(s["itemCode"] for s in d["stocks"] if s.get("stockEndType") == "stock")
+                if page * 100 >= d["totalCount"]:
+                    break
+                page += 1
+        return out if len(out) > 1500 else None
+    except Exception as e:
+        log("상장 목록 실패:", e)
+        return None
 
 
 def corp_codes():
@@ -74,13 +94,19 @@ def is_op(name):
 def report(corps, year, rcode):
     """{corp_code: (매출, 영업이익)} — 연결(CFS) 우선, 없으면 별도(OFS). 원 단위."""
     res = {}
-    for i in range(0, len(corps), 100):
-        chunk = corps[i:i + 100]
-        time.sleep(0.4)
+
+    def call(chunk):
         try:
-            d = json.loads(get("fnlttMultiAcnt.json", corp_code=",".join(chunk), bsns_year=year, reprt_code=rcode))
+            return json.loads(get("fnlttMultiAcnt.json", corp_code=",".join(chunk), bsns_year=year, reprt_code=rcode))
         except Exception as e:
             log("  호출 실패", year, rcode, e)
+            return {}
+
+    chunks = [corps[i:i + 20] for i in range(0, len(corps), 20)]  # 한 번에 너무 많이 물으면 DART가 응답을 못 함
+    with ThreadPoolExecutor(4) as ex:
+        answers = list(ex.map(call, chunks))
+    for d in answers:
+        if not d:
             continue
         if d.get("status") == "020":
             log("하루 호출 한도 초과:", d.get("message"))
@@ -112,12 +138,15 @@ def main():
         log("DART_API_KEY 가 없어 국내 10분기 수집은 건너뜀")
         return
     codes = corp_codes()
+    live = listed()
+    if live:
+        codes = {k: v for k, v in codes.items() if k in live}
     corps = sorted(set(codes.values()))
     rev_of = {v: k for k, v in codes.items()}
     log("상장사", len(codes))
     today = dt.date.today()
     data = {}  # stock_code -> {"YYYY.MM.": (rev, op)}
-    for year in range(today.year - 3, today.year + 1):
+    for year in range(today.year - 2, today.year + 1):
         raw = {}
         for rcode, mm in REPORTS:
             if dt.date(year, int(mm), 28) > today:

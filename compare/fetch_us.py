@@ -56,7 +56,7 @@ def wiki_table(url):
         if tc is None or nc is None:
             continue
         kc = cols.get("CIK")
-        rows = [(str(r[tc]).strip().replace(".", "-"), str(r[nc]).strip(), str(r[kc]).strip() if kc is not None else "") for _, r in t.iterrows()]
+        rows = [(str(r[tc]).strip().replace(".", "-"), str(r[nc]).strip(), "") for _, r in t.iterrows()]
         rows = [x for x in rows if x[0] and x[0] != "nan" and len(x[0]) <= 6]
         if len(rows) > len(best):
             best = rows
@@ -295,15 +295,6 @@ def main():
                 if tk in old_s:
                     S[tk] = old_s[tk]
                     W[tk] = old_w.get(tk, [])
-    # 분기 실적 흐름: SEC에서 최근 10개 분기를 받을 수 있으면 야후 5개 분기 대신 사용
-    try:
-        import sec_q
-        cut = (dt.date.today() - dt.timedelta(days=200)).strftime("%Y.%m.")
-        for tk, q in sec_q.update(sorted(S), log, CIKS).items():
-            if tk in S and len(q) >= 6 and q[-1][0] >= cut and q[-1][1]:
-                S[tk]["k"]["q"] = q
-    except Exception as e:
-        log("SEC 분기 실적 실패(야후 5개 분기 사용):", e)
     if len(S) < len(tickers) * 0.6:
         log("성공한 종목이 너무 적어 저장하지 않음:", len(S))
         sys.exit(1)
