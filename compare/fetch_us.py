@@ -1,7 +1,9 @@
 """종목 비교 차트(미국 탭)용 데이터 수집기.
 
-S&P500 + 나스닥100 종목의 시세·지표·애널리스트 목표가를 야후 파이낸스(yfinance)에서 받아
-compare/us/ 아래에 저장한다. 비교 차트 페이지가 이 파일들을 그대로 읽는다.
+S&P500 + 나스닥100 + NYSE 대형주(시가총액 100억 달러 이상, 외국 기업 ADR 포함) 종목의
+시세·지표·애널리스트 목표가를 야후 파이낸스(yfinance)에서 받아 compare/us/ 아래에 저장한다.
+비교 차트 페이지가 이 파일들을 그대로 읽는다.
+외국 기업(재무제표 통화가 달러가 아닌 곳)의 매출·영업이익은 최근 환율로 달러로 바꿔 저장한다.
 
 결과
   compare/us/index.json   {"asOf": "...", "list": [[티커, 이름(한글 있으면 한글), 시장, 영문 이름], ...]}
@@ -13,7 +15,9 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
+import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -87,9 +91,107 @@ def universe():
         uni.setdefault(t, t)
     if len(uni) >= 450:
         json.dump(uni, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
-        return uni
-    log("목록이 너무 짧아 저장된 목록 사용", len(uni))
-    return json.load(open(cache, encoding="utf-8"))
+    else:
+        log("목록이 너무 짧아 저장된 목록 사용", len(uni))
+        uni = json.load(open(cache, encoding="utf-8"))
+    big = nyse_large(uni)
+    added = 0
+    for t, n in big.items():
+        if t not in uni:
+            uni[t] = n
+            added += 1
+    log("NYSE 대형주 추가", added, "(NYSE 대형주 전체", len(big), ")")
+    return uni
+
+
+# ---------- NYSE 대형주 (시가총액 100억 달러 이상, 외국 기업 ADR 포함) ----------
+NYSE_MIN = 10e9   # 새로 넣는 기준: 100억 달러
+NYSE_KEEP = 9e9   # 이미 들어 있던 종목은 90억 달러 밑으로 내려가야 뺀다(경계에서 매일 들락날락하지 않게)
+SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\d%", re.I)
+
+
+def clean_symbol(sym):
+    """스크리너 표기(BRK/B) → 야후 표기(BRK-B). 우선주·워런트처럼 보통주가 아닌 기호는 빈 문자열."""
+    s = str(sym or "").strip().upper().replace("/", "-").replace(".", "-")
+    if not s or not re.fullmatch(r"[A-Z]{1,5}(-[A-Z])?", s):
+        return ""
+    return s
+
+
+def nyse_from_nasdaq():
+    """나스닥 공식 사이트의 종목 스크리너(NYSE 상장 전체)에서 [(티커, 이름, 시가총액)]."""
+    url = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&offset=0&exchange=nyse&download=true"
+    req = urllib.request.Request(url, headers={**UA, "Accept": "application/json, text/plain, */*",
+                                               "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"})
+    d = json.loads(urllib.request.urlopen(req, timeout=40).read().decode("utf-8"))
+    data = d.get("data") or {}
+    rows = data.get("rows") or (data.get("table") or {}).get("rows") or []
+    out = []
+    for r in rows:
+        cap = f(str(r.get("marketCap") or "").replace(",", "").replace("$", ""))
+        out.append((r.get("symbol"), str(r.get("name") or "").strip(), cap))
+    if len(out) < 1000:  # NYSE 보통주는 2천 개가 넘는다. 적으면 답이 잘못 온 것
+        raise RuntimeError("rows %d" % len(out))
+    return out
+
+
+def nyse_from_yahoo():
+    """나스닥 사이트가 막힐 때 대비: 야후 파이낸스 스크리너(거래소 NYQ, 시총 90억 달러 이상)."""
+    q = yf.EquityQuery("and", [yf.EquityQuery("eq", ["exchange", "NYQ"]),
+                               yf.EquityQuery("gt", ["intradaymarketcap", NYSE_KEEP])])
+    out, off = [], 0
+    while off < 2000:
+        res = retry(lambda: yf.screen(q, offset=off, size=250, sortField="intradaymarketcap", sortAsc=False))
+        quotes = res.get("quotes") or []
+        for x in quotes:
+            if x.get("quoteType", "EQUITY") == "EQUITY":
+                out.append((x.get("symbol"), x.get("longName") or x.get("shortName") or "", f(x.get("marketCap"))))
+        off += len(quotes)
+        if len(quotes) < 250 or off >= (res.get("total") or 0):
+            break
+        time.sleep(1)
+    if len(out) < 100:
+        raise RuntimeError("rows %d" % len(out))
+    return out
+
+
+def nyse_large(base):
+    """NYSE 상장사 중 시가총액 100억 달러 이상 {티커: 영문 이름}. S&P500·나스닥100에 이미 있는 종목도 포함해 돌려준다.
+    두 곳 모두 실패하면 지난번에 저장한 목록(nyse_large.json)을 쓴다."""
+    cache = os.path.join(HERE, "nyse_large.json")
+    try:
+        prev = json.load(open(cache, encoding="utf-8"))
+    except Exception:
+        prev = {}
+    rows = None
+    for name, fn in (("나스닥 스크리너", nyse_from_nasdaq), ("야후 스크리너", nyse_from_yahoo)):
+        try:
+            rows = fn()
+            log("NYSE 목록", name, len(rows))
+            break
+        except Exception as e:
+            log("NYSE 목록 받기 실패:", name, str(e)[:200])
+    if rows is None:
+        log("NYSE 목록을 못 받아 저장된 목록 사용", len(prev))
+        return prev
+    rows.sort(key=lambda r: -(r[2] or 0))  # 같은 회사의 여러 주식(BRK-A·BRK-B)은 시총 큰 쪽만
+    big, bases = {}, {t.split("-")[0] for t in base}
+    for sym, name, cap in rows:
+        t = clean_symbol(sym)
+        if not t or not cap or SKIP_NAME.search(name):
+            continue
+        if cap < (NYSE_KEEP if t in prev else NYSE_MIN):
+            continue
+        b = t.split("-")[0]
+        if t not in base and b in bases:  # 다른 종류의 주식이 이미 목록에 있음
+            continue
+        bases.add(b)
+        big[t] = name
+    if len(big) < 150:  # NYSE 시총 100억 달러 이상은 300개 안팎. 너무 적으면 답이 이상한 것
+        log("NYSE 대형주가 너무 적어 저장된 목록 사용", len(big))
+        return prev or big
+    json.dump(big, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    return big
 
 
 def korean_names():
@@ -119,6 +221,30 @@ def f(v):
 
 def r2(v, n=2):
     return None if v is None else round(v, n)
+
+
+FX, FX_LOCK = {}, threading.Lock()
+
+
+def usd_rate(cur):
+    """통화 1단위가 몇 달러인지(최근 종가). 못 받으면 None. 같은 통화는 한 번만 받는다."""
+    cur = str(cur or "USD")
+    if cur.upper() == "USD":
+        return 1.0
+    unit = 1.0
+    if cur in ("GBp", "GBX", "ILA", "ZAc"):  # 펜스·아고롯·센트 단위
+        cur, unit = {"GBp": "GBP", "GBX": "GBP", "ILA": "ILS", "ZAc": "ZAR"}[cur], 0.01
+    with FX_LOCK:
+        if cur not in FX:
+            try:
+                h = retry(lambda: yf.Ticker(cur.upper() + "USD=X").history(period="1mo"))
+                v = f(h["Close"].dropna().iloc[-1]) if h is not None and not h.empty else None
+                FX[cur] = v if v and v > 0 else None
+            except Exception as e:
+                log("  환율 실패", cur, e)
+                FX[cur] = None
+            log("  환율", cur, "→ USD", FX[cur])
+    return FX[cur] * unit if FX[cur] else None
 
 
 def row(df, *names):
@@ -179,6 +305,11 @@ def one(tk):
     if k["pbr"] is not None and k["pbr"] > 300:  # 해외 기업(ADR)은 통화가 섞여 PBR이 비정상으로 나올 때가 있음
         k["pbr"] = None
 
+    # 재무제표 통화(외국 기업은 엔·대만달러·유로 등). 금액은 아래에서 달러로 바꾼다.
+    fcur = info.get("financialCurrency") or "USD"
+    fx = usd_rate(fcur)
+    eq_local = None
+
     # 분기 손익: 최근 4분기 합, 최근 5분기 추이, 전년 같은 분기 대비 성장률
     try:
         q = retry(lambda: t.quarterly_income_stmt)
@@ -204,19 +335,38 @@ def one(tk):
         k["rev"] = f(info.get("totalRevenue"))
         om = f(info.get("operatingMargins"))
         k["opm"] = r2(om * 100) if om is not None else None
-    if k["psr"] is None and k["cap"] and k.get("rev"):
-        k["psr"] = r2(k["cap"] / k["rev"])
 
     # 부채비율 = 부채총계 ÷ 자본총계
     try:
         b = retry(lambda: t.quarterly_balance_sheet)
         li, eq = row(b, "Total Liabilities Net Minority Interest", "Total Liabilities"), row(b, "Stockholders Equity", "Common Stock Equity")
+        if eq is not None:
+            ce = [c for c in b.columns if f(eq.get(c))]
+            if ce:
+                eq_local = f(eq[max(ce)])
         if li is not None and eq is not None:
             c0 = max(c for c in b.columns if f(li.get(c)) is not None and f(eq.get(c)))
             if f(eq[c0]) > 0:
                 k["debt"] = r2(f(li[c0]) / f(eq[c0]) * 100)
     except Exception as e:
         pass
+
+    # 외국 기업: 매출·영업이익(현지 통화)을 달러로. 시가총액은 이미 달러라서
+    # 야후가 준 PSR·PBR은 통화가 섞여 틀린 값이 되므로 달러 기준으로 다시 계산한다.
+    if fcur.upper() != "USD":
+        if fx:
+            for kk in ("rev", "op"):
+                if k.get(kk) is not None:
+                    k[kk] = k[kk] * fx
+            if k.get("q"):
+                k["q"] = [[d_, None if a is None else a * fx, None if o is None else o * fx] for d_, a, o in k["q"]]
+            k["psr"] = r2(k["cap"] / k["rev"]) if k["cap"] and k.get("rev") and k["rev"] > 0 else None
+            k["pbr"] = r2(k["cap"] / (eq_local * fx)) if k["cap"] and eq_local and eq_local > 0 else None
+        else:  # 환율을 못 받으면 틀린 금액을 보여주느니 비워 둔다(비율인 영업이익률·성장률은 그대로)
+            k["rev"] = k["op"] = k["psr"] = k["pbr"] = None
+            k.pop("q", None)
+    if k["psr"] is None and k["cap"] and k.get("rev"):
+        k["psr"] = r2(k["cap"] / k["rev"])
 
     # 애널리스트별 최근 목표가 (회사당 최신 1건, 최근 1년, 최대 10곳)
     try:
