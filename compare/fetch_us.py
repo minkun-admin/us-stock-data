@@ -395,7 +395,8 @@ def one(tk):
         pass
 
     mkt = EXCH.get(info.get("exchange"), info.get("exchange") or "US")
-    return {"m": mkt, "p": p, "k": k, "eng": info.get("shortName") or info.get("longName")}, w
+    return {"m": mkt, "p": p, "k": k, "eng": info.get("shortName") or info.get("longName"),
+            "info": bool(info.get("marketCap") or info.get("shortName"))}, w
 
 
 def main():
@@ -413,7 +414,7 @@ def main():
     log("받을 종목", len(tickers))
 
     def job(tk):
-        time.sleep(0.5)
+        time.sleep(0.8)
         try:
             return tk, one(tk), None
         except Exception as e:
@@ -426,14 +427,35 @@ def main():
             results[tk] = (res, err)
             if i % 50 == 0:
                 log(i, "실패", sum(1 for v in results.values() if not v[0]))
-    retry_list = [tk for tk, (res, _) in results.items() if not res]
+    no_info = lambda res: not res or not res[0].get("info")  # 시세는 받았어도 지표(info)를 못 받으면 다시
+    retry_list = [tk for tk, (res, _) in results.items() if no_info(res)]
     if retry_list:  # 야후가 잠깐 막았을 수 있어서, 실패한 종목은 쉬었다가 하나씩 다시
-        log("다시 시도", len(retry_list), "예:", str(results[retry_list[0]][1])[:200])
-        time.sleep(60)
+        log("다시 시도", len(retry_list), "(지표만 실패", sum(1 for tk in retry_list if results[tk][0]), ") 예:",
+            str(results[retry_list[0]][1])[:200])
+        time.sleep(90)
+        until = time.time() + 25 * 60  # 계속 막히면 25분에서 멈추고 나머지는 어제 지표 유지(전체 90분 제한)
         for tk in retry_list:
-            time.sleep(2)
+            if time.time() > until:
+                log("다시 시도 시간 초과, 남은 종목", len(retry_list) - retry_list.index(tk))
+                break
+            time.sleep(3)
             _, res, err = job(tk)
-            results[tk] = (res, err)
+            if res or not results[tk][0]:  # 다시 해서 시세까지 실패하면 처음 받은 시세는 살린다
+                results[tk] = (res, err)
+    # 그래도 지표를 못 받은 종목: 새 시세에 어제 지표를 붙인다(빈 값으로 덮어쓰지 않게)
+    stale = []
+    for tk in tickers:
+        res = results[tk][0]
+        if res and not res[0].get("info") and tk in old_s:
+            rec, ok = res[0], old_s[tk]
+            for kk, v in (ok.get("k") or {}).items():
+                if rec["k"].get(kk) is None:
+                    rec["k"][kk] = v
+            rec["m"] = ok.get("m") or rec["m"]
+            rec["eng"] = rec.get("eng") or ok.get("e")
+            stale.append(tk)
+    if stale:
+        log("지표를 못 받아 어제 지표 유지", len(stale), stale[:30])
     # NYSE 대형주로만 들어온 종목은 야후 시가총액으로 한 번 더 확인한다.
     # 나스닥 스크리너 목록에는 인수돼 사라진 회사, 시총이 부풀려진 ADR이 가끔 섞여 있다.
     dropped = [tk for tk in tickers if tk in NYSE_ADDED and results[tk][0]
@@ -455,6 +477,7 @@ def main():
             done += 1
             if res:
                 rec, w = res
+                rec.pop("info", None)
                 eng = rec.pop("eng") or uni[tk]
                 rec["n"] = kr.get(tk) or eng
                 rec["e"] = eng
