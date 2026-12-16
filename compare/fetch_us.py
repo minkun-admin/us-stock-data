@@ -99,6 +99,7 @@ def universe():
     for t, n in big.items():
         if t not in uni:
             uni[t] = n
+            NYSE_ADDED.add(t)
             added += 1
     log("NYSE 대형주 추가", added, "(NYSE 대형주 전체", len(big), ")")
     return uni
@@ -107,7 +108,8 @@ def universe():
 # ---------- NYSE 대형주 (시가총액 100억 달러 이상, 외국 기업 ADR 포함) ----------
 NYSE_MIN = 10e9   # 새로 넣는 기준: 100억 달러
 NYSE_KEEP = 9e9   # 이미 들어 있던 종목은 90억 달러 밑으로 내려가야 뺀다(경계에서 매일 들락날락하지 않게)
-SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\d%", re.I)
+SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\bzones\b|\d%", re.I)
+NYSE_ADDED = set()  # S&P500·나스닥100에는 없고 NYSE 대형주로만 들어온 종목
 
 
 def clean_symbol(sym):
@@ -365,6 +367,9 @@ def one(tk):
         else:  # 환율을 못 받으면 틀린 금액을 보여주느니 비워 둔다(비율인 영업이익률·성장률은 그대로)
             k["rev"] = k["op"] = k["psr"] = k["pbr"] = None
             k.pop("q", None)
+    elif info.get("country") not in (None, "", "United States") and k["cap"] and eq_local and eq_local > 0:
+        # 달러로 보고하는 외국 기업 ADR(HSBC 등)은 ADR 1주 = 원주 여러 주라 야후 PBR이 몇 배 틀릴 수 있다
+        k["pbr"] = r2(k["cap"] / eq_local)
     if k["psr"] is None and k["cap"] and k.get("rev"):
         k["psr"] = r2(k["cap"] / k["rev"])
 
@@ -429,6 +434,20 @@ def main():
             time.sleep(2)
             _, res, err = job(tk)
             results[tk] = (res, err)
+    # NYSE 대형주로만 들어온 종목은 야후 시가총액으로 한 번 더 확인한다.
+    # 나스닥 스크리너 목록에는 인수돼 사라진 회사, 시총이 부풀려진 ADR이 가끔 섞여 있다.
+    dropped = [tk for tk in tickers if tk in NYSE_ADDED and results[tk][0]
+               and results[tk][0][0]["k"].get("cap") is not None and results[tk][0][0]["k"]["cap"] < NYSE_KEEP]
+    if dropped:
+        log("야후 시가총액이 90억 달러 미만이라 뺌:", dropped)
+        tickers = [tk for tk in tickers if tk not in dropped]
+        try:
+            cache = os.path.join(HERE, "nyse_large.json")
+            big = json.load(open(cache, encoding="utf-8"))
+            json.dump({t: n for t, n in big.items() if t not in dropped}, open(cache, "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=0, sort_keys=True)
+        except Exception:
+            pass
     S, W, fails, done = {}, {}, [], 0
     for tk in tickers:
         res, err = results[tk]
@@ -439,6 +458,8 @@ def main():
                 eng = rec.pop("eng") or uni[tk]
                 rec["n"] = kr.get(tk) or eng
                 rec["e"] = eng
+                if tk in NYSE_ADDED and rec["m"] == "US":  # 야후가 거래소를 안 알려줘도 NYSE 목록에서 온 종목
+                    rec["m"] = "NYSE"
                 S[tk], W[tk] = rec, w
             else:
                 fails.append(tk)
