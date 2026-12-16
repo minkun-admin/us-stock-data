@@ -117,7 +117,7 @@ def universe():
 # ---------- NYSE 대형주 (시가총액 100억 달러 이상, 외국 기업 ADR 포함) ----------
 NYSE_MIN = 10e9   # 새로 넣는 기준: 100억 달러
 NYSE_KEEP = 9e9   # 이미 들어 있던 종목은 90억 달러 밑으로 내려가야 뺀다(경계에서 매일 들락날락하지 않게)
-SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\bzones\b|\d%", re.I)
+SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\bzones\b|\d%|\betf\b|\bfund\b|\btrust etf\b", re.I)
 NYSE_ADDED = set()  # S&P500·나스닥100에는 없고 NYSE 대형주로만 들어온 종목
 NASDAQ_ADDED = set()  # 같은 방식으로 나스닥 대형주로만 들어온 종목
 
