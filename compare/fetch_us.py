@@ -102,14 +102,24 @@ def universe():
             NYSE_ADDED.add(t)
             added += 1
     log("NYSE 대형주 추가", added, "(NYSE 대형주 전체", len(big), ")")
+    # 나스닥 대형주(시총 100억 달러 이상): 위키백과 나스닥100 표를 못 읽는 날에도 빠지지 않게
+    bign = nyse_large(uni, "nasdaq")
+    added = 0
+    for t, n in bign.items():
+        if t not in uni:
+            uni[t] = n
+            NASDAQ_ADDED.add(t)
+            added += 1
+    log("나스닥 대형주 추가", added, "(나스닥 대형주 전체", len(bign), ")")
     return uni
 
 
 # ---------- NYSE 대형주 (시가총액 100억 달러 이상, 외국 기업 ADR 포함) ----------
 NYSE_MIN = 10e9   # 새로 넣는 기준: 100억 달러
 NYSE_KEEP = 9e9   # 이미 들어 있던 종목은 90억 달러 밑으로 내려가야 뺀다(경계에서 매일 들락날락하지 않게)
-SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\bzones\b|\d%", re.I)
+SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\bzones\b|\d%|\betf\b|\bfund\b|\btrust etf\b", re.I)
 NYSE_ADDED = set()  # S&P500·나스닥100에는 없고 NYSE 대형주로만 들어온 종목
+NASDAQ_ADDED = set()  # 같은 방식으로 나스닥 대형주로만 들어온 종목
 
 
 def clean_symbol(sym):
@@ -120,9 +130,9 @@ def clean_symbol(sym):
     return s
 
 
-def nyse_from_nasdaq():
-    """나스닥 공식 사이트의 종목 스크리너(NYSE 상장 전체)에서 [(티커, 이름, 시가총액)]."""
-    url = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&offset=0&exchange=nyse&download=true"
+def nyse_from_nasdaq(exchange="nyse"):
+    """나스닥 공식 사이트의 종목 스크리너(거래소 상장 전체)에서 [(티커, 이름, 시가총액)]. exchange: nyse 또는 nasdaq."""
+    url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&offset=0&exchange={exchange}&download=true"
     req = urllib.request.Request(url, headers={**UA, "Accept": "application/json, text/plain, */*",
                                                "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"})
     d = json.loads(urllib.request.urlopen(req, timeout=40).read().decode("utf-8"))
@@ -137,9 +147,9 @@ def nyse_from_nasdaq():
     return out
 
 
-def nyse_from_yahoo():
-    """나스닥 사이트가 막힐 때 대비: 야후 파이낸스 스크리너(거래소 NYQ, 시총 90억 달러 이상)."""
-    q = yf.EquityQuery("and", [yf.EquityQuery("eq", ["exchange", "NYQ"]),
+def nyse_from_yahoo(exch="NYQ"):
+    """나스닥 사이트가 막힐 때 대비: 야후 파이낸스 스크리너(거래소 NYQ 또는 NMS, 시총 90억 달러 이상)."""
+    q = yf.EquityQuery("and", [yf.EquityQuery("eq", ["exchange", exch]),
                                yf.EquityQuery("gt", ["intradaymarketcap", NYSE_KEEP])])
     out, off = [], 0
     while off < 2000:
@@ -157,24 +167,24 @@ def nyse_from_yahoo():
     return out
 
 
-def nyse_large(base):
-    """NYSE 상장사 중 시가총액 100억 달러 이상 {티커: 영문 이름}. S&P500·나스닥100에 이미 있는 종목도 포함해 돌려준다.
-    두 곳 모두 실패하면 지난번에 저장한 목록(nyse_large.json)을 쓴다."""
-    cache = os.path.join(HERE, "nyse_large.json")
+def nyse_large(base, ex="nyse"):
+    """NYSE(ex="nyse") 또는 나스닥(ex="nasdaq") 상장사 중 시가총액 100억 달러 이상 {티커: 영문 이름}.
+    S&P500·나스닥100에 이미 있는 종목도 포함해 돌려준다. 두 곳 모두 실패하면 지난번에 저장한 목록을 쓴다."""
+    cache = os.path.join(HERE, f"{ex}_large.json")
     try:
         prev = json.load(open(cache, encoding="utf-8"))
     except Exception:
         prev = {}
     rows = None
-    for name, fn in (("나스닥 스크리너", nyse_from_nasdaq), ("야후 스크리너", nyse_from_yahoo)):
+    for name, fn in (("나스닥 스크리너", lambda: nyse_from_nasdaq(ex)), ("야후 스크리너", lambda: nyse_from_yahoo("NYQ" if ex == "nyse" else "NMS"))):
         try:
             rows = fn()
-            log("NYSE 목록", name, len(rows))
+            log(ex.upper(), "목록", name, len(rows))
             break
         except Exception as e:
-            log("NYSE 목록 받기 실패:", name, str(e)[:200])
+            log(ex.upper(), "목록 받기 실패:", name, str(e)[:200])
     if rows is None:
-        log("NYSE 목록을 못 받아 저장된 목록 사용", len(prev))
+        log(ex.upper(), "목록을 못 받아 저장된 목록 사용", len(prev))
         return prev
     rows.sort(key=lambda r: -(r[2] or 0))  # 같은 회사의 여러 주식(BRK-A·BRK-B)은 시총 큰 쪽만
     big, bases = {}, {t.split("-")[0] for t in base}
@@ -189,8 +199,8 @@ def nyse_large(base):
             continue
         bases.add(b)
         big[t] = name
-    if len(big) < 150:  # NYSE 시총 100억 달러 이상은 300개 안팎. 너무 적으면 답이 이상한 것
-        log("NYSE 대형주가 너무 적어 저장된 목록 사용", len(big))
+    if len(big) < 100:  # 시총 100억 달러 이상은 거래소마다 수백 개. 너무 적으면 답이 이상한 것
+        log(ex.upper(), "대형주가 너무 적어 저장된 목록 사용", len(big))
         return prev or big
     json.dump(big, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     return big
@@ -458,18 +468,19 @@ def main():
         log("지표를 못 받아 어제 지표 유지", len(stale), stale[:30])
     # NYSE 대형주로만 들어온 종목은 야후 시가총액으로 한 번 더 확인한다.
     # 나스닥 스크리너 목록에는 인수돼 사라진 회사, 시총이 부풀려진 ADR이 가끔 섞여 있다.
-    dropped = [tk for tk in tickers if tk in NYSE_ADDED and results[tk][0]
+    dropped = [tk for tk in tickers if (tk in NYSE_ADDED or tk in NASDAQ_ADDED) and results[tk][0]
                and results[tk][0][0]["k"].get("cap") is not None and results[tk][0][0]["k"]["cap"] < NYSE_KEEP]
     if dropped:
         log("야후 시가총액이 90억 달러 미만이라 뺌:", dropped)
         tickers = [tk for tk in tickers if tk not in dropped]
-        try:
-            cache = os.path.join(HERE, "nyse_large.json")
-            big = json.load(open(cache, encoding="utf-8"))
-            json.dump({t: n for t, n in big.items() if t not in dropped}, open(cache, "w", encoding="utf-8"),
-                      ensure_ascii=False, indent=0, sort_keys=True)
-        except Exception:
-            pass
+        for ex in ("nyse", "nasdaq"):
+            try:
+                cache = os.path.join(HERE, f"{ex}_large.json")
+                big = json.load(open(cache, encoding="utf-8"))
+                json.dump({t: n for t, n in big.items() if t not in dropped}, open(cache, "w", encoding="utf-8"),
+                          ensure_ascii=False, indent=0, sort_keys=True)
+            except Exception:
+                pass
     S, W, fails, done = {}, {}, [], 0
     for tk in tickers:
         res, err = results[tk]
@@ -483,6 +494,8 @@ def main():
                 rec["e"] = eng
                 if tk in NYSE_ADDED and rec["m"] == "US":  # 야후가 거래소를 안 알려줘도 NYSE 목록에서 온 종목
                     rec["m"] = "NYSE"
+                if tk in NASDAQ_ADDED and rec["m"] == "US":
+                    rec["m"] = "NASDAQ"
                 S[tk], W[tk] = rec, w
             else:
                 fails.append(tk)
