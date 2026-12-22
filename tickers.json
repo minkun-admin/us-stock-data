@@ -611,6 +611,20 @@
    "days": 1195,
    "note": "유가·금·금리 대시보드 비트코인(일별, UTC 날짜)"
   },
+  "wti": {
+   "symbol": "CL=F",
+   "freq": "daily",
+   "dp": 2,
+   "days": 1195,
+   "note": "유가·금·금리 대시보드 WTI 유가(근월물 선물, 달러/배럴, 일별)"
+  },
+  "gold": {
+   "symbol": "GC=F",
+   "freq": "daily",
+   "dp": 2,
+   "days": 1195,
+   "note": "유가·금·금리 대시보드 금(근월물 선물, 달러/온스, 일별)"
+  },
   "spx": {
    "symbol": "^GSPC",
    "freq": "daily",

@@ -148,6 +148,9 @@ for sid, sc in CFG.get("series", {}).items():
     if sc["symbol"].endswith("-USD"):  # 코인은 UTC 날짜 기준, 아직 안 끝난 오늘 줄은 뺀다
         today = datetime.datetime.utcnow().date().isoformat()
         rows = [r for r in rows if r[0] < today]
+    if sc["symbol"].endswith("=F"):  # 선물은 미국 동부 17시에 하루 거래가 끝나니, 그 전의 '오늘' 줄과 미래 날짜 줄은 뺀다
+        et = datetime.datetime.utcnow() - datetime.timedelta(hours=5)
+        rows = [r for r in rows if r[0] < et.date().isoformat() or (r[0] == et.date().isoformat() and et.hour >= 17)]
     if sc.get("freq") == "weekly":  # 주마다 마지막 거래일 하나만 남긴다
         wk = {}
         for r in rows:
