@@ -50,7 +50,10 @@ def yahoo_rows(t, rng):
                 o = o or (rows[-1][1] if rows else c)
         if c is None:
             continue
-        d = datetime.datetime.utcfromtimestamp(ts + off).date().isoformat()
+        local = datetime.datetime.utcfromtimestamp(ts + off)
+        if local.hour >= 18:  # 선물은 긴 기간 응답에서 봉 시각이 '전날 저녁 18시(거래 시작)'로 찍혀 있어 실제 거래일은 다음 날이다
+            local += datetime.timedelta(days=1)
+        d = local.date().isoformat()
         rows.append((d, c, o or c, h or c, l or c, v or 0))
     return rows
 
