@@ -22,7 +22,13 @@ def strip(html):
 def search(q, n=10):
     p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": "filetype:bitmap " + q,
          "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 640}
-    j = json.loads(get(API + "?" + urllib.parse.urlencode(p)))
+    for k in range(4):  # 요청이 몰리면 위키미디어가 error 로 답한다 → 쉬었다가 다시
+        j = json.loads(get(API + "?" + urllib.parse.urlencode(p)))
+        if "error" not in j:
+            break
+        print("api error", q, j["error"].get("code"))
+        time.sleep(8 * (k + 1))
+    print("search", q, len((j.get("query") or {}).get("pages", {})))
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda x: x.get("index", 99))
     out = []
     for pg in pages:

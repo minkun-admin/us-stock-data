@@ -1,12 +1,47 @@
 {
- "ship:1": ["marine diesel engine piston", "ship engine cylinder liner", "exhaust valve marine diesel engine"],
- "ship:3": ["ship block shipyard construction", "ship hull section shipyard", "ship under construction dry dock block"],
- "ship:4": ["LPG carrier ship tanks", "gas carrier ship deck tanks", "ship superstructure accommodation block"],
- "ship:5": ["ship deck crane", "deck crane bulk carrier", "marine crane vessel"],
- "ship:7": ["pipe fittings flange", "ship engine room pipes valves", "steel pipe elbow fittings"],
- "ship:8": ["ship cable tray", "marine electrical cable", "power cable drum"],
- "ship:9": ["Ulsan shipyard Hyundai Heavy Industries", "Okpo shipyard Geoje", "Samsung Heavy Industries shipyard"],
- "ship:10": ["crude oil tanker ship", "Aframax tanker", "Suezmax tanker"],
- "ship:11": ["Republic of Korea Navy destroyer", "Dokdo landing ship ROKS", "ROKS frigate"],
- "ship:12": ["ship repair dry dock", "ship in drydock propeller", "ship maintenance hull painting dock"]
+ "ship:1": [
+  "marine engine piston",
+  "cylinder liner engine",
+  "ship engine valve"
+ ],
+ "ship:3": [
+  "shipbuilding block",
+  "ship section shipyard",
+  "ship hull construction shipyard"
+ ],
+ "ship:4": [
+  "LPG carrier",
+  "gas carrier ship",
+  "ship superstructure"
+ ],
+ "ship:5": [
+  "deck crane ship",
+  "ship crane",
+  "floating crane"
+ ],
+ "ship:7": [
+  "pipe fittings",
+  "pipe flange valve",
+  "ship engine room pipes"
+ ],
+ "ship:8": [
+  "cable drum",
+  "electrical cables cross section",
+  "ship cables"
+ ],
+ "ship:9": [
+  "Hyundai Heavy Industries shipyard",
+  "Ulsan shipyard",
+  "Daewoo Shipbuilding Okpo"
+ ],
+ "ship:10": [
+  "oil tanker ship",
+  "crude oil tanker",
+  "Suezmax"
+ ],
+ "ship:11": [
+  "ROKS Dokdo",
+  "Republic of Korea Navy ship",
+  "ROKS destroyer"
+ ]
 }
