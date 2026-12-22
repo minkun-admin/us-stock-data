@@ -1,7 +1,7 @@
 """산업 지도: industry_map.json(산업·단계·종목)에 네이버 증권 일별 종가(최근 약 6개월)를 붙여 data/industry.json 으로 저장한다.
 
 한 줄 = 한 산업의 한 종목
-{ind, indName, indDesc, stages:[[단계 이름, 설명], ...], stage(1부터), code, name, product, px:[[날짜, 종가], ...]}
+{ind, indName, indDesc, stages:[[단계 이름, 설명, (선택) 묶음 이름], ...], stage(1부터), code, name, product, px:[[날짜, 종가], ...]}
 """
 import concurrent.futures as cf, datetime, json, re, time, urllib.request
 
