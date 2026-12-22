@@ -1,134 +1,640 @@
 {
- "ship:1": [],
+ "ship:1": [
+  {
+   "title": "File:Doxford marine engine, Beamish TWM store, 12 July 2008 (03).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Doxford_marine_engine%2C_Beamish_TWM_store%2C_12_July_2008_%2803%29.jpg/960px-Doxford_marine_engine%2C_Beamish_TWM_store%2C_12_July_2008_%2803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Doxford_marine_engine,_Beamish_TWM_store,_12_July_2008_(03).jpg",
+   "license": "CC BY 2.0",
+   "artist": "Terry Whalebone from Bolton, UK",
+   "desc": "Beamish Museum, County Durham, England. This is the transverse beam &amp; top piston of the Doxford 58JS3 engine inside the Tyne &amp; Wear Museums regional sto",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s0.jpg"
+  },
+  {
+   "title": "File:Doxford marine engine, Beamish TWM store, 12 July 2008 (02).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Doxford_marine_engine%2C_Beamish_TWM_store%2C_12_July_2008_%2802%29.jpg/960px-Doxford_marine_engine%2C_Beamish_TWM_store%2C_12_July_2008_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Doxford_marine_engine,_Beamish_TWM_store,_12_July_2008_(02).jpg",
+   "license": "CC BY 2.0",
+   "artist": "Terry Whalebone from Bolton, UK",
+   "desc": "Beamish Museum, County Durham, England. This is the upper piston coolant telescopic pipes of the Doxford 58JS3 engine inside the Tyne &amp; Wear Museums regiona",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s1.jpg"
+  },
+  {
+   "title": "File:Queensland State Archives 6289 Broken Piston November 1958.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Queensland_State_Archives_6289_Broken_Piston_November_1958.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_6289_Broken_Piston_November_1958.png",
+   "license": "Public domain",
+   "artist": "Lands Department, Survey Office, Cartographic Branch, Photographic Section",
+   "desc": "Broken Piston. (Original photo caption makes reference to the Harbours and Marine Department)",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s2.jpg"
+  },
+  {
+   "title": "File:Queensland State Archives 6271 Broken Piston November 1958.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Queensland_State_Archives_6271_Broken_Piston_November_1958.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_6271_Broken_Piston_November_1958.png",
+   "license": "Public domain",
+   "artist": "Lands Department, Survey Office, Cartographic Branch, Photographic Section",
+   "desc": "Broken Piston. (Original photo caption makes reference to the Harbours and Marine Department)",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s3.jpg"
+  },
+  {
+   "title": "File:Queensland State Archives 6269 Broken Piston November 1958.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Queensland_State_Archives_6269_Broken_Piston_November_1958.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_6269_Broken_Piston_November_1958.png",
+   "license": "Public domain",
+   "artist": "Lands Department, Survey Office, Cartographic Branch, Photographic Section",
+   "desc": "Broken Piston. (Original photo caption makes reference to the Harbours and Marine Department)",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s4.jpg"
+  },
+  {
+   "title": "File:Doxford marine engine, Beamish TWM store, 12 July 2008 (07).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Doxford_marine_engine%2C_Beamish_TWM_store%2C_12_July_2008_%2807%29.jpg/960px-Doxford_marine_engine%2C_Beamish_TWM_store%2C_12_July_2008_%2807%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Doxford_marine_engine,_Beamish_TWM_store,_12_July_2008_(07).jpg",
+   "license": "CC BY 2.0",
+   "artist": "Terry Whalebone from Bolton, UK",
+   "desc": "Beamish Museum, County Durham, England. This is the lower piston bottom end bearing of the Doxford 58JS3 engine inside the Tyne &amp; Wear Museums regional stor",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s5.jpg"
+  },
+  {
+   "title": "File:Queensland State Archives 6270 Broken Piston November 1958.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/10/Queensland_State_Archives_6270_Broken_Piston_November_1958.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_6270_Broken_Piston_November_1958.png",
+   "license": "Public domain",
+   "artist": "Lands Department, Survey Office, Cartographic Branch, Photographic Section",
+   "desc": "Broken Piston. (Original photo caption makes reference to the Harbours and Marine Department)",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s6.jpg"
+  },
+  {
+   "title": "File:Queensland State Archives 6286 Broken Piston November 1958.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Queensland_State_Archives_6286_Broken_Piston_November_1958.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_6286_Broken_Piston_November_1958.png",
+   "license": "Public domain",
+   "artist": "Lands Department, Survey Office, Cartographic Branch, Photographic Section",
+   "desc": "Broken Piston. (Original photo caption makes reference to the Harbours and Marine Department)",
+   "query": "marine engine piston",
+   "file": "images/cand/ship_1_s7.jpg"
+  }
+ ],
  "ship:3": [
   {
-   "title": "File:Ship Building - Wooden - Alabama Drydock And Shipbuilding Co. - ALABAMA DRY DOCK AND SHIPBUILDING COMPANY, PINTO DOCK DEPT., MOBILE, ALABAMA. - NARA - 55249749.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ship_Building_-_Wooden_-_Alabama_Drydock_And_Shipbuilding_Co._-_ALABAMA_DRY_DOCK_AND_SHIPBUILDING_COMPANY%2C_PINTO_DOCK_DEPT.%2C_MOBILE%2C_ALABAMA._-_NARA_-_55249749.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ship_Building_-_Wooden_-_Alabama_Drydock_And_Shipbuilding_Co._-_ALABAMA_DRY_DOCK_AND_SHIPBUILDING_COMPANY,_PINTO_DOCK_DEPT.,_MOBILE,_ALABAMA._-_NARA_-_55249749.jpg",
-   "license": "Public domain",
-   "artist": "Unknown authorUnknown author or not provided",
-   "desc": "Scope and content: Description: Original Caption: ALABAMA DRY DOCK AND SHIPBUILDING COMPANY, PINTO DOCK DEPT., MOBILE, ALABAMA. Picture records progress on the ",
-   "query": "ship under construction dry dock block",
+   "title": "File:Nile cruise ship shipyard 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Nile_cruise_ship_shipyard_02.jpg/960px-Nile_cruise_ship_shipyard_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Nile_cruise_ship_shipyard_02.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Ad Meskens",
+   "desc": "Nile cruise ship being built on a shipyard along the Nile between Rizeiqat and Nag Siteih.",
+   "query": "ship section shipyard",
    "file": "images/cand/ship_3_s0.jpg"
   },
   {
-   "title": "File:Randell Dry Dock and Paddle Steamer Marion in Mannum (9156321843).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Randell_Dry_Dock_and_Paddle_Steamer_Marion_in_Mannum_%289156321843%29.jpg/960px-Randell_Dry_Dock_and_Paddle_Steamer_Marion_in_Mannum_%289156321843%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Randell_Dry_Dock_and_Paddle_Steamer_Marion_in_Mannum_(9156321843).jpg",
-   "license": "CC BY-SA 2.0",
-   "artist": "denisbin from Adelaide, Australia",
-   "desc": "The historic port township of Mannum is located in one of the very scenic regions of the Murray where high cliffs of Tertiary limestone have been exposed by the",
-   "query": "ship under construction dry dock block",
+   "title": "File:Nile cruise ship shipyard 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Nile_cruise_ship_shipyard_03.jpg/960px-Nile_cruise_ship_shipyard_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Nile_cruise_ship_shipyard_03.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Ad Meskens",
+   "desc": "Nile cruise ship being built on a shipyard along the Nile between Rizeiqat and Nag Siteih.",
+   "query": "ship section shipyard",
    "file": "images/cand/ship_3_s1.jpg"
   },
   {
-   "title": "File:Former Walker Flour Mill( or grist mill) in Mannum from 1876 (9156346003).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Former_Walker_Flour_Mill%28_or_grist_mill%29_in_Mannum_from_1876_%289156346003%29.jpg/960px-Former_Walker_Flour_Mill%28_or_grist_mill%29_in_Mannum_from_1876_%289156346003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Former_Walker_Flour_Mill(_or_grist_mill)_in_Mannum_from_1876_(9156346003).jpg",
-   "license": "CC BY-SA 2.0",
-   "artist": "denisbin from Adelaide, Australia",
-   "desc": "Walkers built the mill in 1876 and the family operated it as a flour mill for 102 years until 1978. The historic port township of Mannum is located in one of th",
-   "query": "ship under construction dry dock block",
+   "title": "File:Seattle - South Ship Canal Trail - looking west along Foss Shipyard 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Seattle_-_South_Ship_Canal_Trail_-_looking_west_along_Foss_Shipyard_01.jpg/960px-Seattle_-_South_Ship_Canal_Trail_-_looking_west_along_Foss_Shipyard_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_South_Ship_Canal_Trail_-_looking_west_along_Foss_Shipyard_01.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Joe Mabel",
+   "desc": "Looking west on South Ship Canal Trail, Seattle, Washington; Foss Shipyard at right.",
+   "query": "ship section shipyard",
    "file": "images/cand/ship_3_s2.jpg"
   },
   {
-   "title": "File:Water pool along Reedy Creek at Mannum waterfalls South Australia. (9158527122).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Water_pool_along_Reedy_Creek_at_Mannum_waterfalls_South_Australia._%289158527122%29.jpg/960px-Water_pool_along_Reedy_Creek_at_Mannum_waterfalls_South_Australia._%289158527122%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Water_pool_along_Reedy_Creek_at_Mannum_waterfalls_South_Australia._(9158527122).jpg",
-   "license": "CC BY-SA 2.0",
-   "artist": "denisbin from Adelaide, Australia",
-   "desc": "The historic port township of Mannum is located in one of the very scenic regions of the Murray where high cliffs of Tertiary limestone have been exposed by the",
-   "query": "ship under construction dry dock block",
+   "title": "File:Gdańsk Shipyard 2011.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Gda%C5%84sk_Shipyard_2011.JPG/960px-Gda%C5%84sk_Shipyard_2011.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk_Shipyard_2011.JPG",
+   "license": "CC BY-SA 3.0",
+   "artist": "Artur Andrzej",
+   "desc": "The Gdańsk Shipyard in Gdańsk (Poland), \"Syn Antares\" under construction.",
+   "query": "ship section shipyard",
    "file": "images/cand/ship_3_s3.jpg"
+  },
+  {
+   "title": "File:Nile cruise ship shipyard.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nile_cruise_ship_shipyard.JPG/960px-Nile_cruise_ship_shipyard.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Nile_cruise_ship_shipyard.JPG",
+   "license": "CC BY-SA 3.0",
+   "artist": "Ad Meskens",
+   "desc": "Nile cruise ship being built on a shipyard along the Nile between Rizeiqat and Nag Siteih.",
+   "query": "ship section shipyard",
+   "file": "images/cand/ship_3_s4.jpg"
+  },
+  {
+   "title": "File:Liquid hydrogen tank section of SUISO FRONTIER at Kawasaki Heavy Industries Kobe Shipyard October 18, 2020.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Liquid_hydrogen_tank_section_of_SUISO_FRONTIER_at_Kawasaki_Heavy_Industries_Kobe_Shipyard_October_18%2C_2020.jpg/960px-Liquid_hydrogen_tank_section_of_SUISO_FRONTIER_at_Kawasaki_Heavy_Industries_Kobe_Shipyard_October_18%2C_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Liquid_hydrogen_tank_section_of_SUISO_FRONTIER_at_Kawasaki_Heavy_Industries_Kobe_Shipyard_October_18,_2020.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Hunini",
+   "desc": "液化水素運搬船「すいそ ふろんてぃあ」 液体水素貯蔵区画。2020年10月18日 川崎重工神戸工場にて。",
+   "query": "ship section shipyard",
+   "file": "images/cand/ship_3_s5.jpg"
+  },
+  {
+   "title": "File:Seattle - Foss Shipyard 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Seattle_-_Foss_Shipyard_10.jpg/960px-Seattle_-_Foss_Shipyard_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Foss_Shipyard_10.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Joe Mabel",
+   "desc": "Foss Shipyard, seen from South Ship Canal Trail, Seattle, Washington.",
+   "query": "ship section shipyard",
+   "file": "images/cand/ship_3_s6.jpg"
+  },
+  {
+   "title": "File:\"Shipyard Bulletin\" \"The Ship that Jack Built.\" cartoon, June 1918 (cropped).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%22Shipyard_Bulletin%22_%22The_Ship_that_Jack_Built.%22_cartoon%2C_June_1918_%28cropped%29.jpg/960px-%22Shipyard_Bulletin%22_%22The_Ship_that_Jack_Built.%22_cartoon%2C_June_1918_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%22Shipyard_Bulletin%22_%22The_Ship_that_Jack_Built.%22_cartoon,_June_1918_(cropped).jpg",
+   "license": "Public domain",
+   "artist": "Unknown authorUnknown author or not provided",
+   "desc": "",
+   "query": "ship section shipyard",
+   "file": "images/cand/ship_3_s7.jpg"
   }
  ],
- "ship:4": [],
- "ship:5": [],
- "ship:7": [],
- "ship:8": [],
- "ship:9": [],
- "ship:10": [],
- "ship:11": [],
- "ship:12": [
+ "ship:4": [
   {
-   "title": "File:Wielingen old propeller in Drydock p6, Antwerp, Belgium.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Wielingen_old_propeller_in_Drydock_p6%2C_Antwerp%2C_Belgium.jpg/960px-Wielingen_old_propeller_in_Drydock_p6%2C_Antwerp%2C_Belgium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Wielingen_old_propeller_in_Drydock_p6,_Antwerp,_Belgium.jpg",
+   "title": "File:Mozah, Nakilat's flagship vessel.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Mozah%2C_Nakilat%27s_flagship_vessel.JPG/960px-Mozah%2C_Nakilat%27s_flagship_vessel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mozah,_Nakilat%27s_flagship_vessel.JPG",
+   "license": "CC BY-SA 4.0",
+   "artist": "Nakilat",
+   "desc": "Mozah, Nakilat's flagship vessel, at Ras Laffan",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s0.jpg"
+  },
+  {
+   "title": "File:Gas Zeus, 07.06.2021.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Gas_Zeus%2C_07.06.2021.jpg/960px-Gas_Zeus%2C_07.06.2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gas_Zeus,_07.06.2021.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "VileGecko",
+   "desc": "LPG carrier Gas Zeus",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s1.jpg"
+  },
+  {
+   "title": "File:Liquified Natural Gas carrier.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Liquified_Natural_Gas_carrier.jpg/960px-Liquified_Natural_Gas_carrier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Liquified_Natural_Gas_carrier.jpg",
+   "license": "CC BY 2.0",
+   "artist": "Derek Keats",
+   "desc": "Liquified Natural Gas carrier, off Sea Point photographed from Signal Hill.",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s2.jpg"
+  },
+  {
+   "title": "File:MARAN GAS MYSTRAS (36007639596).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/MARAN_GAS_MYSTRAS_%2836007639596%29.jpg/960px-MARAN_GAS_MYSTRAS_%2836007639596%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MARAN_GAS_MYSTRAS_(36007639596).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "kees torn",
+   "desc": "Nijlhaven Europoort 20-7-2017",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s3.jpg"
+  },
+  {
+   "title": "File:MARAN GAS POSIDONIA (48050954768).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/MARAN_GAS_POSIDONIA_%2848050954768%29.jpg/960px-MARAN_GAS_POSIDONIA_%2848050954768%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MARAN_GAS_POSIDONIA_(48050954768).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "kees torn",
+   "desc": "Nijlhaven Europoort 12-6-2019",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s4.jpg"
+  },
+  {
+   "title": "File:DIAMOND GAS VICTORIA (52119849814).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/DIAMOND_GAS_VICTORIA_%2852119849814%29.jpg/960px-DIAMOND_GAS_VICTORIA_%2852119849814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:DIAMOND_GAS_VICTORIA_(52119849814).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "kees torn",
+   "desc": "Rondvaart Hoek van Holland / Europoort 3-6-2022",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s5.jpg"
+  },
+  {
+   "title": "File:Gas Carrier.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gas_Carrier.JPG/960px-Gas_Carrier.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gas_Carrier.JPG",
+   "license": "CC BY-SA 3.0",
+   "artist": "Slecter",
+   "desc": "Gas Carrier",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s6.jpg"
+  },
+  {
+   "title": "File:Car carrier Auto Energy.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Car_carrier_Auto_Energy.jpg/960px-Car_carrier_Auto_Energy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Car_carrier_Auto_Energy.jpg",
    "license": "CC0",
-   "artist": "AlfvanBeem",
-   "desc": "F910 Wielingen old propeller in Drydock",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s0.jpg"
-  },
+   "artist": "Tvabutzku1234",
+   "desc": "Arrival of the car carrier Auto Energy in Bremerhaven, Germany. The vessel is a dual fuel LNG ship which means it is capable of running on LNG fuel (Liquified N",
+   "query": "gas carrier ship",
+   "file": "images/cand/ship_4_s7.jpg"
+  }
+ ],
+ "ship:5": [
   {
-   "title": "File:Wielingen propellers in Drydock p6, Antwerp, Belgium.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Wielingen_propellers_in_Drydock_p6%2C_Antwerp%2C_Belgium.jpg/960px-Wielingen_propellers_in_Drydock_p6%2C_Antwerp%2C_Belgium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Wielingen_propellers_in_Drydock_p6,_Antwerp,_Belgium.jpg",
+   "title": "File:Eriksberg shipyard crane.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Eriksberg_shipyard_crane.jpg/960px-Eriksberg_shipyard_crane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eriksberg_shipyard_crane.jpg",
    "license": "CC0",
-   "artist": "AlfvanBeem",
-   "desc": "F910 Wielingen new propellers in Drydock",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s1.jpg"
+   "artist": "W.carter",
+   "desc": "The crane at the former Eriksberg Ship Yard on the North shore of Göta Älv, Gothenburg, Sweden, as seen from the upper deck of Stena Danica.",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s0.jpg"
   },
   {
-   "title": "File:Ship-propeller 2000.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ship-propeller_2000.jpg/960px-Ship-propeller_2000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ship-propeller_2000.jpg",
+   "title": "File:Deck crane of the RV Kaimei.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Deck_crane_of_the_RV_Kaimei.jpg/960px-Deck_crane_of_the_RV_Kaimei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Deck_crane_of_the_RV_Kaimei.jpg",
    "license": "CC BY-SA 4.0",
-   "artist": "US gov",
-   "desc": "A large 6-bladed R-H ship's propeller",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s2.jpg"
+   "artist": "nachtjagd",
+   "desc": "海底広域研究船「かいめい」、右舷側のクレーン。",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s1.jpg"
   },
   {
-   "title": "File:MT Alaskan Navigator in Drydock (Stern).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/MT_Alaskan_Navigator_in_Drydock_%28Stern%29.jpg/960px-MT_Alaskan_Navigator_in_Drydock_%28Stern%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:MT_Alaskan_Navigator_in_Drydock_(Stern).jpg",
+   "title": "File:US Navy 031106-N-4190W-002 Members of the ship's crash and salvage team steady an F-14 Tomcat training aircraft during flight deck crane and salvage operations on the flight deck of the aircraft carrier USS John F. Kennedy.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/US_Navy_031106-N-4190W-002_Members_of_the_ship%27s_crash_and_salvage_team_steady_an_F-14_Tomcat_training_aircraft_during_flight_deck_crane_and_salvage_operations_on_the_flight_deck_of_the_aircraft_carrier_USS_John_F._Kennedy.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_031106-N-4190W-002_Members_of_the_ship%27s_crash_and_salvage_team_steady_an_F-14_Tomcat_training_aircraft_during_flight_deck_crane_and_salvage_operations_on_the_flight_deck_of_the_aircraft_carrier_USS_John_F._Kennedy.jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy photo by Photographer's Mate 3rd Class Christian Weibull.",
+   "desc": "Mayport, Fla. (Nov. 6, 2003) – Members of the ship’s crash and salvage team steady an Grumman F-14A-110-GR Tomcat training aircraft (BuNo 161147) during flight ",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s2.jpg"
+  },
+  {
+   "title": "File:US Navy 090608-N-5787K-001 A 154,000-pound Manitowoc crane is lifted off the deck of the Military Sealift Command crane ship SS Cornhusker State (T-ACS 6).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/US_Navy_090608-N-5787K-001_A_154%2C000-pound_Manitowoc_crane_is_lifted_off_the_deck_of_the_Military_Sealift_Command_crane_ship_SS_Cornhusker_State_%28T-ACS_6%29.jpg/960px-US_Navy_090608-N-5787K-001_A_154%2C000-pound_Manitowoc_crane_is_lifted_off_the_deck_of_the_Military_Sealift_Command_crane_ship_SS_Cornhusker_State_%28T-ACS_6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_090608-N-5787K-001_A_154,000-pound_Manitowoc_crane_is_lifted_off_the_deck_of_the_Military_Sealift_Command_crane_ship_SS_Cornhusker_State_(T-ACS_6).jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy photo by Mass Communication Specialist 2nd Class Meranda L. Keller",
+   "desc": "GUANTANAMO BAY, Cuba (June 8, 2009) A 154,000-pound Manitowoc crane is lifted off the deck of the Military Sealift Command crane ship SS Cornhusker State (T-ACS",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s3.jpg"
+  },
+  {
+   "title": "File:Flemish rope coils on the deck of the Dar Młodzieży, Doca de Alcântara, Lisbon, Portugal julesvernex2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flemish_rope_coils_on_the_deck_of_the_Dar_M%C5%82odzie%C5%BCy%2C_Doca_de_Alc%C3%A2ntara%2C_Lisbon%2C_Portugal_julesvernex2.jpg/960px-Flemish_rope_coils_on_the_deck_of_the_Dar_M%C5%82odzie%C5%BCy%2C_Doca_de_Alc%C3%A2ntara%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Flemish_rope_coils_on_the_deck_of_the_Dar_M%C5%82odzie%C5%BCy,_Doca_de_Alc%C3%A2ntara,_Lisbon,_Portugal_julesvernex2.jpg",
    "license": "CC BY-SA 4.0",
-   "artist": "Alexgilmore85",
-   "desc": "M/T Alaskan Navigator in drydock undergoing routine maintenance to her twin rudders and propellers.",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s3.jpg"
+   "artist": "Jules Verne Times Two",
+   "desc": "Flemish rope coils on the deck of the Dar Młodzieży, Doca de Alcântara, Lisbon, Portugal",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s4.jpg"
   },
   {
-   "title": "File:Polished ship propeller.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Polished_ship_propeller.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Polished_ship_propeller.jpg",
+   "title": "File:US Navy 101117-N-8335D-113 A Humvee is lifted out of the well deck by the 60-ton crane aboard the amphibious dock landing ship USS Tortuga (LSD 46).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/US_Navy_101117-N-8335D-113_A_Humvee_is_lifted_out_of_the_well_deck_by_the_60-ton_crane_aboard_the_amphibious_dock_landing_ship_USS_Tortuga_%28LSD_46%29.jpg/960px-US_Navy_101117-N-8335D-113_A_Humvee_is_lifted_out_of_the_well_deck_by_the_60-ton_crane_aboard_the_amphibious_dock_landing_ship_USS_Tortuga_%28LSD_46%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_101117-N-8335D-113_A_Humvee_is_lifted_out_of_the_well_deck_by_the_60-ton_crane_aboard_the_amphibious_dock_landing_ship_USS_Tortuga_(LSD_46).jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy photo by Mass Communication Specialist 1st Class Richard Doolin",
+   "desc": "PACIFIC OCEAN (Nov. 17, 2010) A Humvee is lifted out of the well deck by the 60-ton crane aboard the amphibious dock landing ship USS Tortuga (LSD 46). Tortuga ",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s5.jpg"
+  },
+  {
+   "title": "File:Deck of Finnpolaris during the Indian Antarctic expedition, 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Deck_of_Finnpolaris_during_the_Indian_Antarctic_expedition%2C_1983.jpg/960px-Deck_of_Finnpolaris_during_the_Indian_Antarctic_expedition%2C_1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Deck_of_Finnpolaris_during_the_Indian_Antarctic_expedition,_1983.jpg",
    "license": "CC BY-SA 4.0",
-   "artist": "A. Ochoa",
-   "desc": "Polished propeller ship in one of the dry docks of the shipyard Astander (Cantabria, Spain).",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s4.jpg"
+   "artist": "Pavan Nair",
+   "desc": "The ship Finnpolaris weighed 3,000 tonnes when the Indian expedition reached Antarctica. On its deck as seen in the photo, a snow vehicle is about to be unloade",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s6.jpg"
   },
   {
-   "title": "File:Fairplay-21 IMO 9148752, bow propeller, Call Sign PFBY in drydock Port of Antwerp, Belgium, pic6.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Fairplay-21_IMO_9148752%2C_bow_propeller%2C_Call_Sign_PFBY_in_drydock_Port_of_Antwerp%2C_Belgium%2C_pic6.JPG/960px-Fairplay-21_IMO_9148752%2C_bow_propeller%2C_Call_Sign_PFBY_in_drydock_Port_of_Antwerp%2C_Belgium%2C_pic6.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Fairplay-21_IMO_9148752,_bow_propeller,_Call_Sign_PFBY_in_drydock_Port_of_Antwerp,_Belgium,_pic6.JPG",
+   "title": "File:US Navy 101117-N-8335D-227 A Humvee is lifted out of the well deck by the 60-ton crane aboard the amphibious dock landing ship USS Tortuga (LSD 46).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/US_Navy_101117-N-8335D-227_A_Humvee_is_lifted_out_of_the_well_deck_by_the_60-ton_crane_aboard_the_amphibious_dock_landing_ship_USS_Tortuga_%28LSD_46%29.jpg/960px-US_Navy_101117-N-8335D-227_A_Humvee_is_lifted_out_of_the_well_deck_by_the_60-ton_crane_aboard_the_amphibious_dock_landing_ship_USS_Tortuga_%28LSD_46%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_101117-N-8335D-227_A_Humvee_is_lifted_out_of_the_well_deck_by_the_60-ton_crane_aboard_the_amphibious_dock_landing_ship_USS_Tortuga_(LSD_46).jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy photo by Mass Communication Specialist 1st Class Richard Doolin",
+   "desc": "PACIFIC OCEAN (Nov. 17, 2010) A Humvee is lifted out of the well deck by the 60-ton crane aboard the amphibious dock landing ship USS Tortuga (LSD 46). Tortuga ",
+   "query": "deck crane ship",
+   "file": "images/cand/ship_5_s7.jpg"
+  }
+ ],
+ "ship:7": [
+  {
+   "title": "File:1 In Steam Globe Valve Parts 2019.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/1_In_Steam_Globe_Valve_Parts_2019.jpg/960px-1_In_Steam_Globe_Valve_Parts_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:1_In_Steam_Globe_Valve_Parts_2019.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Mairi Dulaney",
+   "desc": "Here we have the complete set of parts for a one inch globe valve. Starting up at the upper right corner, we have the body, and moving on from there in a clockw",
+   "query": "pipe flange valve",
+   "file": "images/cand/ship_7_s0.jpg"
+  },
+  {
+   "title": "File:Fotothek df ps 0000281 002 Blick in einen Betonschacht, in dem Schweißer an Rohr.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Fotothek_df_ps_0000281_002_Blick_in_einen_Betonschacht%2C_in_dem_Schwei%C3%9Fer_an_Rohr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Fotothek_df_ps_0000281_002_Blick_in_einen_Betonschacht,_in_dem_Schwei%C3%9Fer_an_Rohr.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "artist": "Richard Peter",
+   "desc": "Original image description from the Deutsche FotothekBlick in einen Betonschacht, in dem Schweißer an Rohrleitungen mit Armaturen arbeiten",
+   "query": "pipe flange valve",
+   "file": "images/cand/ship_7_s1.jpg"
+  },
+  {
+   "title": "File:Fotothek df ps 0000281 001 Blick in einen Betonschacht, in dem Schweißer an Rohr.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Fotothek_df_ps_0000281_001_Blick_in_einen_Betonschacht%2C_in_dem_Schwei%C3%9Fer_an_Rohr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Fotothek_df_ps_0000281_001_Blick_in_einen_Betonschacht,_in_dem_Schwei%C3%9Fer_an_Rohr.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "artist": "Richard Peter",
+   "desc": "Original image description from the Deutsche FotothekBlick in einen Betonschacht, in dem Schweißer an Rohrleitungen mit Armaturen arbeiten",
+   "query": "pipe flange valve",
+   "file": "images/cand/ship_7_s2.jpg"
+  },
+  {
+   "title": "File:Paasch Illus Mar Ency 1890 pl 53 - Side view of compound engine 0001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Paasch_Illus_Mar_Ency_1890_pl_53_-_Side_view_of_compound_engine_0001.jpg/960px-Paasch_Illus_Mar_Ency_1890_pl_53_-_Side_view_of_compound_engine_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paasch_Illus_Mar_Ency_1890_pl_53_-_Side_view_of_compound_engine_0001.jpg",
+   "license": "Public domain",
+   "artist": "Captain Paasch, Heinrich, 1835-1904.",
+   "desc": "1. Bed-plate. 2. Cylinder-columns. 3. Cylinder. 4. Cylinder-cover. 5. Slide-valve-casing-door. 6. Escape-valve. 7. Stuffing-box. 8. Piston-rod. 9. Piston-rod-cr",
+   "query": "pipe flange valve",
+   "file": "images/cand/ship_7_s3.jpg"
+  },
+  {
+   "title": "File:US432260-Figure1.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/US432260-Figure1.png/960px-US432260-Figure1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US432260-Figure1.png",
+   "license": "Public domain",
+   "artist": "George B. Brayton",
+   "desc": "Hydrocarbon-engine",
+   "query": "pipe flange valve",
+   "file": "images/cand/ship_7_s4.jpg"
+  },
+  {
+   "title": "File:Virginia V (ship, 1922) engine hold 01 - furnace & pipes under boiler.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Virginia_V_%28ship%2C_1922%29_engine_hold_01_-_furnace_%26_pipes_under_boiler.jpg/960px-Virginia_V_%28ship%2C_1922%29_engine_hold_01_-_furnace_%26_pipes_under_boiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Virginia_V_(ship,_1922)_engine_hold_01_-_furnace_%26_pipes_under_boiler.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Joe Mabel",
+   "desc": "Furnace &amp; pipes under boiler, engine hold of the Virginia V at the Historic Ships Wharf at South Lake Union, Seattle, Washington, U.S.",
+   "query": "ship engine room pipes",
+   "file": "images/cand/ship_7_s5.jpg"
+  },
+  {
+   "title": "File:Virginia V (ship, 1922) engine hold 03 - furnace & pipes under boiler.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Virginia_V_%28ship%2C_1922%29_engine_hold_03_-_furnace_%26_pipes_under_boiler.jpg/960px-Virginia_V_%28ship%2C_1922%29_engine_hold_03_-_furnace_%26_pipes_under_boiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Virginia_V_(ship,_1922)_engine_hold_03_-_furnace_%26_pipes_under_boiler.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Joe Mabel",
+   "desc": "Furnace &amp; pipes under boiler, engine hold of the Virginia V at the Historic Ships Wharf at South Lake Union, Seattle, Washington, U.S.",
+   "query": "ship engine room pipes",
+   "file": "images/cand/ship_7_s6.jpg"
+  },
+  {
+   "title": "File:Virginia V (ship, 1922) engine hold 02 - furnace & pipes under boiler.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Virginia_V_%28ship%2C_1922%29_engine_hold_02_-_furnace_%26_pipes_under_boiler.jpg/960px-Virginia_V_%28ship%2C_1922%29_engine_hold_02_-_furnace_%26_pipes_under_boiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Virginia_V_(ship,_1922)_engine_hold_02_-_furnace_%26_pipes_under_boiler.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Joe Mabel",
+   "desc": "Furnace &amp; pipes under boiler, engine hold of the Virginia V at the Historic Ships Wharf at South Lake Union, Seattle, Washington, U.S.",
+   "query": "ship engine room pipes",
+   "file": "images/cand/ship_7_s7.jpg"
+  }
+ ],
+ "ship:8": [
+  {
+   "title": "File:150 kV 3-Phase Submarine Cable.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/150_kV_3-Phase_Submarine_Cable.jpg/960px-150_kV_3-Phase_Submarine_Cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:150_kV_3-Phase_Submarine_Cable.jpg",
+   "license": "CC BY 4.0",
+   "artist": "Eduardo Sanchez",
+   "desc": "Cross section view of a 150 kV 3-phase submarine power cable. Image captured at Deutsches Museum Munich.",
+   "query": "electrical cables cross section",
+   "file": "images/cand/ship_8_s0.jpg"
+  },
+  {
+   "title": "File:143. Sections of Various High-tension Cables.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/143._Sections_of_Various_High-tension_Cables.jpg/960px-143._Sections_of_Various_High-tension_Cables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:143._Sections_of_Various_High-tension_Cables.jpg",
+   "license": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "desc": "see image title - first number is figure or diagram number. See list of illustrations in source ( https://archive.org/stream/electricrailwaye01pars#page/n11/mod",
+   "query": "electrical cables cross section",
+   "file": "images/cand/ship_8_s1.jpg"
+  },
+  {
+   "title": "File:400 kV Underground Cable.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/400_kV_Underground_Cable.jpg/960px-400_kV_Underground_Cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:400_kV_Underground_Cable.jpg",
+   "license": "CC BY 4.0",
+   "artist": "Eduardo Sanchez",
+   "desc": "Cross section of a 400 kV underground power cable. Photo captured at the Deutsches Museum Munich.",
+   "query": "electrical cables cross section",
+   "file": "images/cand/ship_8_s2.jpg"
+  },
+  {
+   "title": "File:NIE Cable.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8e/NIE_Cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:NIE_Cable.jpg",
+   "license": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "desc": "A diagram of the structure of an underground electrical cable.",
+   "query": "electrical cables cross section",
+   "file": "images/cand/ship_8_s3.jpg"
+  },
+  {
+   "title": "File:Wolfe Island Wind Project Submarine Power Cable.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Wolfe_Island_Wind_Project_Submarine_Power_Cable.jpg/960px-Wolfe_Island_Wind_Project_Submarine_Power_Cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Wolfe_Island_Wind_Project_Submarine_Power_Cable.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Z22",
+   "desc": "Photograph of the cross section (235 mm) of the en:submarine power cable (DC/AC?) used to connect the en:Wolfe Island Wind Farm with the electrical grid.Each on",
+   "query": "electrical cables cross section",
+   "file": "images/cand/ship_8_s4.jpg"
+  }
+ ],
+ "ship:9": [
+  {
+   "title": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Hyundai_Heavy_Industries_Ulsan_Shipyard_from_Jujeon_Beacon_Mound_-_2023-07-24.jpg/960px-Hyundai_Heavy_Industries_Ulsan_Shipyard_from_Jujeon_Beacon_Mound_-_2023-07-24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Heavy_Industries_Ulsan_Shipyard_from_Jujeon_Beacon_Mound_-_2023-07-24.jpg",
    "license": "CC0",
-   "artist": "Alf van Beem",
-   "desc": "Fairplay-21 IMO 9148752, Call Sign PFBY in drydock Port of Antwerp, Belgium.",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s5.jpg"
+   "artist": "Wvdp",
+   "desc": "View of Hyundai Heavy Industries’ Ulsan shipyard with its red gantry cranes, seen from Jujeon Beacon Mound on the coast of the East Sea.",
+   "query": "Ulsan shipyard",
+   "file": "images/cand/ship_9_s0.jpg"
+  }
+ ],
+ "ship:10": [
+  {
+   "title": "File:Crude Oil Tanker in Port Arthur, Texas.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Crude_Oil_Tanker_in_Port_Arthur%2C_Texas.jpg/960px-Crude_Oil_Tanker_in_Port_Arthur%2C_Texas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Crude_Oil_Tanker_in_Port_Arthur,_Texas.jpg",
+   "license": "CC0",
+   "artist": "Quintin Soloviev",
+   "desc": "The crude Oil Tanker \"Eagle Kinabalu\" in Port Arthur, Texas passing by a new LNG facility",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s0.jpg"
   },
   {
-   "title": "File:Nordic - Heckansicht mit Propeller, Rudern und Opferanoden - Bild 3.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Nordic_-_Heckansicht_mit_Propeller%2C_Rudern_und_Opferanoden_-_Bild_3.JPG/960px-Nordic_-_Heckansicht_mit_Propeller%2C_Rudern_und_Opferanoden_-_Bild_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Nordic_-_Heckansicht_mit_Propeller,_Rudern_und_Opferanoden_-_Bild_3.JPG",
+   "title": "File:WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (Ank Kumar, Infosys Limited) 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/WHITE_TRADER_Crude_Oil_Tanker%2C_Bosphorus_Strait%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg/960px-WHITE_TRADER_Crude_Oil_Tanker%2C_Bosphorus_Strait%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:WHITE_TRADER_Crude_Oil_Tanker,_Bosphorus_Strait,_Istanbul,_Turkiye_(Ank_Kumar,_Infosys_Limited)_02.jpg",
    "license": "CC BY-SA 4.0",
-   "artist": "Kleiner Stampfi",
-   "desc": "Hochsee-Bergungsschlepper Nordic, Heckansicht mit Propellern, Ruder und Zink-Opferanoden während eines Revisionsaufenthaltes 2020 in einem Schwimmdock in Bremer",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s6.jpg"
+   "artist": "Ank Kumar",
+   "desc": "The vessel WHITE TRADER (IMO: 9191711, MMSI 538007370) is a Crude Oil Tanker built in 1999 and sails under the flag of Marshall Islands. In this picture from 20",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s1.jpg"
   },
   {
-   "title": "File:Nordic - Heckansicht mit Propeller, Rudern und Opferanoden - Bild 2.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Nordic_-_Heckansicht_mit_Propeller%2C_Rudern_und_Opferanoden_-_Bild_2.JPG/960px-Nordic_-_Heckansicht_mit_Propeller%2C_Rudern_und_Opferanoden_-_Bild_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Nordic_-_Heckansicht_mit_Propeller,_Rudern_und_Opferanoden_-_Bild_2.JPG",
+   "title": "File:WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (Ank Kumar, Infosys Limited) 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/WHITE_TRADER_Crude_Oil_Tanker%2C_Bosphorus_Strait%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg/960px-WHITE_TRADER_Crude_Oil_Tanker%2C_Bosphorus_Strait%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:WHITE_TRADER_Crude_Oil_Tanker,_Bosphorus_Strait,_Istanbul,_Turkiye_(Ank_Kumar,_Infosys_Limited)_01.jpg",
    "license": "CC BY-SA 4.0",
-   "artist": "Kleiner Stampfi",
-   "desc": "Hochsee-Bergungsschlepper Nordic, Heckansicht mit Propellern, Ruder und Zink-Opferanoden während eines Revisionsaufenthaltes 2020 in einem Schwimmdock in Bremer",
-   "query": "ship in drydock propeller",
-   "file": "images/cand/ship_12_s7.jpg"
+   "artist": "Ank Kumar",
+   "desc": "The vessel WHITE TRADER (IMO: 9191711, MMSI 538007370) is a Crude Oil Tanker built in 1999 and sails under the flag of Marshall Islands. In this picture from 20",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s2.jpg"
+  },
+  {
+   "title": "File:WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (Ank Kumar, Infosys Limited) 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/WHITE_TRADER_Crude_Oil_Tanker%2C_Bosphorus_Strait%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_03.jpg/960px-WHITE_TRADER_Crude_Oil_Tanker%2C_Bosphorus_Strait%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:WHITE_TRADER_Crude_Oil_Tanker,_Bosphorus_Strait,_Istanbul,_Turkiye_(Ank_Kumar,_Infosys_Limited)_03.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Ank Kumar",
+   "desc": "The vessel WHITE TRADER (IMO: 9191711, MMSI 538007370) is a Crude Oil Tanker built in 1999 and sails under the flag of Marshall Islands. In this picture from 20",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s3.jpg"
+  },
+  {
+   "title": "File:Oil & Chemical Tanker Jo Kari and Crude Oil Tanker SFL Lion at BP Oil Refinery Jetty, Kwinana, October 2022.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Oil_%26_Chemical_Tanker_Jo_Kari_and_Crude_Oil_Tanker_SFL_Lion_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_October_2022.jpg/960px-Oil_%26_Chemical_Tanker_Jo_Kari_and_Crude_Oil_Tanker_SFL_Lion_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_October_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oil_%26_Chemical_Tanker_Jo_Kari_and_Crude_Oil_Tanker_SFL_Lion_at_BP_Oil_Refinery_Jetty,_Kwinana,_October_2022.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Calistemon",
+   "desc": "The Oil &amp; Chemical Tanker Jo Kari and Crude Oil Tanker SFL Lion at BP Oil Refinery Jetty, Kwinana, Western Australia. The SFL Lion is being assisted in its ",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s4.jpg"
+  },
+  {
+   "title": "File:Oil & Chemical Tanker Venture III and Crude Oil Tanker Golden Shiner at BP Oil Refinery Jetty, Kwinana, December 2022.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Oil_%26_Chemical_Tanker_Venture_III_and_Crude_Oil_Tanker_Golden_Shiner_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_December_2022.jpg/960px-Oil_%26_Chemical_Tanker_Venture_III_and_Crude_Oil_Tanker_Golden_Shiner_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_December_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oil_%26_Chemical_Tanker_Venture_III_and_Crude_Oil_Tanker_Golden_Shiner_at_BP_Oil_Refinery_Jetty,_Kwinana,_December_2022.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Calistemon",
+   "desc": "The Oil &amp; Chemical Tanker Venture III and Crude Oil Tanker Golden Shiner at BP Oil Refinery Jetty, Kwinana, Western Australia.",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s5.jpg"
+  },
+  {
+   "title": "File:Oil & Chemical Tanker Atlantic Prince and Crude Oil Tanker STI Guard at BP Oil Refinery Jetty, Kwinana, November 2023 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Oil_%26_Chemical_Tanker_Atlantic_Prince_and_Crude_Oil_Tanker_STI_Guard_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_November_2023_02.jpg/960px-Oil_%26_Chemical_Tanker_Atlantic_Prince_and_Crude_Oil_Tanker_STI_Guard_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_November_2023_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oil_%26_Chemical_Tanker_Atlantic_Prince_and_Crude_Oil_Tanker_STI_Guard_at_BP_Oil_Refinery_Jetty,_Kwinana,_November_2023_02.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Calistemon",
+   "desc": "The Oil &amp; Chemical Tanker Atlantic Prince (left) and Crude Oil Tanker STI Guard (right) at BP Oil Refinery Jetty, Kwinana, Western Australia.",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s6.jpg"
+  },
+  {
+   "title": "File:Oil & Chemical Tanker Atlantic Prince and Crude Oil Tanker STI Guard at BP Oil Refinery Jetty, Kwinana, November 2023 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Oil_%26_Chemical_Tanker_Atlantic_Prince_and_Crude_Oil_Tanker_STI_Guard_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_November_2023_01.jpg/960px-Oil_%26_Chemical_Tanker_Atlantic_Prince_and_Crude_Oil_Tanker_STI_Guard_at_BP_Oil_Refinery_Jetty%2C_Kwinana%2C_November_2023_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oil_%26_Chemical_Tanker_Atlantic_Prince_and_Crude_Oil_Tanker_STI_Guard_at_BP_Oil_Refinery_Jetty,_Kwinana,_November_2023_01.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Calistemon",
+   "desc": "The Oil &amp; Chemical Tanker Atlantic Prince (left) and Crude Oil Tanker STI Guard (right) at BP Oil Refinery Jetty, Kwinana, Western Australia.",
+   "query": "crude oil tanker",
+   "file": "images/cand/ship_10_s7.jpg"
+  }
+ ],
+ "ship:11": [
+  {
+   "title": "File:2013. 7. 경기함 진수식 Republic of Korea Navy ROK Ship Gyunggi Launching Ceremony (9355694058).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/2013._7._%EA%B2%BD%EA%B8%B0%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Republic_of_Korea_Navy_ROK_Ship_Gyunggi_Launching_Ceremony_%289355694058%29.jpg/960px-2013._7._%EA%B2%BD%EA%B8%B0%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Republic_of_Korea_Navy_ROK_Ship_Gyunggi_Launching_Ceremony_%289355694058%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2013._7._%EA%B2%BD%EA%B8%B0%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Republic_of_Korea_Navy_ROK_Ship_Gyunggi_Launching_Ceremony_(9355694058).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "대한민국 국군 Republic of Korea Armed Forces",
+   "desc": "'13. 7.18. 두 번째 차기호위함인 경기함 진수식이 울산 현대중공업 조선소에서 거행되었다 촬영자 : 강진욱",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s0.jpg"
+  },
+  {
+   "title": "File:2013. 7. 경기함 진수식 Republic of Korea Navy ROK Ship Gyunggi Launching Ceremony (9355694060).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2013._7._%EA%B2%BD%EA%B8%B0%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Republic_of_Korea_Navy_ROK_Ship_Gyunggi_Launching_Ceremony_%289355694060%29.jpg/960px-2013._7._%EA%B2%BD%EA%B8%B0%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Republic_of_Korea_Navy_ROK_Ship_Gyunggi_Launching_Ceremony_%289355694060%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2013._7._%EA%B2%BD%EA%B8%B0%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Republic_of_Korea_Navy_ROK_Ship_Gyunggi_Launching_Ceremony_(9355694060).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "대한민국 국군 Republic of Korea Armed Forces",
+   "desc": "'13. 7.18. 두 번째 차기호위함인 경기함 진수식이 울산 현대중공업 조선소에서 거행되었다 촬영자 : 강진욱",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s1.jpg"
+  },
+  {
+   "title": "File:2013. 3 해군 5성분전단 55전대 해난구조대 Republic of Korea Navy SSU (Ship Salvage Unit) (8596153667).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2013._3_%ED%95%B4%EA%B5%B0_5%EC%84%B1%EB%B6%84%EC%A0%84%EB%8B%A8_55%EC%A0%84%EB%8C%80_%ED%95%B4%EB%82%9C%EA%B5%AC%EC%A1%B0%EB%8C%80_Republic_of_Korea_Navy_SSU_%28Ship_Salvage_Unit%29_%288596153667%29.jpg/960px-2013._3_%ED%95%B4%EA%B5%B0_5%EC%84%B1%EB%B6%84%EC%A0%84%EB%8B%A8_55%EC%A0%84%EB%8C%80_%ED%95%B4%EB%82%9C%EA%B5%AC%EC%A1%B0%EB%8C%80_Republic_of_Korea_Navy_SSU_%28Ship_Salvage_Unit%29_%288596153667%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2013._3_%ED%95%B4%EA%B5%B0_5%EC%84%B1%EB%B6%84%EC%A0%84%EB%8B%A8_55%EC%A0%84%EB%8C%80_%ED%95%B4%EB%82%9C%EA%B5%AC%EC%A1%B0%EB%8C%80_Republic_of_Korea_Navy_SSU_(Ship_Salvage_Unit)_(8596153667).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "대한민국 국군 Republic of Korea Armed Forces",
+   "desc": "헬기를 이용, 사고현장에 도착한 해난구조대 항공구조사가 직접투입 방식으로 신속하게 뛰어내리고 있다.",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s2.jpg"
+  },
+  {
+   "title": "File:US Navy 110609-N-ZZ999-001 Republic of Korea Navy sailors assigned to the Korean navy submarine rescue ship ROKS Cheong Hae Jin (ARS 21) recover U.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/US_Navy_110609-N-ZZ999-001_Republic_of_Korea_Navy_sailors_assigned_to_the_Korean_navy_submarine_rescue_ship_ROKS_Cheong_Hae_Jin_%28ARS_21%29_recover_U.jpg/960px-US_Navy_110609-N-ZZ999-001_Republic_of_Korea_Navy_sailors_assigned_to_the_Korean_navy_submarine_rescue_ship_ROKS_Cheong_Hae_Jin_%28ARS_21%29_recover_U.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_110609-N-ZZ999-001_Republic_of_Korea_Navy_sailors_assigned_to_the_Korean_navy_submarine_rescue_ship_ROKS_Cheong_Hae_Jin_(ARS_21)_recover_U.jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy photo by Lt. j.g. Chris Van Allen",
+   "desc": "KOREAN STRAIT (June 9, 2011) Republic of Korea Navy sailors assigned to the Korean navy submarine rescue ship ROKS Cheong Hae Jin (ARS 21) recover U.S. navy min",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s3.jpg"
+  },
+  {
+   "title": "File:US, Republic of Korea Navy Divers Kick Off SALVEX Korea 2025 (8964381).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/US%2C_Republic_of_Korea_Navy_Divers_Kick_Off_SALVEX_Korea_2025_%288964381%29.jpg/960px-US%2C_Republic_of_Korea_Navy_Divers_Kick_Off_SALVEX_Korea_2025_%288964381%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US,_Republic_of_Korea_Navy_Divers_Kick_Off_SALVEX_Korea_2025_(8964381).jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy photo by Petty Officer 2nd Class Jordan Jennings",
+   "desc": "JINHAE NAVAL BASE, Republic of Korea (April 7, 2025) Rear Adm. Todd F. Cimicata, commander, Logistics Group Western Pacific/Task Force 73 (COMLOG WESTPAC/CTF-73",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s4.jpg"
+  },
+  {
+   "title": "File:C7F Attends Republic of Korea Navy Fleet Review Closing Ceremony (9346910).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/C7F_Attends_Republic_of_Korea_Navy_Fleet_Review_Closing_Ceremony_%289346910%29.jpg/960px-C7F_Attends_Republic_of_Korea_Navy_Fleet_Review_Closing_Ceremony_%289346910%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C7F_Attends_Republic_of_Korea_Navy_Fleet_Review_Closing_Ceremony_(9346910).jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy USNF-7F by Petty Officer 1st Class Belen Saldana",
+   "desc": "BUSAN, South Korea (Sept. 27, 2025) Closing ceremony for the Republic of Korea Navy Fleet Review aboard the Dokdo-class amphibious assault ship ROKS Marado (LPH",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s5.jpg"
+  },
+  {
+   "title": "File:Republic of Korea ship Gadeok (LSM 653) approaches beach.jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Republic_of_Korea_ship_Gadeok_%28LSM_653%29_approaches_beach.jpeg/960px-Republic_of_Korea_ship_Gadeok_%28LSM_653%29_approaches_beach.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_ship_Gadeok_(LSM_653)_approaches_beach.jpeg",
+   "license": "Public domain",
+   "artist": "J. O. GLENN JOCHUM",
+   "desc": "ID: DN-SN-84-09685 Service Depicted: Other Service Operation / Series: TEAM SPIRIT `84 An Republic of Korea tank landing ship [ROKS Gadeok (LSM 653)] approaches",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s6.jpg"
+  },
+  {
+   "title": "File:C7F Attends Republic of Korea Navy Fleet Review Closing Ceremony (9346909).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/C7F_Attends_Republic_of_Korea_Navy_Fleet_Review_Closing_Ceremony_%289346909%29.jpg/960px-C7F_Attends_Republic_of_Korea_Navy_Fleet_Review_Closing_Ceremony_%289346909%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C7F_Attends_Republic_of_Korea_Navy_Fleet_Review_Closing_Ceremony_(9346909).jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy USNF-7F by Petty Officer 1st Class Belen Saldana",
+   "desc": "BUSAN, South Korea (Sept. 27, 2025) Adm. Kang Dong-gil, Republic of Korea Navy (ROKN) Chief of Naval Operations, center, speaks with Rear Adm. Katie Sheldon, vi",
+   "query": "Republic of Korea Navy ship",
+   "file": "images/cand/ship_11_s7.jpg"
   }
  ]
 }
