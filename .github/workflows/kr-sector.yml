@@ -1,4 +1,4 @@
-name: 한국 섹터별 흐름(당일) 갱신
+name: 국내 섹터 카드 시세 갱신
 
 on:
   schedule:
@@ -25,14 +25,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 섹터 ETF 장중 흐름과 대표 종목 등락률 받기
+      - name: 섹터별 종목·ETF 일별 시세 받기
         run: python kr_sector.py
       - name: 바뀐 데이터 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kr_sector.json data/kr_sector_status.json
+          git add data/kr_sec_prices.json data/kr_sec_quotes.json data/kr_sector_status.json
           git diff --cached --quiet && exit 0
-          git commit -m "섹터별 흐름 갱신 $(date -u +%Y-%m-%d)"
+          git commit -m "국내 섹터 카드 시세 갱신 $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
           exit 1

@@ -1,118 +1,137 @@
-"""한국 섹터별 흐름(당일): 섹터 대표 ETF의 장중 흐름과 대표 5종목 등락률을 네이버 증권에서 받는다.
+"""국내 섹터 카드(테마차트 2번 국내 주식 탭)용 시세: 섹터마다 대표 5종목 + 대표 ETF. 네이버 증권.
 
-입력: kr_sector.json  [{sector, etf, code, top:[{name, code}]}]  (첫 줄은 시장 전체)
-결과: data/kr_sector.json
-  [{no, sector, etf, code, date, prev, close, rate, px:[["0900", 가격], ...], top:[{name, code, rate}]}]
-  prev=전 거래일 종가, rate=전일 대비 등락률(%). 장이 끝난 가장 최근 거래일만 쓴다(장중에 돌면 전 거래일).
+입력: kr_sector.json  [{id, sector, etf, code, top:[{name, code}]}]
+결과:
+- data/kr_sec_prices.json  [{code, y, px}]  종목·연도마다 한 줄, 최근 약 5년.
+    px = "MMDD,종가,시가-종가,고가-종가,저가-종가,거래량;..." (용량을 줄이려고 차이만 적는다)
+- data/kr_sec_quotes.json  [{group, market, code, name, groupOrder, order, date, close, change, changePct,
+    prevClose, currency, volRatio, mcap(조 원), fper, target, upside, recomm}]
+한 종목을 못 받으면 이전 파일의 값을 그대로 둔다. 16시(한국) 전에는 그날 값을 쓰지 않는다.
 """
-import concurrent.futures as cf, datetime, json, re, time, urllib.request
+import concurrent.futures as cf, datetime, json, os, re, time, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0"}
 CFG = json.load(open("kr_sector.json", encoding="utf-8"))
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 KST = NOW + datetime.timedelta(hours=9)
-STEP = 3  # 분
+START = (KST - datetime.timedelta(days=1900)).strftime("%Y%m%d")
+END = KST.strftime("%Y%m%d")
 
 
 def get(url, tries=3):
     for k in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read().decode("utf-8", "replace")
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read().decode("utf-8")
         except Exception:
             if k == tries - 1:
                 raise
-            time.sleep(1.5 * (k + 1))
+            time.sleep(2 * (k + 1))
 
 
-def n(s):
-    return float(str(s).replace(",", "").replace("+", "").strip())
+def num(s):
+    try:
+        return float(str(s).replace(",", "").replace("배", "").replace("원", "").strip())
+    except ValueError:
+        return None
 
 
-def daily(code):  # {날짜: (종가, 등락률, 전일 종가)}
-    rows = json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/price?pageSize=10&page=1"))
-    rows = sorted(rows, key=lambda r: r["localTradedAt"][:10], reverse=True)
+def won(s):  # "12조 3,456억" -> 억 원
+    s = str(s).replace(",", "")
+    jo, eok = re.search(r"([\d.]+)조", s), re.search(r"([\d.]+)억", s)
+    return (float(jo.group(1)) * 10000 if jo else 0) + (float(eok.group(1)) if eok else 0) or None
+
+
+def extra(code, close):  # 시가총액, 추정PER, 목표주가, 투자의견
+    d = json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/integration"))
+    b = json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/basic"))
+    info = {t.get("code"): t.get("value") for t in d.get("totalInfos") or []}
+    cur, eps = num(b.get("closePrice")), num(info.get("cnsEps"))
+    mv = won(info.get("marketValue") or (d.get("etfKeyIndicator") or {}).get("marketValue"))
+    c = d.get("consensusInfo") or {}
+    tg, rm = num(c.get("priceTargetMean")), num(c.get("recommMean"))
     out = {}
-    for a, b in zip(rows, rows[1:]):
-        out[a["localTradedAt"][:10]] = (n(a["closePrice"]), n(a["fluctuationsRatio"]), n(b["closePrice"]))
+    if mv and cur:
+        j = mv * close / cur / 10000
+        out["mcap"] = round(j) if j >= 100 else round(j, 1) if j >= 10 else round(j, 2)
+    if eps:
+        out["fper"] = round(close / eps, 1)
+    if tg:
+        out["target"], out["upside"] = round(tg), round((tg / close - 1) * 100, 1)
+    if rm:
+        out["recomm"] = round(rm, 2)
     return out
 
 
-def minutes(code, day):  # [(HHMM, 가격)]
-    d = day.replace("-", "")
-    err = ""
+def one(code):
+    t = get(f"https://m.stock.naver.com/front-api/external/chart/domestic/info?symbol={code}&requestType=1&startTime={START}&endTime={END}&timeframe=day")
+    rows = [(r[0], *(int(round(float(x))) for x in r[1:])) for r in re.findall(r'\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)', t)]
+    if KST.hour < 16:
+        rows = [r for r in rows if r[0] != END]
+    if len(rows) < 30:
+        raise ValueError(f"일별 시세 {len(rows)}행")
+    day = "-".join((rows[-1][0][:4], rows[-1][0][4:6], rows[-1][0][6:]))
+    pl = json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/price?pageSize=10&page=1"))
+    q = next(r for r in pl if r["localTradedAt"][:10] == day)
+    close, chg = num(q["closePrice"]), num(q["compareToPreviousClosePrice"])
+    vs = [r[5] for r in rows]
+    quote = {"date": day, "close": close, "change": chg, "changePct": num(q["fluctuationsRatio"]), "prevClose": close - chg, "currency": "KRW"}
+    if sum(vs[-21:-1]) > 0:
+        quote["volRatio"] = round(vs[-1] / (sum(vs[-21:-1]) / 20), 1)
+    note = None
     try:
-        r = json.loads(get(f"https://api.stock.naver.com/chart/domestic/item/{code}/minute?startDateTime={d}0900&endDateTime={d}1530"))
-        pts = [(str(x["localDateTime"])[8:12], float(x["currentPrice"])) for x in r if str(x["localDateTime"])[:8] == d]
-        if len(pts) > 1:
-            return pts
-        err = f"api {len(r)}행"
+        quote.update(extra(code, close))
     except Exception as e:
-        err = f"api {e!r}"
-    t = get(f"https://fchart.stock.naver.com/siseJson.naver?symbol={code}&requestType=1&startTime={d}0900&endTime={d}1530&timeframe=minute")
-    pts = []
-    for m in re.finditer(r'\[\s*"(\d{12})"([^\]]*)\]', t):
-        v = [x.strip() for x in m.group(2).split(",")]
-        c = v[4] if len(v) > 4 else ""
-        if m.group(1)[:8] == d and re.fullmatch(r"[\d.]+", c):
-            pts.append((m.group(1)[8:12], float(c)))
-    if len(pts) < 2:
-        raise RuntimeError(f"{err} / fchart {len(pts)}행: {t[:120]!r}")
-    return pts
+        note = f"시총/PER: {e!r}"
+    years = {}
+    for d, o, h, l, c, v in rows:
+        if min(o, h, l) <= 0:  # 거래정지일
+            o = h = l = c
+        years.setdefault(d[:4], []).append(f"{d[4:]},{c},{o - c},{h - c},{l - c},{v}")
+    return {y: ";".join(p) for y, p in years.items()}, quote, note
 
 
-def thin(pts):  # STEP분마다 마지막 값 + 최고·최저·끝 점은 꼭 남긴다
-    pts = sorted(p for p in dict(pts).items() if "0900" <= p[0] <= "1530")
-    hi, lo = max(pts, key=lambda p: p[1]), min(pts, key=lambda p: p[1])
-    keep = {}
-    for t, v in pts:
-        keep[(int(t[:2]) * 60 + int(t[2:])) // STEP] = (t, v)
-    return [list(p) for p in sorted(set(keep.values()) | {hi, lo, pts[0], pts[-1]})]
+def old(path):
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
 
 
-def name_of(code):
-    return json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/basic"))["stockName"]
-
-
-codes = sorted({s["code"] for s in CFG} | {t["code"] for s in CFG for t in s["top"]})
+P, Q = "data/kr_sec_prices.json", "data/kr_sec_quotes.json"
 want = {**{t["code"]: t["name"] for s in CFG for t in s["top"]}, **{s["code"]: s["etf"] for s in CFG}}
-with cf.ThreadPoolExecutor(6) as ex:
-    def safe(f, *a):
-        try:
-            return f(*a)
-        except Exception as e:
-            return e
-    D = dict(zip(codes, ex.map(lambda c: safe(daily, c), codes)))
-    N = dict(zip(codes, ex.map(lambda c: safe(name_of, c), codes)))
-errors = [f"{want[c]}({c}): {D[c]!r}" for c in codes if isinstance(D[c], Exception)]
-norm = lambda s: re.sub(r"[\s().]", "", str(s)).upper()
-diff = [f"{c}: 설정 {want[c]} / 네이버 {N[c]}" for c in codes if norm(N[c]) != norm(want[c])]
-print("이름이 다른 종목:", diff or "없음")
+prevP, prevQ = {}, {r["code"]: r for r in old(Q)}
+for r in old(P):
+    prevP.setdefault(r["code"], {})[r["y"]] = r["px"]
 
-base = D[CFG[0]["code"]]
-if isinstance(base, Exception):
-    raise SystemExit(f"시장 대표 ETF를 못 받음: {base!r}")
-done = KST.strftime("%H%M") >= "1545"
-day = max(d for d in base if d < KST.strftime("%Y-%m-%d") or (done and d == KST.strftime("%Y-%m-%d")))
-rows = []
-for k, s in enumerate(CFG):
-    d = D[s["code"]]
-    if isinstance(d, Exception) or day not in d:
-        errors.append(f"{s['etf']}: {day} 일별 시세 없음")
-        continue
-    close, rate, prev = d[day]
+
+def safe(code):
     try:
-        px = thin(minutes(s["code"], day))
+        return one(code)
     except Exception as e:
-        errors.append(f"{s['etf']} 장중: {e}")
-        px = []
-    top = []
-    for t in s["top"]:
-        q = D[t["code"]]
-        top.append({"name": t["name"], "code": t["code"], "rate": None if isinstance(q, Exception) or day not in q else q[day][1]})
-    rows.append({"no": k, "sector": s["sector"], "etf": s["etf"], "code": s["code"], "date": day, "prev": prev, "close": close, "rate": rate, "px": px, "top": top})
-    print(s["sector"], s["etf"], day, close, rate, "점", len(px), px[:1], px[-1:])
-print("오류:", errors or "없음")
-if len([r for r in rows if len(r["px"]) > 1]) < len(CFG) * 0.7:
-    raise SystemExit("장중 데이터를 못 받은 섹터가 너무 많아 저장하지 않음")
-json.dump(rows, open("data/kr_sector.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-json.dump({"updated": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "date": day, "errors": errors}, open("data/kr_sector_status.json", "w", encoding="utf-8"), ensure_ascii=False)
+        return e
+
+
+with cf.ThreadPoolExecutor(5) as ex:
+    got = dict(zip(want, ex.map(safe, want)))
+fails, prices, quote = [], [], {}
+for code, g in got.items():
+    if isinstance(g, Exception):
+        fails.append(f"{want[code]}({code}): {g!r}")
+        if code not in prevP or code not in prevQ:
+            continue
+        px, quote[code] = prevP[code], {k: v for k, v in prevQ[code].items() if k not in ("group", "market", "code", "name", "groupOrder", "order")}
+    else:
+        px, quote[code], note = g
+        if note:
+            fails.append(f"{want[code]}({code}) {note}")
+    prices += [{"code": code, "y": y, "px": px[y]} for y in sorted(px)]
+quotes = []
+for gi, s in enumerate(CFG):
+    for si, t in enumerate(s["top"] + [{"name": s["etf"], "code": s["code"]}]):
+        if t["code"] in quote:
+            quotes.append({"group": s["id"], "market": "KR", "code": t["code"], "name": t["name"], "groupOrder": gi, "order": si, **quote[t["code"]]})
+print("종목", len(want), "받음", sum(not isinstance(g, Exception) for g in got.values()), "시세 줄", len(prices), "카드 줄", len(quotes))
+print("실패:", fails or "없음")
+if sum(not isinstance(g, Exception) for g in got.values()) < len(want) / 2:
+    raise SystemExit("절반도 못 받아 저장하지 않음")
+json.dump(prices, open(P, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(quotes, open(Q, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"updated": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "date": max(q["date"] for q in quotes), "errors": fails}, open("data/kr_sector_status.json", "w", encoding="utf-8"), ensure_ascii=False)
+print("크기", os.path.getsize(P), os.path.getsize(Q), max(q["date"] for q in quotes))
