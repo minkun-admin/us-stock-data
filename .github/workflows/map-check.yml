@@ -1,0 +1,9 @@
+name: 산업 지도 종목 확인(임시)
+on: {push: {branches: [map-check]}}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check_map.py
