@@ -1,0 +1,55 @@
+{
+ "robot:1": [
+  "servo motor",
+  "robot actuator",
+  "servomotor robot joint"
+ ],
+ "robot:2": [
+  "strain wave gear",
+  "harmonic drive gear",
+  "cycloidal drive",
+  "planetary gear reducer"
+ ],
+ "robot:3": [
+  "robot hand fingers",
+  "robotic hand",
+  "Shadow Dexterous Hand"
+ ],
+ "robot:4": [
+  "die casting aluminium part",
+  "aluminium casting machine part",
+  "CNC machined aluminium parts",
+  "metal injection molding"
+ ],
+ "robot:5": [
+  "robot programming laptop",
+  "robot control software",
+  "robot teach pendant programming"
+ ],
+ "robot:6": [
+  "collaborative robot arm",
+  "Universal Robots cobot",
+  "industrial robot arm assembly"
+ ],
+ "robot:7": [
+  "warehouse robot",
+  "automated guided vehicle warehouse",
+  "delivery robot"
+ ],
+ "robot:8": [
+  "solid state battery",
+  "lithium ion battery pouch cell",
+  "lithium battery cell"
+ ],
+ "robot:9": [
+  "robot charging station",
+  "robot docking station charging",
+  "robot charger"
+ ],
+ "robot:10": [
+  "stereo camera robot",
+  "depth camera sensor",
+  "lidar sensor robot",
+  "camera module"
+ ]
+}
