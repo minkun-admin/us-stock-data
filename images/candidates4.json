@@ -1,0 +1,732 @@
+{
+ "robot:1": [
+  {
+   "title": "File:Servomotor 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Servomotor_01.jpg/960px-Servomotor_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Servomotor_01.jpg",
+   "license": "CC BY-SA 2.5",
+   "artist": "José Luis Gálvez (Digigalos)",
+   "desc": "Servomotor (Servomechanism)",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r0.jpg"
+  },
+  {
+   "title": "File:Servo motor drive.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Servo_motor_drive.png/960px-Servo_motor_drive.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Servo_motor_drive.png",
+   "license": "CC BY-SA 3.0",
+   "artist": "Tero Kontkanen",
+   "desc": "Servo motor drives with multidrop field bus cable connected",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r1.jpg"
+  },
+  {
+   "title": "File:Servo motor 1530625.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Servo_motor_1530625.JPG/960px-Servo_motor_1530625.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Servo_motor_1530625.JPG",
+   "license": "CC BY-SA 3.0",
+   "artist": "Nevit Dilmen (talk)",
+   "desc": "Servomotor",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r2.jpg"
+  },
+  {
+   "title": "File:Servo Motor.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Servo_Motor.jpg/960px-Servo_Motor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Servo_Motor.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "AnasBHX",
+   "desc": "Servo motor is used in navigation system for automated car.",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r3.jpg"
+  },
+  {
+   "title": "File:LabVolt Digital Servo motor with rail and controller.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/LabVolt_Digital_Servo_motor_with_rail_and_controller.jpg/960px-LabVolt_Digital_Servo_motor_with_rail_and_controller.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:LabVolt_Digital_Servo_motor_with_rail_and_controller.jpg",
+   "license": "CC BY 3.0",
+   "artist": "알 수 없음",
+   "desc": "",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r4.jpg"
+  },
+  {
+   "title": "File:Servo Motor Tower 9.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Servo_Motor_Tower_9.jpg/960px-Servo_Motor_Tower_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Servo_Motor_Tower_9.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Suyash Dwivedi",
+   "desc": "Servo Motor Tower 9",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r5.jpg"
+  },
+  {
+   "title": "File:Servo motor feedback loop diagram.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Servo_motor_feedback_loop_diagram.png/960px-Servo_motor_feedback_loop_diagram.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Servo_motor_feedback_loop_diagram.png",
+   "license": "CC BY-SA 4.0",
+   "artist": "Parmindersingh0830",
+   "desc": "Feedback loop of a servo motor",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r6.jpg"
+  },
+  {
+   "title": "File:Braccio robotico con Arduino 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Braccio_robotico_con_Arduino_01.jpg/960px-Braccio_robotico_con_Arduino_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino_01.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Nicolò Bertuccioli",
+   "desc": "Robotic arm with Arduino with five degree of freedom",
+   "query": "servo motor",
+   "file": "images/cand/robot_1_r7.jpg"
+  }
+ ],
+ "robot:2": [
+  {
+   "title": "File:Harmonic Drive AG strain wave gear set.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Harmonic_Drive_AG_strain_wave_gear_set.jpg/960px-Harmonic_Drive_AG_strain_wave_gear_set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Harmonic_Drive_AG_strain_wave_gear_set.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Pieceofmetalwork",
+   "desc": "Harmonic Drive AG strain wave gear set consisting of wave generator bearing (top left), flexspine cup (top right) and circular spine ring (bottom).",
+   "query": "strain wave gear",
+   "file": "images/cand/robot_2_r0.jpg"
+  },
+  {
+   "title": "File:Детали волновых передач.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/%D0%94%D0%B5%D1%82%D0%B0%D0%BB%D0%B8_%D0%B2%D0%BE%D0%BB%D0%BD%D0%BE%D0%B2%D1%8B%D1%85_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87.jpg/960px-%D0%94%D0%B5%D1%82%D0%B0%D0%BB%D0%B8_%D0%B2%D0%BE%D0%BB%D0%BD%D0%BE%D0%B2%D1%8B%D1%85_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%82%D0%B0%D0%BB%D0%B8_%D0%B2%D0%BE%D0%BB%D0%BD%D0%BE%D0%B2%D1%8B%D1%85_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Twdragon",
+   "desc": "Details of a strain-wave gearing - the elastic wheels.",
+   "query": "strain wave gear",
+   "file": "images/cand/robot_2_r1.jpg"
+  },
+  {
+   "title": "File:Harmonic Drive.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Harmonic_Drive.jpg/960px-Harmonic_Drive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Harmonic_Drive.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "wdwd",
+   "desc": "Closeup of an open strain wave gear (SWG) manufactured by Harmonic Drive AG",
+   "query": "strain wave gear",
+   "file": "images/cand/robot_2_r2.jpg"
+  },
+  {
+   "title": "File:Harmonic drive, exploded, 3D CAD model.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Harmonic_drive%2C_exploded%2C_3D_CAD_model.png/960px-Harmonic_drive%2C_exploded%2C_3D_CAD_model.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Harmonic_drive,_exploded,_3D_CAD_model.png",
+   "license": "CC BY-SA 4.0",
+   "artist": "Sebastian Hirnschall (planex2d.org)",
+   "desc": "The harmonic drive pulled apart along its axis: the wave generator with its bearing, the circular spline and the cup-shaped flexspline. Modeled for illustration",
+   "query": "strain wave gear",
+   "file": "images/cand/robot_2_r3.jpg"
+  },
+  {
+   "title": "File:Harmonic drive, quarter cut away, 3D CAD model.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Harmonic_drive%2C_quarter_cut_away%2C_3D_CAD_model.png/960px-Harmonic_drive%2C_quarter_cut_away%2C_3D_CAD_model.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Harmonic_drive,_quarter_cut_away,_3D_CAD_model.png",
+   "license": "CC BY-SA 4.0",
+   "artist": "Sebastian Hirnschall (planex2d.org)",
+   "desc": "A harmonic drive (strain wave gear) with a quarter cut away: a flexspline of 80 teeth, module 1, inside a rigid circular spline of 82 teeth, driven by an ellipt",
+   "query": "strain wave gear",
+   "file": "images/cand/robot_2_r4.jpg"
+  },
+  {
+   "title": "File:Cycloidal drive parts.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Cycloidal_drive_parts.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Cycloidal_drive_parts.png",
+   "license": "Public domain",
+   "artist": "Petteri Aimonen",
+   "desc": "Parts of a 1:10 cycloidal speed reducer mechanishm.",
+   "query": "cycloidal drive",
+   "file": "images/cand/robot_2_r5.jpg"
+  },
+  {
+   "title": "File:Stereolithography cycloidal drive.JPG",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Stereolithography_cycloidal_drive.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Stereolithography_cycloidal_drive.JPG",
+   "license": "CC BY-SA 3.0",
+   "artist": "Clemenspool",
+   "desc": "Stereolithography parts assembled, a cycloidal drive.",
+   "query": "cycloidal drive",
+   "file": "images/cand/robot_2_r6.jpg"
+  },
+  {
+   "title": "File:Zyklo-Getriebe-Modell.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Zyklo-Getriebe-Modell.jpg/960px-Zyklo-Getriebe-Modell.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Zyklo-Getriebe-Modell.jpg",
+   "license": "Public domain",
+   "artist": "1-1111 at German Wikipedia",
+   "desc": "A plastic model of a cycloidal drive mechanism.",
+   "query": "cycloidal drive",
+   "file": "images/cand/robot_2_r7.jpg"
+  }
+ ],
+ "robot:3": [
+  {
+   "title": "File:Robotic Hand at Hannover Messe 2016.JPG",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/95/Robotic_Hand_at_Hannover_Messe_2016.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Robotic_Hand_at_Hannover_Messe_2016.JPG",
+   "license": "CC BY-SA 4.0",
+   "artist": "NearEMPTiness",
+   "desc": "Servo-electric 5-Finger gripping hand: Schunk SVH. The commercially produced anthropo­morphic 5-finger hand grips very smililarly to the the human hand. The ele",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r0.jpg"
+  },
+  {
+   "title": "File:MRISAR hand crafted three finger robotic arm-1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/MRISAR_hand_crafted_three_finger_robotic_arm-1.jpg/960px-MRISAR_hand_crafted_three_finger_robotic_arm-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MRISAR_hand_crafted_three_finger_robotic_arm-1.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Victoria Lee Croasdell",
+   "desc": "Sisters Aurora and Autumn Siegel, the youngest members of the MRISAR R&amp;D team, began their apprenticeship in Robotics as preschoolers. They are seen here co",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r1.jpg"
+  },
+  {
+   "title": "File:Servo-electric 5-Finger gripping hand - Schunk SVH.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Servo-electric_5-Finger_gripping_hand_-_Schunk_SVH.JPG/960px-Servo-electric_5-Finger_gripping_hand_-_Schunk_SVH.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Servo-electric_5-Finger_gripping_hand_-_Schunk_SVH.JPG",
+   "license": "CC BY-SA 4.0",
+   "artist": "NearEMPTiness",
+   "desc": "Servo-electric 5-Finger gripping hand: Schunk SVH. The commercially produced anthropo­morphic 5-finger hand grips very smililarly to the the human hand. The ele",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r2.jpg"
+  },
+  {
+   "title": "File:MRISAR hand crafted three finger robotic arm-2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/MRISAR_hand_crafted_three_finger_robotic_arm-2.jpg/960px-MRISAR_hand_crafted_three_finger_robotic_arm-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MRISAR_hand_crafted_three_finger_robotic_arm-2.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Victoria Lee Croasdell",
+   "desc": "Sisters Aurora and Autumn Siegel, the youngest members of the MRISAR R&amp;D team, began their apprenticeship in Robotics as preschoolers. They are seen here co",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r3.jpg"
+  },
+  {
+   "title": "File:Futur en Seine 2012 51.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Futur_en_Seine_2012_51.jpg/960px-Futur_en_Seine_2012_51.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Futur_en_Seine_2012_51.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Lionel Allorge",
+   "desc": "Futur en Seine 2012 is a digital festival in Paris, France.",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r4.jpg"
+  },
+  {
+   "title": "File:Salisbury Hand, 1982, view 1 - MIT Museum - DSC03715.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Salisbury_Hand%2C_1982%2C_view_1_-_MIT_Museum_-_DSC03715.JPG/960px-Salisbury_Hand%2C_1982%2C_view_1_-_MIT_Museum_-_DSC03715.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Salisbury_Hand,_1982,_view_1_-_MIT_Museum_-_DSC03715.JPG",
+   "license": "CC0",
+   "artist": "Daderot",
+   "desc": "Salisbury Hand, developed by Ken Salisbury circa 1982. Mounted on a PUMA robot base, each finger has force sensors and can be controlled individually by compute",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r5.jpg"
+  },
+  {
+   "title": "File:Robotic hand design.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Robotic_hand_design.jpg/960px-Robotic_hand_design.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Robotic_hand_design.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "GustavoCasan1973",
+   "desc": "Different design options for a simple robotic hand and fingers.",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r6.jpg"
+  },
+  {
+   "title": "File:Autumn Siegel with small 5 finger robot arm.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Autumn_Siegel_with_small_5_finger_robot_arm.jpg/960px-Autumn_Siegel_with_small_5_finger_robot_arm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Autumn_Siegel_with_small_5_finger_robot_arm.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Victoria Lee Croasdell",
+   "desc": "Autumn Marie Siegel, of the MRISAR R&amp;D team, began her apprenticeship in Robotics as a preschooler. She is seen here testing a hand crafted 5 finger robotic",
+   "query": "robot hand fingers",
+   "file": "images/cand/robot_3_r7.jpg"
+  }
+ ],
+ "robot:4": [
+  {
+   "title": "File:Bundesarchiv Bild 183-1984-0607-303, Chemiekombinat Bitterfeld, Brigade \"Nikolai Mamai\".jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Bundesarchiv_Bild_183-1984-0607-303%2C_Chemiekombinat_Bitterfeld%2C_Brigade_%22Nikolai_Mamai%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1984-0607-303,_Chemiekombinat_Bitterfeld,_Brigade_%22Nikolai_Mamai%22.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "artist": "Thomas Lehmann",
+   "desc": "For documentary purposes the German Federal Archive often retained the original image captions, which may be erroneous, biased, obsolete or politically extreme.",
+   "query": "die casting aluminium part",
+   "file": "images/cand/robot_4_r0.jpg"
+  },
+  {
+   "title": "File:Bundesarchiv Bild 183-1986-0407-001, Chemiekombinat Bitterfeld, Karl-Heinz Stieler.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Bundesarchiv_Bild_183-1986-0407-001%2C_Chemiekombinat_Bitterfeld%2C_Karl-Heinz_Stieler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1986-0407-001,_Chemiekombinat_Bitterfeld,_Karl-Heinz_Stieler.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "artist": "Thomas Lehmann",
+   "desc": "For documentary purposes the German Federal Archive often retained the original image captions, which may be erroneous, biased, obsolete or politically extreme.",
+   "query": "die casting aluminium part",
+   "file": "images/cand/robot_4_r1.jpg"
+  },
+  {
+   "title": "File:Amulet handje van Fatima - Stichting Nationaal Museum van Wereldculturen - TM-4161-20.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/38/Amulet_handje_van_Fatima_-_Stichting_Nationaal_Museum_van_Wereldculturen_-_TM-4161-20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Amulet_handje_van_Fatima_-_Stichting_Nationaal_Museum_van_Wereldculturen_-_TM-4161-20.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "알 수 없음",
+   "desc": "Amulet, bedoeld om aan een auto te bevestigen (bijvoorbeeld aan de grille). Het aluminium amulet heeft de vorm van een hand, het zg. handje van Fatima, met in h",
+   "query": "die casting aluminium part",
+   "file": "images/cand/robot_4_r2.jpg"
+  },
+  {
+   "title": "File:CAD model and CNC machined part.PNG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/CAD_model_and_CNC_machined_part.PNG/960px-CAD_model_and_CNC_machined_part.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CAD_model_and_CNC_machined_part.PNG",
+   "license": "Public domain",
+   "artist": "Mike1024",
+   "desc": "A CAD model (top) and corresponding CNC machined part (bottom), machined from aluminium using a 6-axis milling machine. The part surface was finished using sand",
+   "query": "CNC machined aluminium parts",
+   "file": "images/cand/robot_4_r3.jpg"
+  },
+  {
+   "title": "File:Aluminium parts designed and manufactured by NideloK Company.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Aluminium_parts_designed_and_manufactured_by_NideloK_Company.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Aluminium_parts_designed_and_manufactured_by_NideloK_Company.png",
+   "license": "CC0",
+   "artist": "NideloK",
+   "desc": "Aluminijumski delovi projektovani i napravljeni u NideloK kompaniji",
+   "query": "CNC machined aluminium parts",
+   "file": "images/cand/robot_4_r4.jpg"
+  },
+  {
+   "title": "File:SchlichtenDrehen.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/90/SchlichtenDrehen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:SchlichtenDrehen.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Florian Schott",
+   "desc": "CNC turning parts",
+   "query": "CNC machined aluminium parts",
+   "file": "images/cand/robot_4_r5.jpg"
+  }
+ ],
+ "robot:5": [
+  {
+   "title": "File:One Laptop Per Child - Flickr - Knight Foundation.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/One_Laptop_Per_Child_-_Flickr_-_Knight_Foundation.jpg/960px-One_Laptop_Per_Child_-_Flickr_-_Knight_Foundation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:One_Laptop_Per_Child_-_Flickr_-_Knight_Foundation.jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Knight Foundation",
+   "desc": "Children from Holmes Elementary School in the \"5000 Role Models of Excellence\" program show their nes XO laptops with Knight Foundation President Alberto Ibargü",
+   "query": "robot programming laptop",
+   "file": "images/cand/robot_5_r0.jpg"
+  },
+  {
+   "title": "File:K-9 the Robot Dog (408727662).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/K-9_the_Robot_Dog_%28408727662%29.jpg/960px-K-9_the_Robot_Dog_%28408727662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:K-9_the_Robot_Dog_(408727662).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Michael Surran",
+   "desc": "K-9 is based on the robot dog in the sci-fi show, Doctor Who. However, my K-9 is a real, programmable, electronic robot (no radio control here, unless you count",
+   "query": "robot programming laptop",
+   "file": "images/cand/robot_5_r1.jpg"
+  },
+  {
+   "title": "File:Youth Center uses robots to encourage STEM interest 151221-F-SE307-051.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Youth_Center_uses_robots_to_encourage_STEM_interest_151221-F-SE307-051.jpg/960px-Youth_Center_uses_robots_to_encourage_STEM_interest_151221-F-SE307-051.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Youth_Center_uses_robots_to_encourage_STEM_interest_151221-F-SE307-051.jpg",
+   "license": "Public domain",
+   "artist": "Airman Donald Knechtel",
+   "desc": "Ashton Lockhart, a robotics competitor, shows Youth Center children the tools they use for constructing toy robotics at Ellsworth Air Force Base, S.D., Dec. 21,",
+   "query": "robot programming laptop",
+   "file": "images/cand/robot_5_r2.jpg"
+  },
+  {
+   "title": "File:Bryce Bootby and David Boling - Flickr - Knight Foundation.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Bryce_Bootby_and_David_Boling_-_Flickr_-_Knight_Foundation.jpg/960px-Bryce_Bootby_and_David_Boling_-_Flickr_-_Knight_Foundation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bryce_Bootby_and_David_Boling_-_Flickr_-_Knight_Foundation.jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Knight Foundation",
+   "desc": "Social Media Bootcamp winner, Junior Bryce Boothby and Program Assistant for Jacob’s Ladder, David Boling",
+   "query": "robot programming laptop",
+   "file": "images/cand/robot_5_r3.jpg"
+  },
+  {
+   "title": "File:Programming an industrial robot at NIMAC Robotics.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Programming_an_industrial_robot_at_NIMAC_Robotics.jpg/960px-Programming_an_industrial_robot_at_NIMAC_Robotics.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Programming_an_industrial_robot_at_NIMAC_Robotics.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "A. Nikolaidis &amp; Sons G.P. (NIMAC Group)",
+   "desc": "An engineer of NIMAC Robotics programming an industrial robot with a teach pendant",
+   "query": "robot teach pendant programming",
+   "file": "images/cand/robot_5_r4.jpg"
+  },
+  {
+   "title": "File:Blue Grass Chemical Agent-Destruction Pilot Plant Rocket Warhead Containerization System (51043460292).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Blue_Grass_Chemical_Agent-Destruction_Pilot_Plant_Rocket_Warhead_Containerization_System_%2851043460292%29.jpg/960px-Blue_Grass_Chemical_Agent-Destruction_Pilot_Plant_Rocket_Warhead_Containerization_System_%2851043460292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_Grass_Chemical_Agent-Destruction_Pilot_Plant_Rocket_Warhead_Containerization_System_(51043460292).jpg",
+   "license": "CC BY 2.0",
+   "artist": "PEO ACWA",
+   "desc": "A worker at the Blue Grass Chemical Agent-Destruction Pilot Plant programs a robotic arm to place a rocket warhead container onto an autonomous mobile robot. Vi",
+   "query": "robot teach pendant programming",
+   "file": "images/cand/robot_5_r5.jpg"
+  }
+ ],
+ "robot:6": [
+  {
+   "title": "File:UR16e robot arm.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/UR16e_robot_arm.png/960px-UR16e_robot_arm.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:UR16e_robot_arm.png",
+   "license": "CC BY-SA 4.0",
+   "artist": "Auledas",
+   "desc": "A UR16e cobot from the Universal Robots company. The robotic arm, controller, and the teach pendant can be seen.",
+   "query": "collaborative robot arm",
+   "file": "images/cand/robot_6_r0.jpg"
+  },
+  {
+   "title": "File:Collaborative-Palletizer-AAA20-RAAS-Universal Robot-2.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Collaborative-Palletizer-AAA20-RAAS-Universal_Robot-2.png/960px-Collaborative-Palletizer-AAA20-RAAS-Universal_Robot-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Collaborative-Palletizer-AAA20-RAAS-Universal_Robot-2.png",
+   "license": "CC BY-SA 4.0",
+   "artist": "CollaborativePalletizer",
+   "desc": "Conveyor is integrated so the robot always knows where to pick from. The End of Arm Tool is quick-change and handles box feed rates of up to 24 boxes/minute. Th",
+   "query": "collaborative robot arm",
+   "file": "images/cand/robot_6_r1.jpg"
+  },
+  {
+   "title": "File:Braço robótico colaborativo Universal Robots UR3 no Laboratório de Investigação e Inovação, CeDRI, Bragança.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Bra%C3%A7o_rob%C3%B3tico_colaborativo_Universal_Robots_UR3_no_Laborat%C3%B3rio_de_Investiga%C3%A7%C3%A3o_e_Inova%C3%A7%C3%A3o%2C_CeDRI%2C_Bragan%C3%A7a.jpg/960px-Bra%C3%A7o_rob%C3%B3tico_colaborativo_Universal_Robots_UR3_no_Laborat%C3%B3rio_de_Investiga%C3%A7%C3%A3o_e_Inova%C3%A7%C3%A3o%2C_CeDRI%2C_Bragan%C3%A7a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bra%C3%A7o_rob%C3%B3tico_colaborativo_Universal_Robots_UR3_no_Laborat%C3%B3rio_de_Investiga%C3%A7%C3%A3o_e_Inova%C3%A7%C3%A3o,_CeDRI,_Bragan%C3%A7a.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Caio.st.oliveira",
+   "desc": "Universal Robots UR3 six-axis collaborative robot arm installed in a workcell at the Research and Innovation Laboratory (L2I) of the Research Centre in Digitali",
+   "query": "collaborative robot arm",
+   "file": "images/cand/robot_6_r2.jpg"
+  },
+  {
+   "title": "File:Olhar de perto – crianças observam um braço robótico colaborativo UR3, CeDRI, Bragança.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Olhar_de_perto_%E2%80%93_crian%C3%A7as_observam_um_bra%C3%A7o_rob%C3%B3tico_colaborativo_UR3%2C_CeDRI%2C_Bragan%C3%A7a.jpg/960px-Olhar_de_perto_%E2%80%93_crian%C3%A7as_observam_um_bra%C3%A7o_rob%C3%B3tico_colaborativo_UR3%2C_CeDRI%2C_Bragan%C3%A7a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Olhar_de_perto_%E2%80%93_crian%C3%A7as_observam_um_bra%C3%A7o_rob%C3%B3tico_colaborativo_UR3,_CeDRI,_Bragan%C3%A7a.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Caio.st.oliveira",
+   "desc": "Photograph taken on 28 July 2026 on the campus of the Polytechnic University of Bragança, Portugal, during a visit by a group of children to the Research Centre",
+   "query": "collaborative robot arm",
+   "file": "images/cand/robot_6_r3.jpg"
+  },
+  {
+   "title": "File:Prince Philip Visits NASA's Goddard Space Flight Center (amf-7cad7d83-09c1-4267-a9dd-2d61e197a1b6).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Prince_Philip_Visits_NASA%27s_Goddard_Space_Flight_Center_%28amf-7cad7d83-09c1-4267-a9dd-2d61e197a1b6%29.jpg/960px-Prince_Philip_Visits_NASA%27s_Goddard_Space_Flight_Center_%28amf-7cad7d83-09c1-4267-a9dd-2d61e197a1b6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Prince_Philip_Visits_NASA%27s_Goddard_Space_Flight_Center_(amf-7cad7d83-09c1-4267-a9dd-2d61e197a1b6).jpg",
+   "license": "Public domain",
+   "artist": "NASA/Chris Gunn",
+   "desc": "Prince Philip tours Goddard Space Flight Center in Greenbelt, Maryland. Astronauts Megan McArthur and Scott Altman explain how they maneuver the robotic arm to ",
+   "query": "collaborative robot arm",
+   "file": "images/cand/robot_6_r4.jpg"
+  },
+  {
+   "title": "File:President Park Geun-hye of South Korea Visits NASA Goddard (22162338712).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/President_Park_Geun-hye_of_South_Korea_Visits_NASA_Goddard_%2822162338712%29.jpg/960px-President_Park_Geun-hye_of_South_Korea_Visits_NASA_Goddard_%2822162338712%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:President_Park_Geun-hye_of_South_Korea_Visits_NASA_Goddard_(22162338712).jpg",
+   "license": "Public domain",
+   "artist": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+   "desc": "President Park Geun-hye of South Korea operates a robotic arm as Brian Roberts, Robotic Operations Manager at NASA Goddard describes the operations that take pl",
+   "query": "collaborative robot arm",
+   "file": "images/cand/robot_6_r5.jpg"
+  },
+  {
+   "title": "File:President Park Geun-hye of South Korea Visits NASA Goddard (22160628062).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/President_Park_Geun-hye_of_South_Korea_Visits_NASA_Goddard_%2822160628062%29.jpg/960px-President_Park_Geun-hye_of_South_Korea_Visits_NASA_Goddard_%2822160628062%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:President_Park_Geun-hye_of_South_Korea_Visits_NASA_Goddard_(22160628062).jpg",
+   "license": "Public domain",
+   "artist": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+   "desc": "Caption: President Park Geun-hye of South Korea operates a robotic arm as Brian Roberts, Robotic Operations Manager at NASA Goddard describes the operations tha",
+   "query": "collaborative robot arm",
+   "file": "images/cand/robot_6_r6.jpg"
+  },
+  {
+   "title": "File:Collaborative-Palletizer-AAA20-RAAS-Universal Robot-LIFT COLUMN.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Collaborative-Palletizer-AAA20-RAAS-Universal_Robot-LIFT_COLUMN.jpg/960px-Collaborative-Palletizer-AAA20-RAAS-Universal_Robot-LIFT_COLUMN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Collaborative-Palletizer-AAA20-RAAS-Universal_Robot-LIFT_COLUMN.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "CollaborativePalletizer",
+   "desc": "Robotic palletizer with one-piece design.",
+   "query": "Universal Robots cobot",
+   "file": "images/cand/robot_6_r7.jpg"
+  }
+ ],
+ "robot:7": [
+  {
+   "title": "File:NCSU Hunt Library Book Robot 20130109.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/NCSU_Hunt_Library_Book_Robot_20130109.png/960px-NCSU_Hunt_Library_Book_Robot_20130109.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:NCSU_Hunt_Library_Book_Robot_20130109.png",
+   "license": "CC BY-SA 3.0",
+   "artist": "Rhododendrites",
+   "desc": "North Carolina State University James B. Hunt Jr. Library automated book retrieval system (\"BookBot\"). Raleigh, taken 2013-01-09.",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r0.jpg"
+  },
+  {
+   "title": "File:Ocado warehouse bots.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ocado_warehouse_bots.jpg/960px-Ocado_warehouse_bots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ocado_warehouse_bots.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Techwords",
+   "desc": "Bots moving inside an Ocado warehouse",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r1.jpg"
+  },
+  {
+   "title": "File:Amazon warehouse robot 2020.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Amazon_warehouse_robot_2020.JPG/960px-Amazon_warehouse_robot_2020.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_warehouse_robot_2020.JPG",
+   "license": "CC BY-SA 4.0",
+   "artist": "Geni",
+   "desc": "Photo of an Amazon warehouse robot",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r2.jpg"
+  },
+  {
+   "title": "File:Autonomous Mobile Robot AMR.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Autonomous_Mobile_Robot_AMR.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Autonomous_Mobile_Robot_AMR.png",
+   "license": "CC BY 4.0",
+   "artist": "Rlistmedia",
+   "desc": "Autonomous Mobile Robot AMR used to fetch, retrieve and deliver item in factories and warehouses",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r3.jpg"
+  },
+  {
+   "title": "File:Collaborative Robot Cobot.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/52/Collaborative_Robot_Cobot.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Collaborative_Robot_Cobot.png",
+   "license": "CC BY 4.0",
+   "artist": "Rlistmedia",
+   "desc": "To collaborate with human workers for factory tasks",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r4.jpg"
+  },
+  {
+   "title": "File:Robot Automated.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/57/Robot_Automated.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Robot_Automated.jpg",
+   "license": "CC BY 3.0",
+   "artist": "Flash Express Thailand, News agency",
+   "desc": "The first intelligent AI robot to help manage warehouses in Thailand",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r5.jpg"
+  },
+  {
+   "title": "File:Item Picking Robot.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Item_Picking_Robot.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Item_Picking_Robot.png",
+   "license": "CC BY 4.0",
+   "artist": "Rlistmedia",
+   "desc": "Item picking robots help to pick, retrieve and deliver items within warehouses",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r6.jpg"
+  },
+  {
+   "title": "File:ROS2 Robot Development and Simulation in a Robotics Laboratory.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/ROS2_Robot_Development_and_Simulation_in_a_Robotics_Laboratory.png/960px-ROS2_Robot_Development_and_Simulation_in_a_Robotics_Laboratory.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ROS2_Robot_Development_and_Simulation_in_a_Robotics_Laboratory.png",
+   "license": "Public domain",
+   "artist": "OpenAI ChatGPT (AI image generation)",
+   "desc": "An autonomous mobile robot uses LiDAR sensing, environmental mapping and path planning to navigate through a warehouse environment while avoiding obstacles.",
+   "query": "warehouse robot",
+   "file": "images/cand/robot_7_r7.jpg"
+  }
+ ],
+ "robot:8": [
+  {
+   "title": "File:All-Solid-State Battery.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c4/All-Solid-State_Battery.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:All-Solid-State_Battery.png",
+   "license": "CC BY-SA 4.0",
+   "artist": "Luca Bertoli",
+   "desc": "All-solid-state battery showing the solid-state electrolyte",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r0.jpg"
+  },
+  {
+   "title": "File:Development of global scientific publications and patents families in solid-state batteries 2010-2023.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Development_of_global_scientific_publications_and_patents_families_in_solid-state_batteries_2010-2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Development_of_global_scientific_publications_and_patents_families_in_solid-state_batteries_2010-2023.jpg",
+   "license": "CC BY 4.0",
+   "artist": "WIPO, uploaded by Anthere",
+   "desc": "Development of global scientific publications and patents families in solid-state batteries 2010-2023. Title: Research and patenting activities in solid-state b",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r1.jpg"
+  },
+  {
+   "title": "File:Vintage Handheld Philco Miniature Solid State Phonograph, Battery Operated (8794131057).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Vintage_Handheld_Philco_Miniature_Solid_State_Phonograph%2C_Battery_Operated_%288794131057%29.jpg/960px-Vintage_Handheld_Philco_Miniature_Solid_State_Phonograph%2C_Battery_Operated_%288794131057%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vintage_Handheld_Philco_Miniature_Solid_State_Phonograph,_Battery_Operated_(8794131057).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Joe Haupt from USA",
+   "desc": "Vintage Handheld Philco Miniature Solid State Phonograph, Battery Operated",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r2.jpg"
+  },
+  {
+   "title": "File:Vintage Electra Solid State Radio Phonograph, Broadcast Band Only (MW), Made In Japan, Battery & AC Operation (16035225408).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Vintage_Electra_Solid_State_Radio_Phonograph%2C_Broadcast_Band_Only_%28MW%29%2C_Made_In_Japan%2C_Battery_%26_AC_Operation_%2816035225408%29.jpg/960px-Vintage_Electra_Solid_State_Radio_Phonograph%2C_Broadcast_Band_Only_%28MW%29%2C_Made_In_Japan%2C_Battery_%26_AC_Operation_%2816035225408%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vintage_Electra_Solid_State_Radio_Phonograph,_Broadcast_Band_Only_(MW),_Made_In_Japan,_Battery_%26_AC_Operation_(16035225408).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Joe Haupt from USA",
+   "desc": "Vintage Electra Solid State Radio Phonograph, Broadcast Band Only (MW), Made In Japan, Battery &amp; AC Operation",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r3.jpg"
+  },
+  {
+   "title": "File:Vintage Electra Portable Solid State Radio Phonograph, Broadcast Band Only (MW), Made In Japan, Battery & AC Operation (16036603739).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vintage_Electra_Portable_Solid_State_Radio_Phonograph%2C_Broadcast_Band_Only_%28MW%29%2C_Made_In_Japan%2C_Battery_%26_AC_Operation_%2816036603739%29.jpg/960px-Vintage_Electra_Portable_Solid_State_Radio_Phonograph%2C_Broadcast_Band_Only_%28MW%29%2C_Made_In_Japan%2C_Battery_%26_AC_Operation_%2816036603739%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vintage_Electra_Portable_Solid_State_Radio_Phonograph,_Broadcast_Band_Only_(MW),_Made_In_Japan,_Battery_%26_AC_Operation_(16036603739).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Joe Haupt from USA",
+   "desc": "Vintage Electra Portable Solid State Radio Phonograph, Broadcast Band Only (MW), Made In Japan, Battery &amp; AC Operation. Electra Radio Corp. was a NJ-based i",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r4.jpg"
+  },
+  {
+   "title": "File:Vintage Ross Portable Reel-To-Reel Tape Recorder, Mark 200-N, Solid State With Remote Microphone, Battery Powered, Made In Taiwan (15463266683).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Vintage_Ross_Portable_Reel-To-Reel_Tape_Recorder%2C_Mark_200-N%2C_Solid_State_With_Remote_Microphone%2C_Battery_Powered%2C_Made_In_Taiwan_%2815463266683%29.jpg/960px-Vintage_Ross_Portable_Reel-To-Reel_Tape_Recorder%2C_Mark_200-N%2C_Solid_State_With_Remote_Microphone%2C_Battery_Powered%2C_Made_In_Taiwan_%2815463266683%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vintage_Ross_Portable_Reel-To-Reel_Tape_Recorder,_Mark_200-N,_Solid_State_With_Remote_Microphone,_Battery_Powered,_Made_In_Taiwan_(15463266683).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Joe Haupt from USA",
+   "desc": "Vintage Ross Portable Reel-To-Reel Tape Recorder, Mark 200-N, Solid State With Remote Microphone, Battery Powered, Made In Taiwan",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r5.jpg"
+  },
+  {
+   "title": "File:Vintage Miniature Portable Record Player, Solid State, Battery-Powered, No Manufacturer Name, Plays 33 and 45 RPM Records, Made in Japan, Measures 5.5 x 9 Inches, Vibrant Red, White and Blue Plastic Case (9809033265).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Vintage_Miniature_Portable_Record_Player%2C_Solid_State%2C_Battery-Powered%2C_No_Manufacturer_Name%2C_Plays_33_and_45_RPM_Records%2C_Made_in_Japan%2C_Measures_5.5_x_9_Inches%2C_Vibrant_Red%2C_White_and_Blue_Plastic_Case_%289809033265%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vintage_Miniature_Portable_Record_Player,_Solid_State,_Battery-Powered,_No_Manufacturer_Name,_Plays_33_and_45_RPM_Records,_Made_in_Japan,_Measures_5.5_x_9_Inches,_Vibrant_Red,_White_and_Blue_Plastic_Case_(9809033265).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Joe Haupt from USA",
+   "desc": "The introduction of cassette tapes quickly eliminated the market for these small-battery powered record players.",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r6.jpg"
+  },
+  {
+   "title": "File:Vintage Miniature Portable Record Player, Solid State, Battery-Powered, No Manufacturer Name, Plays 33 and 45 RPM Records, Made in Japan, Measures 5.5 x 9 Inches, Vibrant Red, White and Blue Plastic Case (9809033265) (2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Vintage_Miniature_Portable_Record_Player%2C_Solid_State%2C_Battery-Powered%2C_No_Manufacturer_Name%2C_Plays_33_and_45_RPM_Records%2C_Made_in_Japan%2C_Measures_5.5_x_9_Inches%2C_Vibrant_Red%2C_White_and_Blue_Plastic_Case_%289809033265%29_%282%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vintage_Miniature_Portable_Record_Player,_Solid_State,_Battery-Powered,_No_Manufacturer_Name,_Plays_33_and_45_RPM_Records,_Made_in_Japan,_Measures_5.5_x_9_Inches,_Vibrant_Red,_White_and_Blue_Plastic_Case_(9809033265)_(2).jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Joe Haupt from USA",
+   "desc": "The introduction of cassette tapes quickly eliminated the market for these small-battery powered record players.",
+   "query": "solid state battery",
+   "file": "images/cand/robot_8_r7.jpg"
+  }
+ ],
+ "robot:9": [
+  {
+   "title": "File:Vector3DHD autonomous mobile robot and EnZone wireless charging.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Vector3DHD_autonomous_mobile_robot_and_EnZone_wireless_charging.jpg/960px-Vector3DHD_autonomous_mobile_robot_and_EnZone_wireless_charging.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vector3DHD_autonomous_mobile_robot_and_EnZone_wireless_charging.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "PattyK33",
+   "desc": "Vector 3D HD omnidirectional autonomous mobile robot docking to EnZone wireless charging station",
+   "query": "robot docking station charging",
+   "file": "images/cand/robot_9_r0.jpg"
+  },
+  {
+   "title": "File:Robomow 110 City 2012-06-05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Robomow_110_City_2012-06-05.jpg/960px-Robomow_110_City_2012-06-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Robomow_110_City_2012-06-05.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Slaunger",
+   "desc": "Robomow City 110 robotic lawn mower in action in a private garden in the vicinity of Viborg, Denmark",
+   "query": "robot docking station charging",
+   "file": "images/cand/robot_9_r1.jpg"
+  },
+  {
+   "title": "File:VSCHT Building B FPBT Lab No2 B.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/VSCHT_Building_B_FPBT_Lab_No2_B.jpg/960px-VSCHT_Building_B_FPBT_Lab_No2_B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:VSCHT_Building_B_FPBT_Lab_No2_B.jpg",
+   "license": "CC0",
+   "artist": "Mojmir Churavy",
+   "desc": "The photograph shows a view inside one of the laboratories at the University of Chemistry and Technology, Prague (UCT Prague), located in the Dejvice campus (Bu",
+   "query": "robot docking station charging",
+   "file": "images/cand/robot_9_r2.jpg"
+  }
+ ],
+ "robot:10": [
+  {
+   "title": "File:Curiosity - Robot Geologist and Chemist in One!.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Curiosity_-_Robot_Geologist_and_Chemist_in_One%21.jpg/960px-Curiosity_-_Robot_Geologist_and_Chemist_in_One%21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg",
+   "license": "Public domain",
+   "artist": "NASA/JPL-Caltech",
+   "desc": "This artist's concept features NASA's Mars Science Laboratory Curiosity rover, a mobile robot for investigating Mars' past or present ability to sustain microbi",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r0.jpg"
+  },
+  {
+   "title": "File:NASA Scientist Works on an A-PUFFER Robot During Trials.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/NASA_Scientist_Works_on_an_A-PUFFER_Robot_During_Trials.jpg/960px-NASA_Scientist_Works_on_an_A-PUFFER_Robot_During_Trials.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:NASA_Scientist_Works_on_an_A-PUFFER_Robot_During_Trials.jpg",
+   "license": "Public domain",
+   "artist": "NASA/JPL-Caltech",
+   "desc": "Project manager Jean-Pierre de la Croix works on an Autonomous Pop-Up Flat Folding Explorer Robot (A-PUFFER) during recent trials in the Mars Yard at NASA's Jet",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r1.jpg"
+  },
+  {
+   "title": "File:FIDO Rover Retracted Arm and Camera - GPN-2000-000515.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/FIDO_Rover_Retracted_Arm_and_Camera_-_GPN-2000-000515.jpg/960px-FIDO_Rover_Retracted_Arm_and_Camera_-_GPN-2000-000515.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FIDO_Rover_Retracted_Arm_and_Camera_-_GPN-2000-000515.jpg",
+   "license": "Public domain",
+   "artist": "NASA",
+   "desc": "The Field Integrated Design and Operations (FIDO) rover extends the large mast that carries its panoramic camera. The FIDO is being used in ongoing NASA field t",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r2.jpg"
+  },
+  {
+   "title": "File:Impact! (LROC596 - grail stereo 4post).png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Impact%21_%28LROC596_-_grail_stereo_4post%29.png/960px-Impact%21_%28LROC596_-_grail_stereo_4post%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Impact!_(LROC596_-_grail_stereo_4post).png",
+   "license": "Public domain",
+   "artist": "NASA/GSFC/Arizona State University",
+   "desc": "LROC NAC stereo derived topographic map of the GRAIL Impact area, map is 8400 meters wide, north is up [NASA/GSFC/Arizona State University].",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r3.jpg"
+  },
+  {
+   "title": "File:'Shaping' Lunar Science with Vector Data (LROC978 - content copernicus stereo).png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/10/%27Shaping%27_Lunar_Science_with_Vector_Data_%28LROC978_-_content_copernicus_stereo%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:%27Shaping%27_Lunar_Science_with_Vector_Data_(LROC978_-_content_copernicus_stereo).png",
+   "license": "Public domain",
+   "artist": "NASA/GSFC/Arizona State University",
+   "desc": "Shapes of NAC DTMs (red-brown) and NAC stereo observations (green) overlaid on a WAC mosaic of Copernicus crater (centered 9.62ºN, 339.92ºE). The pink-orange ci",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r4.jpg"
+  },
+  {
+   "title": "File:Jsc2024e016243.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Jsc2024e016243.jpg/960px-Jsc2024e016243.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jsc2024e016243.jpg",
+   "license": "Public domain",
+   "artist": "NASA Johnson Space Center",
+   "desc": "jsc2024e016243 (2/14/2024) --- Close-up view of the final Multi-Resolution Scanning payload with its stereo vision cameras at left and right. The Multi-Resoluti",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r5.jpg"
+  },
+  {
+   "title": "File:'Calypso' Panorama of Spirit's View from 'Troy' (Stereo).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/%27Calypso%27_Panorama_of_Spirit%27s_View_from_%27Troy%27_%28Stereo%29.jpg/960px-%27Calypso%27_Panorama_of_Spirit%27s_View_from_%27Troy%27_%28Stereo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%27Calypso%27_Panorama_of_Spirit%27s_View_from_%27Troy%27_(Stereo).jpg",
+   "license": "Public domain",
+   "artist": "NASA/JPL-Caltech/Cornell University",
+   "desc": "This full-circle, stereo view from the panoramic camera (Pancam) on NASA's Mars Exploration Rover Spirit shows the terrain surrounding the location called \"Troy",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r6.jpg"
+  },
+  {
+   "title": "File:FIDO Rover - GPN-2000-000514.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/FIDO_Rover_-_GPN-2000-000514.jpg/960px-FIDO_Rover_-_GPN-2000-000514.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FIDO_Rover_-_GPN-2000-000514.jpg",
+   "license": "Public domain",
+   "artist": "NASA",
+   "desc": "The Field Integrated Design and Operations (FIDO) rover is being used in ongoing NASA field tests to simulate driving conditions on Mars. FIDO is at a geologica",
+   "query": "stereo camera robot",
+   "file": "images/cand/robot_10_r7.jpg"
+  }
+ ]
+}
