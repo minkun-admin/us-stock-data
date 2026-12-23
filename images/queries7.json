@@ -1,0 +1,26 @@
+{
+ "beauty:5": [
+  "마스크팩",
+  "面膜",
+  "intitle:\"sheet mask\"",
+  "intitle:\"facial mask\""
+ ],
+ "beauty:5x": [
+  "incategory:\"Facial masks\"",
+  "incategory:\"Facial masks (cosmetics)\"",
+  "incategory:\"Cosmetic masks\"",
+  "facial mask cosmetics woman spa"
+ ],
+ "beauty:5y": [
+  "\"clay mask\" face",
+  "\"mud mask\" woman",
+  "facial spa treatment woman towel",
+  "skincare mask cucumber face"
+ ],
+ "beauty:1": [
+  "incategory:\"Facial cleansing brushes\"",
+  "Foreo",
+  "\"beauty device\"",
+  "\"light therapy\" face mask LED"
+ ]
+}

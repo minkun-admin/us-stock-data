@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [images/queries.json, images/queries2.json, images/queries3.json, images/queries4.json, images/queries5.json, images/queries6.json, images/fetch_images.py, .github/workflows/images.yml]
+    paths: [images/queries.json, images/queries2.json, images/queries3.json, images/queries4.json, images/queries5.json, images/queries6.json, images/queries7.json, images/fetch_images.py, .github/workflows/images.yml]
 
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 사진 후보 받기(다시 찾기)
-        run: QFILE=images/queries6.json OUT=images/candidates6.json SUF=c PER_KEY=8 python images/fetch_images.py
+        run: QFILE=images/queries7.json OUT=images/candidates7.json SUF=d PER_KEY=8 python images/fetch_images.py
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"
