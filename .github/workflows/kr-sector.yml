@@ -1,0 +1,38 @@
+name: 한국 섹터별 흐름(당일) 갱신
+
+on:
+  schedule:
+    # 평일 16:12 한국시간(UTC 07:12, 국내 장 마감 뒤)
+    - cron: "12 7 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [kr_sector.py, kr_sector.json, .github/workflows/kr-sector.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kr-sector
+  cancel-in-progress: false
+
+jobs:
+  sector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 섹터 ETF 장중 흐름과 대표 종목 등락률 받기
+        run: python kr_sector.py
+      - name: 바뀐 데이터 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kr_sector.json data/kr_sector_status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "섹터별 흐름 갱신 $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1
