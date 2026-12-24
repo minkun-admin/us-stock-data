@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>테마차트</title>
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="64x64" href="icon.png">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; background: #fff; color: #111; font: 700 19px/1.5 "Noto Sans KR", sans-serif; }
+a { color: #111; border: 3px solid #111; border-radius: 12px; padding: 10px 20px; text-decoration: none; }
+@media (prefers-color-scheme: dark) { body { background: #1b1b1b; color: #fff; } a { color: #fff; border-color: #fff; } }
+</style>
+</head>
+<body>
+<img src="icon.png" width="64" height="64" alt="">
+<a id="go" href="https://claude.ai/artifact/LNy79KWpkELys9psjt9YE2">테마차트 열기</a>
+<script>
+// 이 페이지의 아이콘이 북마크에 남도록 1.2초 보여 준 뒤 차트로 넘어간다.
+// location.replace나 더 짧은 대기는 북마크 아이콘이 claude.ai 것으로 바뀌므로 쓰지 않는다.
+// 차트에서 '뒤로'를 눌러 돌아왔을 때는 다시 넘기지 않는다.
+const nav = performance.getEntriesByType("navigation")[0];
+if (!nav || nav.type !== "back_forward") {
+  addEventListener("load", () => setTimeout(() => { location.href = document.getElementById("go").href; }, 1200));
+}
+</script>
+</body>
+</html>
