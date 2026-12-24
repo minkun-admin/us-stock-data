@@ -17,7 +17,7 @@
 ```
 06:47  GitHub Actions  → compare/us/            (미국 시세·지표)
 14:23  GitHub Actions  → compare/kr_q.json, kr_x.json  (국내 공시)
-16:37  Claude 예약 작업 "종목 비교 차트 데이터 갱신"
+16:37  Claude 예약 작업 "📊 종목 비교 · 전체 갱신"
         ① update_kr.py 실행 (네이버증권, 25~50분) → 국내 data/
         ② compare/us/ 를 가져옴
         ③ 아티팩트에 data/ 파일만 교체 게시
