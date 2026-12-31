@@ -1,19 +1,23 @@
-import re,sys,urllib.request as u,urllib.parse as up
-from concurrent.futures import ThreadPoolExecutor
-H={"User-Agent":"Mozilla/5.0"}
-def g(url):
-    try: return u.urlopen(u.Request(url,headers=H),timeout=8).read().decode("utf-8","replace")
-    except Exception as e: return "ERR "+str(e)
-base="https://finance.naver.com/item/coinfo.naver?code=005930" if sys.argv[1]=="a" else "https://m.stock.naver.com/domestic/stock/005930/finance/annual"
-h=g(base); print(len(h),"EBITDA" in h, re.findall(r'wisereport[^"\\ ]*',h)[:5])
-for m in list(re.finditer("EBITDA",h))[:5]: print("..",h[max(0,m.start()-300):m.start()+400])
-js=[up.urljoin(base,x) for x in dict.fromkeys(re.findall(r'(?:src|href)="([^"]+\.js[^"]*)"',h)+re.findall(r'"([^"\\]+/_next/static/chunks/[^"\\]+\.js)',h))]
-print("js",len(js))
-with ThreadPoolExecutor(8) as ex: T=list(ex.map(g,js))
-P=set()
-for t in T:
-    for m in re.finditer(r'["`]([^"`\s]{3,160})["`]',t):
-        v=m[1]
-        if "/" in v and re.search(r"finance|consensus|estimate|wisereport|indicator|invest|foreign|short|trend",v,re.I) and not re.search(r"\.(css|png|svg|js)$",v): P.add(v)
-    for m in list(re.finditer("EBITDA",t))[:3]: print("JS..",t[max(0,m.start()-200):m.start()+200])
-for x in sorted(P)[:220]: print(x)
+import json,re,sys,time,urllib.request as u
+H={"User-Agent":"Mozilla/5.0","Referer":"https://stock.naver.com/"}
+def g(url,t=8):
+    s=time.time()
+    try: r=u.urlopen(u.Request(url,headers=H),timeout=t).read().decode("utf-8","replace")
+    except Exception as e: r="ERR "+str(e)
+    return r,round(time.time()-s,1)
+if sys.argv[1]=="a":
+    for c in ("005930","066970","298040"):
+        for p in (f"/api/securityService/stock/{c}/consensus",f"/api/stockSecurity/items/v2/domestic/{c}/consensus",f"/api/stockSecurity/finances/v1/domestic/{c}/menu-info",f"/domestic/stock/{c}/info/investment",f"/domestic/stock/{c}/info/consensus"):
+            r,t=g("https://stock.naver.com"+p); print("=====",p,t,len(r),"EBITDA" in r,re.findall(r"wisereport[^\"\\ ]*",r)[:4]); print(r[:3500] if p.startswith("/api") else r[:80],flush=True)
+else:
+    W="https://navercomp.wisereport.co.kr/v2/company/"
+    ok=0
+    for c in ("005930","066970","298040","000660","035420","068270","042700","015760","105560","247540","005380","010120"):
+        r,t=g(W+f"cF4002.aspx?cmp_cd={c}&frq=0&rpt=5&finGubun=MAIN&frqTyp=0&cn=&encparam=",12)
+        try:
+            d=json.loads(r); y=[x.split("<")[0] for x in d["YYMM"][:6]]
+            for x in d["DATA"]:
+                if x["ACC_NM"] in ("EPS","EV/EBITDA","PER"): print(c,t,x["ACC_NM"],y,[x.get(f"DATA{i}") for i in range(1,7)],[x.get(f"DATAQ{i}") for i in range(1,7)])
+            if c=="005930": print([x["ACC_NM"] for x in d["DATA"]],{k:v for k,v in d.items() if k not in("DATA",)})
+        except Exception as e: print(c,t,"X",r[:120])
+        sys.stdout.flush(); time.sleep(1)
