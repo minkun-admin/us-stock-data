@@ -15,5 +15,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q yfinance==1.8.0 lxml
-      - run: python -u probe/p.py ${{ matrix.m }}
+      - run: pip install -q requests
+      - env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        run: python -u probe/p.py ${{ matrix.m }}
