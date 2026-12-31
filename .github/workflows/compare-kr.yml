@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update
+  group: compare-kr   # 오래 걸려서 다른 갱신을 막지 않게 따로 둔다
   cancel-in-progress: false
 
 jobs:
@@ -37,5 +37,8 @@ jobs:
           git add compare
           git diff --cached --quiet && exit 0
           git commit -m "비교 차트(국내 공시) 갱신 $(date -u +%Y-%m-%d)"
-          git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep 10
+          done
+          exit 1
