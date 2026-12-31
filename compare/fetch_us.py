@@ -266,6 +266,19 @@ def row(df, *names):
     return None
 
 
+def index_bars(sym):
+    """지수 종가: 최근 1년 일별 d, 최근 5년 주별 w (주봉 날짜 = 그 주 마지막 거래일)."""
+    h = retry(lambda: yf.Ticker(sym).history(period="5y", interval="1d", auto_adjust=False, actions=False)).dropna(subset=["Close"])
+    rows = [[d.strftime("%Y%m%d"), r2(f(c))] for d, c in zip(h.index, h["Close"])]
+    if len(rows) < 1000:
+        raise RuntimeError(f"{sym} {len(rows)}일뿐")
+    cut = (dt.date.today() - dt.timedelta(days=372)).strftime("%Y%m%d")
+    wk = {}
+    for r in rows:
+        wk[dt.datetime.strptime(r[0], "%Y%m%d").isocalendar()[:2]] = r
+    return {"d": [r for r in rows if r[0] >= cut], "w": list(wk.values())}
+
+
 # ---------- 종목 하나 ----------
 def one(tk):
     t = yf.Ticker(tk)
@@ -383,6 +396,37 @@ def one(tk):
     if k["psr"] is None and k["cap"] and k.get("rev"):
         k["psr"] = r2(k["cap"] / k["rev"])
 
+    # ROE, 기관 보유 비율
+    roe, ih = f(info.get("returnOnEquity")), f(info.get("heldPercentInstitutions"))
+    k["roe"] = r2(roe * 100) if roe is not None else None
+    k["ih"] = r2(min(ih * 100, 100), 1) if ih else None  # 공매도로 빌린 주식 때문에 100%를 조금 넘게 나오기도 함
+
+    # EV/EBITDA. 해외 기업은 야후 값에 통화가 섞여 있어 달러로 맞춰 직접 계산한다
+    ev, eb = f(info.get("enterpriseToEbitda")), f(info.get("ebitda"))
+    if fcur.upper() != "USD" or info.get("country") not in (None, "", "United States"):
+        debt, cash = f(info.get("totalDebt")), f(info.get("totalCash"))
+        ev = (k["cap"] + (debt - cash) * fx) / (eb * fx) if fx and k["cap"] and eb and eb > 0 and None not in (debt, cash) else None
+    k["ev"] = r2(ev, 1) if ev and ev > 0 and eb and eb > 0 else None
+
+    # 다음 회계연도 예상 이익(EPS): 증가율(eg) → PEG, 한 달·석 달 전 예상치와 비교(rv)
+    try:
+        ee = retry(lambda: t.earnings_estimate)
+        avg, ago = f(ee.loc["+1y", "avg"]), f(ee.loc["+1y", "yearAgoEps"])
+        if avg is not None and ago is not None:
+            if ago > 0 and avg > 0:
+                k["eg"] = r2((avg / ago - 1) * 100, 1)
+                if k["fper"] and k["fper"] > 0 and k["eg"] > 0:
+                    k["peg"] = r2(k["fper"] / k["eg"])
+            else:
+                k["egs"] = "적자 예상" if avg <= 0 else "흑자전환 예상"
+        et = t.eps_trend.loc["+1y"]
+        cur, m1, m3 = f(et.get("current")), f(et.get("30daysAgo")), f(et.get("90daysAgo"))
+        ch = lambda b: r2((cur / b - 1) * 100, 1) if cur is not None and b and b > 0 else None
+        if ch(m1) is not None:
+            k["rv"] = [ch(m1), ch(m3), "다음 회계연도"]
+    except Exception:
+        pass
+
     # 애널리스트별 최근 목표가 (회사당 최신 1건, 최근 1년, 최대 10곳)
     try:
         ud = retry(lambda: t.upgrades_downgrades)
@@ -418,6 +462,10 @@ def main():
         if os.path.isdir(d):
             for fn in os.listdir(d):
                 store.update(json.load(open(os.path.join(d, fn), encoding="utf-8")))
+    try:
+        old_idx = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8")).get("idx") or {}
+    except Exception:
+        old_idx = {}
     tickers = sorted(uni)
     if "--limit" in sys.argv:
         tickers = tickers[: int(sys.argv[sys.argv.index("--limit") + 1])]
@@ -516,8 +564,14 @@ def main():
         for sh, v in shards.items():
             json.dump(v, open(os.path.join(d, sh + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+    # S&P500 지수(시장 대비 강도 계산용). 못 받으면 어제 값을 쓴다
+    try:
+        idx = {"SPX": index_bars("^GSPC")}
+    except Exception as e:
+        log("S&P500 지수 실패, 어제 값 유지:", e)
+        idx = old_idx
     lst = [[tk, S[tk]["n"], S[tk]["m"], S[tk].get("e") or ""] for tk in sorted(S, key=lambda x: -(S[x]["k"].get("cap") or 0))]
-    json.dump({"asOf": now.strftime("%Y-%m-%d %H:%M"), "list": lst}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
+    json.dump({"asOf": now.strftime("%Y-%m-%d %H:%M"), "list": lst, "idx": idx}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     log("완료", len(S), "실패", len(fails), fails[:30])
 
