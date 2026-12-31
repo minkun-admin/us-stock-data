@@ -6,7 +6,9 @@
         "dil": {"cb": 횟수, "bw": 횟수, "ri": 횟수, "last": "2026-08-14"},   최근 2년 전환사채·신주인수권부사채·유상증자 결정
         "hold": 최대주주(특수관계인 포함) 보통주 지분율 %, "holdAt": "2026.09.",
         "ocf": 영업활동 현금흐름(올해 누적, 억원), "opy": 같은 기간 영업이익(억원), "ocfAt": "2026.09.",
-        "pay": 현금배당성향 %, "payAt": "2025"}}
+        "pay": 현금배당성향 %, "payAt": "2025",
+        "nd": 순부채(빌린 돈 + 비지배지분 − 현금, 억원), "ndAt": "2026.09.",
+        "da": 감가상각비(1년치, 억원), "daAt": "2025"}}   ← nd·da 는 EV/EBITDA 재료. 은행·보험은 없음
 
 DART 서버가 미국에 있는 GitHub에서 느려서, 한 번 받은 보고서는 compare/dart_cache/ 에 저장해 두고
 새 보고서만 받는다. 처음엔 양이 많아 하루에 다 못 받으면(시간 제한) 다음 날 이어서 받는다.
@@ -15,6 +17,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -83,12 +86,12 @@ def amount(s):
 
 # ---------- 회사 목록 ----------
 def listed():
-    out = set()
+    out = {}  # 종목코드 -> 시가총액
     for m in ("KOSPI", "KOSDAQ"):
         page = 1
         while True:
             d = json.loads(urllib.request.urlopen(f"https://m.stock.naver.com/api/stocks/marketValue/{m}?page={page}&pageSize=100", timeout=30).read())
-            out.update(s["itemCode"] for s in d["stocks"] if s.get("stockEndType") == "stock")
+            out.update({s["itemCode"]: amount(s.get("marketValue")) or 0 for s in d["stocks"] if s.get("stockEndType") == "stock"})
             if page * 100 >= d["totalCount"]:
                 break
             page += 1
@@ -278,6 +281,76 @@ def ocf_of(cc, y, rc):
     return None
 
 
+FIN = re.compile("예수부채|고객예탁|보험계약부채|책임준비금")  # 은행·증권·보험: EV/EBITDA를 쓰지 않는다
+DEBT = re.compile("차입금|차입부채|사채|유동성장기(부채|채무)|리스부채")
+CASH = re.compile("^(현금및현금성자산|단기금융상품|단기금융자산|단기투자자산|단기투자증권)$")
+
+
+def debt_of(cc, y, rc):
+    """순부채 = 차입금·사채·리스부채 + 비지배지분 − 현금·단기금융상품. 금융회사는 'fin'."""
+    for fs in ("CFS", "OFS"):
+        rows = [r for r in api("fnlttSinglAcntAll.json", corp_code=cc, bsns_year=y, reprt_code=rc, fs_div=fs).get("list", []) if r.get("sj_div") == "BS"]
+        if not rows:
+            continue
+        debt = cash = minority = 0.0
+        seen_cash = False
+        for r in rows:
+            nm, v = re.sub(r"\s|\(.*?\)", "", r.get("account_nm") or ""), amount(r.get("thstrm_amount"))
+            if FIN.search(nm):
+                return "fin"
+            if v is None:
+                continue
+            if CASH.match(nm):
+                cash += v
+                seen_cash = True
+            elif nm in ("비지배지분", "비지배주주지분"):
+                minority += v
+            elif DEBT.search(nm) and not re.search("할인|상환할증|자산|대여", nm):
+                debt += v
+        return debt + minority - cash if seen_cash else None
+    return None
+
+
+def da_of(cc, y):
+    """사업보고서 주석(XBRL)의 1년치 감가상각비 + 무형자산상각비. 연결이 있으면 연결, 없으면 별도."""
+    lst = api("fnlttSinglAcnt.json", corp_code=cc, bsns_year=y, reprt_code="11011").get("list") or []
+    if not lst:
+        return None
+    raw = get("fnlttXbrl.xml", rcept_no=lst[0]["rcept_no"], reprt_code="11011")
+    if raw[:2] != b"PK":  # XBRL이 없는 보고서는 안내 문구가 온다
+        return None
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    name = next((n for n in z.namelist() if n.endswith(".xbrl")), None)
+    if not name:
+        return None
+    root, X = ET.fromstring(z.read(name)), "{http://www.xbrl.org/2003/instance}"
+    ctx = {}
+    for e in root.iter(X + "context"):
+        p = e.find(X + "period")
+        a, b = p.findtext(X + "startDate"), p.findtext(X + "endDate")
+        if not a or not b or not 350 <= (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days <= 380 or b[:4] != str(y):
+            continue
+        mem = [(q.text or "").split(":")[-1] for q in e.iter() if q.get("dimension")]
+        if len(mem) == 1 and mem[0] in ("ConsolidatedMember", "SeparateMember"):
+            ctx[e.get("id")] = mem[0]
+    vals = {"ConsolidatedMember": {}, "SeparateMember": {}}
+    for e in root:
+        m = ctx.get(e.get("contextRef"))
+        v = amount(e.text) if m else None
+        if v:
+            t = e.tag.split("}")[-1]
+            vals[m][t] = max(vals[m].get(t, 0), abs(v))
+    for v in (vals["ConsolidatedMember"], vals["SeparateMember"]):
+        g = lambda t: v.get(t, 0)
+        whole = max(g("DepreciationAndAmortisationExpense"), g("AdjustmentsForDepreciationAndAmortisationExpense"),
+                    g("AdjustmentsForDepreciationExpense") + g("AdjustmentsForAmortisationExpense") if g("AdjustmentsForDepreciationExpense") else 0,
+                    g("DepreciationExpense") + g("AmortisationExpense") if g("DepreciationExpense") else 0)
+        parts = g("DepreciationPropertyPlantAndEquipment") + g("AmortisationIntangibleAssetsOtherThanGoodwill")
+        if whole or parts:
+            return whole or parts
+    return None
+
+
 def pay_of(cc, y):
     d = api("alotMatter.json", corp_code=cc, bsns_year=y, reprt_code="11011")
     best = None
@@ -303,6 +376,8 @@ def extras(corps, raw, qdata):
                 jobs.append(("hold", cc, lr, per))
             if (c.get("ocf") or [None])[0] != per:
                 jobs.append(("ocf", cc, lr, per))
+            if (c.get("nd") or [None])[0] != per:
+                jobs.append(("nd", cc, lr, per))
         if (c.get("pay") or [None])[0] != str(pay_year):
             jobs.append(("pay", cc, None, str(pay_year)))
     log("공시 상세 받을 일", len(jobs))
@@ -316,6 +391,8 @@ def extras(corps, raw, qdata):
                 return job, hold_of(cc, lr[0], lr[1])
             if kind == "ocf":
                 return job, ocf_of(cc, lr[0], lr[1])
+            if kind == "nd":
+                return job, debt_of(cc, lr[0], lr[1])
             return job, pay_of(cc, per)
         except SystemExit:
             raise
@@ -337,13 +414,47 @@ def extras(corps, raw, qdata):
     return cache
 
 
+def depreciation(corps, caps):
+    """감가상각비: 보고서 주석 파일이 커서(회사마다 약 1MB) 시가총액 큰 회사부터 시간이 되는 만큼만 받고, 나머지는 다음 날 이어서."""
+    cache, year = jload("x.json", {}), str(TODAY.year - 1 if TODAY.month >= 4 else TODAY.year - 2)
+    todo = [cc for cc in sorted(corps, key=lambda c: -caps.get(c, 0))
+            if cache.get(cc, {}).get("nd") and cache[cc]["nd"][1] not in (None, "fin") and (cache[cc].get("da") or [None])[0] != year]
+    log("감가상각비 받을 회사", len(todo))
+
+    def run(cc):
+        if not time_left():
+            return cc, "skip"
+        try:
+            return cc, da_of(cc, year)
+        except SystemExit:
+            return cc, "skip"
+        except Exception as e:
+            return cc, "err " + type(e).__name__
+
+    n = got = bad = 0
+    with ThreadPoolExecutor(3) as ex:
+        for cc, v in ex.map(run, todo):
+            if isinstance(v, str):
+                bad += v != "skip"
+                continue
+            cache[cc]["da"] = [year, v]
+            n, got = n + 1, got + (v is not None)
+            if n % 100 == 0:
+                log("  감가상각비", n, "값 있음", got, "실패", bad)
+                jsave("x.json", cache)
+    jsave("x.json", cache)
+    log("감가상각비 완료", n, "값 있음", got, "실패", bad)
+    return cache
+
+
 def main():
     if not KEY:
         log("DART_API_KEY 가 없어 건너뜀")
         return
-    codes = corp_codes()
+    codes, caps = corp_codes(), {}
     try:
         live = listed()
+        caps = {codes[k]: v for k, v in live.items() if k in codes}
         if len(live) > 1500:
             codes = {k: v for k, v in codes.items() if k in live}
     except Exception as e:
@@ -363,6 +474,12 @@ def main():
 
     dil, dil_done = dilution() if time_left() else ({}, False)
     x = extras(corps, raw, qdata) if time_left() else jload("x.json", {})
+    save_x(x, dil, dil_done, to_stock, qdata)
+    x = depreciation(corps, caps)
+    save_x(x, dil, dil_done, to_stock, qdata)
+
+
+def save_x(x, dil, dil_done, to_stock, qdata):
     out = {}
     for cc, c in x.items():
         sc = to_stock.get(cc)
@@ -380,6 +497,9 @@ def main():
                 o["opy"] = round(sum(ops) / 1e8, 1)
         if c.get("pay") and c["pay"][1] is not None:
             o["pay"], o["payAt"] = c["pay"][1], c["pay"][0]
+        if c.get("nd") and c["nd"][1] not in (None, "fin") and c.get("da") and c["da"][1]:
+            o["nd"], o["ndAt"] = round(c["nd"][1] / 1e8, 1), c["nd"][0]
+            o["da"], o["daAt"] = round(c["da"][1] / 1e8, 1), c["da"][0]
         if o:
             out[sc] = o
     for sc, d in dil.items():

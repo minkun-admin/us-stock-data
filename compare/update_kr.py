@@ -151,7 +151,7 @@ def metrics(code, cap):
     try:
         k.update(annual(code))
         if k.get("fper") and k["fper"] > 0 and (k.get("eg") or 0) > 0:
-            k["peg"] = round(k["fper"] / k["eg"], 2)
+            k["peg"] = round(k["fper"] / k["eg"], 3)
     except Exception:
         pass
     k["cap"] = cap
@@ -288,6 +288,10 @@ def main():
                         ops = [q[2] for q in rec["k"].get("q") or [] if q[0].startswith(y + ".") and q[0][5:7] <= mm]
                         if len(ops) == int(mm) // 3 and all(v is not None for v in ops):
                             x["opy"] = round(sum(ops), 1)
+                    # EV/EBITDA = (시가총액 + 순부채) ÷ (최근 4분기 영업이익 + 감가상각비)
+                    k = rec["k"]
+                    if x.get("da") and k.get("cap") and k.get("op") is not None and k["op"] + x["da"] > 0 and k["cap"] + x["nd"] > 0:
+                        k["ev"] = round((k["cap"] + x["nd"]) / (k["op"] + x["da"]), 1)
                     rec["k"]["x"] = x
                     n += 1
         print("DART 공시 지표 적용", n, flush=True)
