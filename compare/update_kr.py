@@ -93,6 +93,41 @@ def quarter(code, cap):
     return k
 
 
+def flows(code):
+    """최근 60거래일 외국인·기관 순매수 금액(억원, 수량×종가 근사)과 외국인 지분율(%)."""
+    rows = json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/trend?pageSize=60"))
+    now = dt.datetime.now(KST)
+    out, hold = [], None
+    for r in sorted(rows, key=lambda x: x["bizdate"]):
+        if r["bizdate"] == now.strftime("%Y%m%d") and now.hour < 16:
+            continue  # 장중 값은 아직 확정 전
+        c, f_, i_ = num(r["closePrice"]), num(r["foreignerPureBuyQuant"]), num(r["organPureBuyQuant"])
+        hold = num(r.get("foreignerHoldRatio"))
+        if None in (c, f_, i_):
+            continue
+        out.append([r["bizdate"], round(f_ * c / 1e8, 1), round(i_ * c / 1e8, 1)])
+    return out, hold
+
+
+def annual(code):
+    """올해 예상 순이익(EPS) 증가율. 증권사 예상치가 없으면 빈 값."""
+    a = json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/finance/annual"))["financeInfo"]
+    row = next((r["columns"] for r in a["rowList"] if r["title"] == "EPS"), {})
+    val = lambda t: num(row.get(t["key"], {}).get("value"))
+    act = [t for t in a["trTitleList"] if t["isConsensus"] == "N"]
+    est = [t for t in a["trTitleList"] if t["isConsensus"] == "Y"]
+    k = {}
+    if act and est and val(act[-1]) is not None and val(est[-1]) is not None:
+        e0, e1 = val(act[-1]), val(est[-1])
+        k["ee"] = [est[-1]["key"], e1]
+        if e0 > 0 and e1 > 0:
+            k["eg"] = round((e1 / e0 - 1) * 100, 1)
+        else:
+            k["egs"] = "적자 예상" if e1 <= 0 else "흑자전환 예상"
+        k["egAt"] = est[-1]["title"][:4] + "년"
+    return k
+
+
 def metrics(code, cap):
     k = {}
     d = json.loads(get(f"https://m.stock.naver.com/api/stock/{code}/integration"))
@@ -102,6 +137,8 @@ def metrics(code, cap):
     k["pbr"] = num(ti.get("pbr", {}).get("value"))
     k["dy"] = num(ti.get("dividendYieldRatio", {}).get("value"))
     k["perAt"] = ti.get("per", {}).get("valueDesc")
+    eps, bps = num(ti.get("eps", {}).get("value")), num(ti.get("bps", {}).get("value"))
+    k["roe"] = round(eps / bps * 100, 2) if eps is not None and bps and bps > 0 else None  # 최근 4분기 순이익 ÷ 자기자본
     ci = d.get("consensusInfo") or {}
     k["tp"] = num(ci.get("priceTargetMean"))
     k["rec"] = num(ci.get("recommMean"))
@@ -111,12 +148,23 @@ def metrics(code, cap):
         k.update(quarter(code, cap))
     except Exception:
         pass
+    try:
+        k.update(annual(code))
+        if k.get("fper") and k["fper"] > 0 and (k.get("eg") or 0) > 0:
+            k["peg"] = round(k["fper"] / k["eg"], 2)
+    except Exception:
+        pass
     k["cap"] = cap
     return k
 
 
+def report(rid):
+    return json.loads(get(f"https://m.stock.naver.com/api/research/company/{rid}"))["researchContent"]
+
+
 def targets(code, maxn=10):
-    """증권사별 최근 리포트 목표주가 (증권사당 최신 1건, 최대 maxn곳)."""
+    """증권사별 최근 리포트 목표주가 (증권사당 최신 1건, 최대 maxn곳)와,
+    최근 석 달 안에 리포트를 낸 증권사가 석 달 전보다 목표주가를 얼마나 바꿨는지 [평균 %, 올림, 내림, 그대로]."""
     lst = json.loads(get(f"https://m.stock.naver.com/api/research/stock/{code}?page=1&pageSize=40"))
     seen, picks = set(), []
     for r in lst:
@@ -130,7 +178,7 @@ def targets(code, maxn=10):
         if len(out) >= maxn:
             break
         try:
-            c = json.loads(get(f"https://m.stock.naver.com/api/research/company/{rid}"))["researchContent"]
+            c = report(rid)
         except Exception:
             continue
         g = num(c.get("goalPrice"))
@@ -138,7 +186,20 @@ def targets(code, maxn=10):
             continue
         out.append([c.get("brokerName"), c.get("writeDate"), g, c.get("opinion") or "", num(c.get("priceAtWriteDate"))])
     out.sort(key=lambda x: x[1] or "", reverse=True)
-    return out
+    ago = (dt.datetime.now(KST) - dt.timedelta(days=90)).strftime("%Y-%m-%d")
+    ch = []
+    for b, date, g, *_ in out:
+        old = next((r["researchId"] for r in lst if r.get("brokerName") == b and (r.get("writeDate") or "9") <= ago), None)
+        if (date or "") <= ago or old is None:
+            continue
+        try:
+            g0 = num(report(old).get("goalPrice"))
+        except Exception:
+            continue
+        if g0 and 0.34 < g / g0 < 3:  # 액면분할·병합으로 단위가 달라진 것은 뺀다
+            ch.append((g / g0 - 1) * 100)
+    tc = [round(sum(ch) / len(ch), 1), sum(v > 0 for v in ch), sum(v < 0 for v in ch), sum(v == 0 for v in ch)] if ch else None
+    return out, tc
 
 
 def one(s, start, end, wstart):
@@ -159,10 +220,14 @@ def one(s, start, end, wstart):
     w = [r[:5] for r in w]
     if k.get("tp"):
         try:
-            k["tpl"] = targets(s["c"])
+            k["tpl"], k["tc"] = targets(s["c"])
         except Exception:
             pass
-    return s["c"], {"n": s["n"], "m": s["m"], "p": p, "k": k}, w
+    try:
+        fl, k["fr"] = flows(s["c"])
+    except Exception:
+        fl = []
+    return s["c"], {"n": s["n"], "m": s["m"], "p": p, "k": k, "fl": fl}, w
 
 
 def main():
@@ -236,7 +301,14 @@ def main():
     for sh, recs in shards.items():
         with open(f"{out}/data/s/{sh}.json", "w", encoding="utf-8") as f:
             json.dump(recs, f, ensure_ascii=False, separators=(",", ":"))
-    idx = {"asOf": now.strftime("%Y-%m-%d %H:%M"),
+    # 코스피·코스닥 지수 종가: 최근 1년 일별 d, 최근 5년 주별 w (시장 대비 강도 계산용)
+    mkt = {}
+    for m in ("KOSPI", "KOSDAQ"):
+        try:
+            mkt[m] = {"d": [[r[0], r[4]] for r in prices(m, start, end)], "w": [[r[0], r[4]] for r in prices(m, wstart, end, "week")]}
+        except Exception as e:
+            print("지수 실패", m, e, flush=True)
+    idx = {"asOf": now.strftime("%Y-%m-%d %H:%M"), "idx": mkt,
            "list": [[s["c"], s["n"], s["m"]] for s in stocks]}
     with open(f"{out}/data/index.json", "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))

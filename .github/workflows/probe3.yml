@@ -1,0 +1,24 @@
+name: probe3
+on:
+  push:
+    branches: [probe-kr]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: time python -u compare/update_kr.py site --limit 40
+      - run: |
+          python - <<'P'
+          import json,glob
+          i=json.load(open('site/data/index.json')); print({m:(len(v['d']),len(v['w']),v['d'][-2:],v['w'][-2:]) for m,v in i['idx'].items()})
+          for f in glob.glob('site/data/s/*.json'):
+              for c,r in json.load(open(f)).items():
+                  k=r['k']; print(c,r['n'],{x:k.get(x) for x in ('per','fper','peg','eg','egs','egAt','roe','fr','tc','ee')},len(r['fl']),r['fl'][-1:],r['p'][-1:],len(k.get('tpl') or []))
+          w=json.load(open('site/data/w/93.json'))['005930'][-3:]; print(w)
+          P
