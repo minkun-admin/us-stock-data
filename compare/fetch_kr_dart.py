@@ -292,7 +292,7 @@ def debt_of(cc, y, rc):
         rows = [r for r in api("fnlttSinglAcntAll.json", corp_code=cc, bsns_year=y, reprt_code=rc, fs_div=fs).get("list", []) if r.get("sj_div") == "BS"]
         if not rows:
             continue
-        debt = cash = minority = 0.0
+        debt = lease = other = cash = minority = 0.0
         seen_cash = False
         for r in rows:
             nm, v = re.sub(r"\s|\(.*?\)", "", r.get("account_nm") or ""), amount(r.get("thstrm_amount"))
@@ -306,8 +306,13 @@ def debt_of(cc, y, rc):
             elif nm in ("비지배지분", "비지배주주지분"):
                 minority += v
             elif DEBT.search(nm) and not re.search("할인|상환할증|자산|대여", nm):
-                debt += v
-        return debt + minority - cash if seen_cash else None
+                if "리스부채" in nm:
+                    lease += v
+                else:
+                    debt += v
+            elif re.match("(유동|비유동|단기|장기)?금융부채$", nm):  # 한국전력처럼 차입금을 '금융부채'로 묶어 적는 회사
+                other += v
+        return (debt or other) + lease + minority - cash if seen_cash else None
     return None
 
 
