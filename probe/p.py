@@ -1,23 +1,31 @@
 import json,re,sys,time,urllib.request as u
-H={"User-Agent":"Mozilla/5.0","Referer":"https://stock.naver.com/"}
-def g(url,t=8):
+from concurrent.futures import ThreadPoolExecutor
+H={"User-Agent":"Mozilla/5.0"}
+W="https://navercomp.wisereport.co.kr/v2/company/"
+def g(url,t=10):
     s=time.time()
     try: r=u.urlopen(u.Request(url,headers=H),timeout=t).read().decode("utf-8","replace")
     except Exception as e: r="ERR "+str(e)
     return r,round(time.time()-s,1)
+txt=lambda h:re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>"," ",h)))
 if sys.argv[1]=="a":
-    for c in ("005930","066970","298040"):
-        for p in (f"/api/securityService/stock/{c}/consensus",f"/api/stockSecurity/items/v2/domestic/{c}/consensus",f"/api/stockSecurity/finances/v1/domestic/{c}/menu-info",f"/domestic/stock/{c}/info/investment",f"/domestic/stock/{c}/info/consensus"):
-            r,t=g("https://stock.naver.com"+p); print("=====",p,t,len(r),"EBITDA" in r,re.findall(r"wisereport[^\"\\ ]*",r)[:4]); print(r[:3500] if p.startswith("/api") else r[:80],flush=True)
+    for c in ("005930","000660"):
+        for i in range(4):
+            r,t=g(W+f"c1050001.aspx?cmp_cd={c}")
+            if len(r)>5000: break
+            time.sleep(2)
+        T=txt(r); print("=====",c,len(r),t,T[:7000]); print(re.findall(r"url\s*:\s*[^\n]{0,200}|\.aspx[^\n]{0,120}",r)[:40])
 else:
-    W="https://navercomp.wisereport.co.kr/v2/company/"
-    ok=0
-    for c in ("005930","066970","298040","000660","035420","068270","042700","015760","105560","247540","005380","010120"):
-        r,t=g(W+f"cF4002.aspx?cmp_cd={c}&frq=0&rpt=5&finGubun=MAIN&frqTyp=0&cn=&encparam=",12)
-        try:
-            d=json.loads(r); y=[x.split("<")[0] for x in d["YYMM"][:6]]
-            for x in d["DATA"]:
-                if x["ACC_NM"] in ("EPS","EV/EBITDA","PER"): print(c,t,x["ACC_NM"],y,[x.get(f"DATA{i}") for i in range(1,7)],[x.get(f"DATAQ{i}") for i in range(1,7)])
-            if c=="005930": print([x["ACC_NM"] for x in d["DATA"]],{k:v for k,v in d.items() if k not in("DATA",)})
-        except Exception as e: print(c,t,"X",r[:120])
-        sys.stdout.flush(); time.sleep(1)
+    L=[s["itemCode"] for p in (1,8) for s in json.loads(g(f"https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page={p}&pageSize=30")[0])["stocks"]]
+    def job(c):
+        for i in range(3):
+            r,t=g(W+f"c1010001.aspx?cmp_cd={c}")
+            m=re.search(r'주요지표, (\d{4}/\d\d)\(실적\), (\d{4}/\d\d)?',r)
+            row=lambda n:[x.strip() for x in re.findall(r"<td[^>]*>(.*?)</td>",(re.search(r'scope="row">'+re.escape(n)+r"</th>(.*?)</tr>",r,re.S) or [0,""])[1],re.S)]
+            if len(r)>5000: return c,i,t,m and m.groups(),row("EV/EBITDA"),row("EBITDA")
+            time.sleep(1.5)
+        return c,i,t,"FAIL",r[:60],""
+    s=time.time()
+    with ThreadPoolExecutor(4) as ex:
+        for x in ex.map(job,L): print(*x,flush=True)
+    print("sec",time.time()-s)
