@@ -9,6 +9,9 @@ UA = {"User-Agent": "Mozilla/5.0"}
 DAYS = 1900  # 5년 + 여유
 DAILY = 268  # 최근 이만큼은 일별 그대로, 그 전은 주마다 마지막 거래일만 남겨 파일을 줄인다
 
+# 코넥스 시절 값이 지금과 가격 단위가 달라(2025-03-28 19,510 → 04-04 5,372) 코스닥 이전 상장 뒤만 쓴다
+START = {"448900": "2025-03-29"}  # 한국피아이엠
+
 
 def closes(code):
     end = datetime.date.today()
@@ -27,6 +30,7 @@ def closes(code):
     kst = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
     if rows and rows[-1][0] == kst.strftime("%Y-%m-%d") and kst.hour < 16:
         rows = rows[:-1]  # 장중 값 제외
+    rows = [r for r in rows if r[0] >= START.get(code, "")]
     old, new = rows[:-DAILY], rows[-DAILY:]
     wk = {}
     for d, c in old:
