@@ -478,7 +478,13 @@ function drawSeries() {
     seriesMap.set(s.c, ser);
   });
 }
+/* 기간을 바꾸면 오른쪽 숫자칸 너비가 달라져 마지막 봉 몇 개가 잘릴 수 있어서, 너비가 정해진 뒤 한 번 더 맞춘다 */
+let fitRaf = 0;
 function applyPeriod() {
+  fitPeriod(); cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(() => { fitRaf = requestAnimationFrame(fitPeriod); });
+}
+function fitPeriod() {
   if (!chart || !sel.length) return;
   const ends = sel.map(s => bars(s.c).at(-1)?.[0]).filter(Boolean).sort();
   if (!ends.length) return;
@@ -566,6 +572,7 @@ function drawSubs() {
   });
   mark(A, 0, mute, '시장'); mark(B, 70, cssColor('--up'), '과열'); mark(B, 30, cssColor('--dn'), '과매도');
   [A, B].forEach(o => o.c.timeScale().fitContent());
+  requestAnimationFrame(() => requestAnimationFrame(() => [A, B].forEach(o => o.c.timeScale().fitContent())));
   subLegend('rschart'); subLegend('rsichart');
 }
 
