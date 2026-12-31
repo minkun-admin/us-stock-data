@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tickers.json, fetch.py, flow.py, kr_flow.json, regime.py, kr_regime.json, industry.py, industry_map.json, .github/workflows/update.yml]
+    paths: [tickers.json, fetch.py, flow.py, kr_flow.json, regime.py, kr_regime.json, fear.py, industry.py, industry_map.json, .github/workflows/update.yml]
 
 permissions:
   contents: write
@@ -33,6 +33,13 @@ jobs:
       - name: 시장 상태(레짐) 계산
         continue-on-error: true
         run: python regime.py
+      - name: 공포·탐욕 지수, 풋콜레이쇼 계산
+        continue-on-error: true
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          pip install -q yfinance==1.8.0
+          python -u fear.py
       - name: 산업 지도 주가 받기
         continue-on-error: true
         run: python industry.py
