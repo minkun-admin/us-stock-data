@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: {m: [nav, wis, fg, yf]}
+      matrix: {m: [a, b]}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
