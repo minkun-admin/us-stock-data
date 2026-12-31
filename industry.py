@@ -1,4 +1,4 @@
-"""산업 지도: industry_map.json(산업·단계·종목)에 네이버 증권 일별 종가(최근 약 6개월)를 붙여 data/industry.json 으로 저장한다.
+"""산업 지도: industry_map.json(산업·단계·종목)에 네이버 증권 종가(최근 5년: 최근 약 1년은 일별, 그 전은 주별)를 붙여 data/industry.json 으로 저장한다.
 
 한 줄 = 한 산업의 한 종목
 {ind, indName, indDesc, stages:[[단계 이름, 설명, (선택) 묶음 이름], ...], stage(1부터), code, name, product, px:[[날짜, 종가], ...]}
@@ -6,7 +6,8 @@
 import concurrent.futures as cf, datetime, json, re, time, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0"}
-DAYS = 400
+DAYS = 1900  # 5년 + 여유
+DAILY = 268  # 최근 이만큼은 일별 그대로, 그 전은 주마다 마지막 거래일만 남겨 파일을 줄인다
 
 
 def closes(code):
@@ -26,7 +27,11 @@ def closes(code):
     kst = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
     if rows and rows[-1][0] == kst.strftime("%Y-%m-%d") and kst.hour < 16:
         rows = rows[:-1]  # 장중 값 제외
-    return [[d, c] for d, c in rows]
+    old, new = rows[:-DAILY], rows[-DAILY:]
+    wk = {}
+    for d, c in old:
+        wk[datetime.date.fromisoformat(d).isocalendar()[:2]] = (d, c)
+    return [[d, c] for d, c in list(wk.values()) + new]
 
 
 m = json.load(open("industry_map.json", encoding="utf-8"))
