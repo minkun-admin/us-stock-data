@@ -1,0 +1,19 @@
+{
+ "bio:2m": [
+  "chest X-ray radiograph normal",
+  "chest radiograph PA",
+  "computed tomography scanner hospital",
+  "radiologist workstation monitor"
+ ],
+ "bio:3m": [
+  "protein ligand docking",
+  "AlphaFold protein structure",
+  "molecular docking drug protein",
+  "drug molecule 3D model protein binding"
+ ],
+ "bio:4m": [
+  "intestinal organoid",
+  "brain organoid",
+  "organoid culture fluorescence"
+ ]
+}
