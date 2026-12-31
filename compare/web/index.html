@@ -222,7 +222,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foot b{color:var(--ink)}
 </style>
 <footer class="band foot">
-  <div data-src="us" hidden><p><b>출처</b> 미국 주식: 야후 파이낸스(S&P500 + 나스닥100 + NYSE 대형주). 매일 아침(한국시간) 전날 미국 장 마감 값으로 갱신돼요. 금액은 달러, 매출·영업이익은 최근 4개 분기 합계, 부채비율 = 부채총계 ÷ 자본총계, 하루 거래대금은 종가 × 거래량으로 어림한 값이에요. 애널리스트별 목표가는 회사마다 최근 1년 안의 가장 최근 의견이에요.</p>
+  <div data-src="us" hidden><p><b>출처</b> 미국 주식: 야후 파이낸스(S&P500 + 나스닥100 + 시가총액 100억 달러 이상 + 인기 종목). 매일 아침(한국시간) 전날 미국 장 마감 값으로 갱신돼요. 금액은 달러, 매출·영업이익은 최근 4개 분기 합계, 부채비율 = 부채총계 ÷ 자본총계, 하루 거래대금은 종가 × 거래량으로 어림한 값이에요. 애널리스트별 목표가는 회사마다 최근 1년 안의 가장 최근 의견이에요.</p>
   <p><b>PEG</b> = 추정 PER ÷ 다음 해 예상 이익 증가율 · <b>시장 대비</b> = 종목 등락률 − S&P500 등락률 · 은행·보험은 EV/EBITDA를 쓰지 않아 ‘—’. 투자 판단의 참고용이에요.</p></div>
   <div data-src="kr">
   <p><b>출처</b> 시세·PER·PBR·배당·컨센서스: 네이버증권(컨센서스는 에프앤가이드 집계). 매출·영업이익은 최근 4개 분기 실적을 더한 값이고, <b>PSR</b>과 <b>영업이익률</b>은 이 페이지가 직접 계산했어요 (PSR = 시가총액 ÷ 최근 4분기 매출).</p>
@@ -687,7 +687,7 @@ $('#q').addEventListener('input', showSug);
 $('#q').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') { e.preventDefault(); moveSug(1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); moveSug(-1); }
-  else if (e.key === 'Enter') { e.preventDefault(); if (!sugItems.length) showSug(); if (sugItems[active]) add(sugItems[active][0]); else if ($('#q').value.trim()) say('찾는 종목이 없어요. 이름이나 6자리 코드를 확인해 주세요.'); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (!sugItems.length) showSug(); if (sugItems[active]) add(sugItems[active][0]); else if ($('#q').value.trim()) say(US() ? '찾는 종목이 없어요. 미국은 시가총액 100억 달러 이상과 인기 종목만 있어요.' : '찾는 종목이 없어요. 이름이나 6자리 코드를 확인해 주세요.'); }
   else if (e.key === 'Escape') closeSug();
 });
 $('#sug').addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); add(li.dataset.c); } });

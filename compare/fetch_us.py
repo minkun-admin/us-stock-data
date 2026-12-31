@@ -1,6 +1,6 @@
 """종목 비교 차트(미국 탭)용 데이터 수집기.
 
-S&P500 + 나스닥100 + NYSE 대형주(시가총액 100억 달러 이상, 외국 기업 ADR 포함) 종목의
+S&P500 + 나스닥100 + NYSE·나스닥 대형주(시가총액 100억 달러 이상, 외국 기업 ADR 포함) + 인기 종목(kr_names.json) 의
 시세·지표·애널리스트 목표가를 야후 파이낸스(yfinance)에서 받아 compare/us/ 아래에 저장한다.
 비교 차트 페이지가 이 파일들을 그대로 읽는다.
 외국 기업(재무제표 통화가 달러가 아닌 곳)의 매출·영업이익은 최근 환율로 달러로 바꿔 저장한다.
@@ -111,6 +111,16 @@ def universe():
             NASDAQ_ADDED.add(t)
             added += 1
     log("나스닥 대형주 추가", added, "(나스닥 대형주 전체", len(bign), ")")
+    # 한글 이름표(kr_names.json)에 있는 종목은 시가총액이 작아도 항상 넣는다(예: 듀오링고)
+    try:
+        names = json.load(open(os.path.join(HERE, "kr_names.json"), encoding="utf-8"))
+    except Exception:
+        names = {}
+    for t in names:
+        if t not in uni:
+            uni[t] = names[t]
+            POPULAR.add(t)
+    log("인기 종목 추가", len(POPULAR), sorted(POPULAR))
     return uni
 
 
@@ -119,6 +129,7 @@ NYSE_MIN = 10e9   # 새로 넣는 기준: 100억 달러
 NYSE_KEEP = 9e9   # 이미 들어 있던 종목은 90억 달러 밑으로 내려가야 뺀다(경계에서 매일 들락날락하지 않게)
 SKIP_NAME = re.compile(r"preferred|warrant|\bunits?\b|\brights?\b|\bnotes\b|debenture|\bzones\b|\d%|\betf\b|\bfund\b|\btrust etf\b", re.I)
 NYSE_ADDED = set()  # S&P500·나스닥100에는 없고 NYSE 대형주로만 들어온 종목
+POPULAR = set()  # 크기 기준에는 못 미치지만 한글 이름표에 있어서 넣은 종목
 NASDAQ_ADDED = set()  # 같은 방식으로 나스닥 대형주로만 들어온 종목
 
 
@@ -529,6 +540,12 @@ def main():
                           ensure_ascii=False, indent=0, sort_keys=True)
             except Exception:
                 pass
+    # 인수·상장폐지로 거래가 끝난 종목은 옛날 시세만 온다: 마지막 거래일이 2주 넘게 지났으면 뺀다
+    limit = (dt.date.today() - dt.timedelta(days=14)).strftime("%Y%m%d")
+    ended = [tk for tk in tickers if tk in POPULAR and results[tk][0] and (not results[tk][0][0].get("p") or results[tk][0][0]["p"][-1][0] < limit)]
+    if ended:
+        log("거래가 끝난 종목이라 뺌:", ended)
+        tickers = [tk for tk in tickers if tk not in ended]
     S, W, fails, done = {}, {}, [], 0
     for tk in tickers:
         res, err = results[tk]
