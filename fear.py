@@ -6,13 +6,13 @@ CNN 공포·탐욕 지수는 자동 접속을 막아 두어서 쓰지 않는다.
   mom  지수가 125일 평균보다 얼마나 위인지
   hl   52주 신고가 종목 비율 − 신저가 종목 비율 (5일 평균)
   brd  오른 종목 거래대금 − 내린 종목 거래대금 비율 (10일 합)
-  vol  변동성이 50일 평균보다 얼마나 큰지 (미국 VIX, 국내는 20일 실제 변동성) → 클수록 공포
+  vol  변동성이 50일 평균보다 얼마나 큰지 (미국 VIX, 코스피 VKOSPI, 코스닥은 20일 실제 변동성) → 클수록 공포
   safe 20일 수익률: 주식 − 국채 ETF
   pc   풋콜레이쇼 5일 평균 → 클수록 공포
   junk 20일 수익률: 위험한 회사채(HYG) − 튼튼한 회사채(LQD), 미국만
 
 풋콜레이쇼: 미국 = CBOE 공식 일별 통계, 국내 = 공공데이터포털 금융위원회_파생상품시세정보(GitHub Secret 'DATA_GO_KR_KEY' 있을 때만)
-출력: data/fear.json [{mkt, date, s, 재료별 점수, pcr 그날 풋콜, pc5 5일 평균, pce 미국 개별주식}], data/fear_status.json, 캐시 data/fear_pc.json
+출력: data/fear.json [{mkt, date, s, 재료별 점수, pcr 그날 풋콜, pc5 5일 평균, pce 미국 개별주식, vx 변동성 값}], data/fear_status.json, 캐시 data/fear_pc.json
 """
 import datetime as dt, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -84,7 +84,7 @@ def build(idx, close, value, vol, bond, pc=None, junk=None):
     ch = close.diff()
     up, dn = value.where(ch > 0).sum(axis=1), value.where(ch < 0).sum(axis=1)
     d["r_brd"] = (up.rolling(10).sum() - dn.rolling(10).sum()) / (up.rolling(10).sum() + dn.rolling(10).sum()) * 100
-    vol = vol.reindex(days).ffill()
+    vol = vol.reindex(days).ffill(limit=5)
     d["r_vol"] = vol
     b = bond.reindex(days).ffill()
     d["r_safe"] = (idx.pct_change(20) - b.pct_change(20)) * 100
@@ -148,6 +148,12 @@ def korea(pcs):
             idx = series(mkt)
             close, value = frame(top_codes(mkt, n))
             vol = idx.pct_change().rolling(20).std() * np.sqrt(252) * 100
+            if mkt == "KOSPI":
+                try:
+                    v = vkospi()
+                    vol = vol if v is None else v
+                except Exception as e:
+                    errors.append(f"VKOSPI: {e}")
             out[mkt] = build(idx, close, value, vol, bond, pcs.get(mkt))
         except Exception as e:
             errors.append(f"{mkt}: {e}")
@@ -238,12 +244,12 @@ def main():
         if d is None or not len(d):
             rows += [r for r in old if r["mkt"] == mkt]  # 못 받으면 이전 값 유지
             continue
-        cols = ["s", "mom", "hl", "brd", "vol", "safe", "pc", "junk", "pcr", "pc5", "pce"]
+        cols = ["s", "mom", "hl", "brd", "vol", "safe", "pc", "junk", "r_vol", "pcr", "pc5", "pce"]
         for date, r in d.iterrows():
             o = {"mkt": mkt, "date": date}
             for c in cols:
                 v = r.get(c)
-                o[c] = None if v is None or pd.isna(v) else round(float(v), 2 if c in ("pcr", "pc5", "pce") else 1)
+                o["vx" if c == "r_vol" else c] = None if v is None or pd.isna(v) else round(float(v), 2 if c in ("pcr", "pc5", "pce") else 1)
             rows.append(o)
         log(mkt, len(d), rows[-1])
     if not rows:
@@ -255,87 +261,87 @@ def main():
 
 
 # ---------- 국내 풋콜레이쇼 (공공데이터포털) ----------
-# 공식 안내 페이지의 주소는 ..._V3. 기능 이름은 열쇠가 있어야 확인되어, 앞에서부터 시도해 되는 것을 쓴다.
-KR_URLS = ["https://apis.data.go.kr/1160100/GetDerivativeProductInfoService_V3/getOptionsPriceInfo_V3",
-           "https://apis.data.go.kr/1160100/GetDerivativeProductInfoService_V3/getOptionsPriceInfo",
-           "https://apis.data.go.kr/1160100/service/GetDerivativeProductInfoService/getOptionsPriceInfo"]
-KR_FILL = 250  # 한 번 실행에 새로 채우는 최대 날 수(처음 한두 번만 오래 걸린다)
+KR_API = "https://apis.data.go.kr/1160100/"
+KR_FILL = 260  # 한 번 실행에 새로 채우는 최대 날 수(처음 두 번만 오래 걸린다)
+KR_MIN = 500   # 하루 거래량(계약)이 이보다 적으면 비율이 튀어서 쓰지 않는다
 
 
-def kr_items(url, key, day):
-    """그날 옵션 종목 전체. 쉬는 날은 빈 목록."""
-    out, page = [], 1
-    while True:
-        q = urllib.parse.urlencode({"serviceKey": key, "resultType": "json", "numOfRows": 10000, "pageNo": page, "basDt": day.replace("-", "")})
-        t = urllib.request.urlopen(urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "stock-data-bot/1.0"}), timeout=60).read().decode("utf-8")
+def kr_key():
+    return urllib.parse.unquote(os.environ.get("DATA_GO_KR_KEY", "").strip())
+
+
+def kr_get(path, rows=10000, **p):
+    """공공데이터포털에서 전체 줄을 받는다. 덜 받았으면 오류(반쪽 자료로 계산하지 않는다)."""
+    key, err = kr_key(), None
+    q = urllib.parse.urlencode({"serviceKey": key, "resultType": "json", "numOfRows": rows, "pageNo": 1, **p})
+    for k in range(4):
         try:
+            t = urllib.request.urlopen(urllib.request.Request(f"{KR_API}{path}?{q}", headers={"User-Agent": "stock-data-bot/1.0"}), timeout=60).read().decode("utf-8")
             r = json.loads(t)["response"]
-        except (ValueError, KeyError):
-            m = re.search(r"<(?:returnAuthMsg|resultMsg|errMsg)>([^<]+)", t)
-            raise RuntimeError("공공데이터포털 응답 오류: " + (m.group(1) if m else "알 수 없는 형식"))
-        if r["header"]["resultCode"] != "00":
-            raise RuntimeError("공공데이터포털: " + str(r["header"].get("resultMsg")))
-        it = ((r["body"].get("items") or {}) or {}).get("item") or []
-        out += it if isinstance(it, list) else [it]
-        if len(out) >= int(r["body"].get("totalCount") or 0) or not it:
-            return out
-        page += 1
+            if r["header"]["resultCode"] != "00":
+                raise RuntimeError(str(r["header"].get("resultMsg")))
+            it = (r["body"].get("items") or {}).get("item") or []
+            it = it if isinstance(it, list) else [it]
+            n = int(r["body"].get("totalCount") or 0)
+            if len(it) < n:
+                raise RuntimeError(f"{n}줄 중 {len(it)}줄만 받음")
+            return it
+        except urllib.error.HTTPError as e:
+            m = re.search(r'returnAuthMsg"?\s*[:>]\s*"?([^"<]+)', e.read().decode("utf-8", "replace"))
+            err = f"HTTP {e.code} {m.group(1) if m else ''}"
+        except Exception as e:
+            err = f"{type(e).__name__}: {e}"
+        time.sleep(2 * (k + 1))
+    raise RuntimeError(err.replace(key, "***"))
 
 
 def kr_day(items):
-    """거래량을 더해 코스피200(위클리 포함)·코스닥150 옵션의 풋 ÷ 콜"""
-    v = {}
+    """거래량을 더해 풋 ÷ 콜. 미니코스피200은 크기가 5분의 1이라 그만큼만 센다."""
+    v = {"C": 0.0, "P": 0.0}
     for x in items:
-        n = re.sub(r"\s+", " ", str(x.get("itmsNm") or "")).strip()
-        u = n.replace(" ", "").upper()
-        mkt = "KOSPI" if u.startswith(("코스피200", "코스피위클리", "KOSPI200", "미니코스피")) else "KOSDAQ" if u.startswith(("코스닥150", "코스닥위클리", "KOSDAQ150")) else None
-        side = re.search(r"(?:^|\s)([CP])(?:\s|$)", n)
-        side = side.group(1) if side else {"KR42": "C", "KR43": "P"}.get(str(x.get("isinCd") or "")[:4])
-        if mkt and side:
-            v[mkt, side] = v.get((mkt, side), 0) + float(x["trqu"]) * (0.2 if u.startswith("미니") else 1)  # 미니는 크기가 5분의 1
-    return {m: round(v[m, "P"] / v[m, "C"], 4) for m in ("KOSPI", "KOSDAQ") if v.get((m, "C")) and v.get((m, "P")) is not None}
+        n = str(x.get("itmsNm") or "")
+        m = re.search(r"\s([CP])\s", n)
+        side = m.group(1) if m else {"KR42": "C", "KR43": "P", "KR4B": "C", "KR4C": "P"}.get(str(x.get("isinCd") or "")[:4])
+        if side:
+            v[side] += float(x["trqu"]) * (0.2 if n.startswith("미니") else 1)
+    return round(v["P"] / v["C"], 4) if v["C"] and v["C"] + v["P"] >= KR_MIN else None
 
 
 def kr_putcall(cache):
     have = cache.setdefault("KR", {})
-    key = urllib.parse.unquote(os.environ.get("DATA_GO_KR_KEY", "").strip())
-    if key:
+    if kr_key():
         days = [d.strftime("%Y-%m-%d") for d in pd.bdate_range(end=dt.date.today(), periods=LOOK + SHOW)]
-        todo = [d for d in reversed(days) if d not in have][:KR_FILL]
-        first, url = None, None
-        for u in KR_URLS if todo else []:  # 되는 주소 찾기
+        todo, bad = [d for d in reversed(days) if d not in have][:KR_FILL], []
+
+        def one(d):
             try:
-                kr_items(u, key, todo[min(3, len(todo) - 1)])
-                url = u
-                break
+                r = [kr_get("GetDerivativeProductInfoService_V3/getOptionsPriceInfo_V3", basDt=d.replace("-", ""), likeItmsNm=n) for n in ("코스피", "코스닥")]
+                return d, r, None
             except Exception as e:
-                first = f"{first + ' / ' if first else ''}{u.rsplit('/', 1)[1]} {type(e).__name__}: {e}".replace(key, "***")
-        if url:
-            first = None
-            log("국내 풋콜 주소", url.rsplit("/", 1)[1])
-        else:
-            todo = []
-        with ThreadPoolExecutor(3) as ex:
-            def one(d):
-                try:
-                    return d, kr_items(url, key, d), None
-                except Exception as e:
-                    return d, None, f"{type(e).__name__}: {e}".replace(key, "***")
-            for d, it, err in ex.map(one, todo):
+                return d, None, str(e)
+
+        with ThreadPoolExecutor(4) as ex:
+            for d, r, err in ex.map(one, todo):
                 if err:
-                    first = first or f"{d} {err}"
-                elif it:
-                    r = kr_day(it)
-                    if r:
-                        have[d] = r
-                    else:
-                        first = first or f"{d} 옵션 {len(it)}건을 콜·풋으로 나누지 못함. 예: {it[0]}"
-                elif (dt.date.today() - dt.date.fromisoformat(d)).days > 5:
-                    have[d] = None  # 휴장일
-        if first:
-            errors.append("국내 풋콜: " + first)
-        log("국내 풋콜", sum(1 for v in have.values() if v), "일", [(d, have[d]) for d in sorted(have)[-3:]])
-    return {m: pd.Series({d: v[m] for d, v in sorted(have.items()) if v and m in v}, dtype=float) for m in ("KOSPI", "KOSDAQ")}
+                    bad.append(f"{d} {err}")
+                elif r[0]:
+                    have[d] = [kr_day(r[0]), kr_day(r[1])]
+                elif (dt.date.today() - dt.date.fromisoformat(d)).days > 7:
+                    have[d] = None  # 휴장일(최근 날은 아직 안 올라온 것일 수 있어 다시 물어본다)
+        if len(bad) > 5 or (bad and len(bad) == len(todo)):
+            errors.append(f"국내 풋콜 {len(bad)}일 못 받음, 예: {bad[0]}")
+        log("국내 풋콜", sum(1 for v in have.values() if v), "일, 못 받음", len(bad), bad[:2], [(d, have[d]) for d in sorted(have)[-3:]])
+    return {m: pd.Series({d: v[i] for d, v in sorted(have.items()) if v and v[i] is not None}, dtype=float) for i, m in enumerate(("KOSPI", "KOSDAQ"))}
+
+
+def vkospi():
+    """VKOSPI(코스피200 변동성지수). 열쇠가 없으면 None → 실제 변동성으로 대신한다."""
+    if not kr_key():
+        return None
+    it = kr_get("GetMarketIndexInfoService_V3/getDerivationProductMarketIndex_V3", rows=5000, idxNm="코스피 200 변동성지수")
+    s = pd.Series({f"{x['basDt'][:4]}-{x['basDt'][4:6]}-{x['basDt'][6:]}": float(x["clpr"]) for x in it}).sort_index()
+    log("VKOSPI", len(s), s.tail(2).to_dict())
+    return s if len(s) > 400 else None
 
 
 if __name__ == "__main__":
