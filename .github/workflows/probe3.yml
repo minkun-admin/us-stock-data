@@ -7,11 +7,9 @@ permissions:
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -q yfinance==1.8.0
-      - run: time python -u fear.py && tail -c 700 data/fear.json && ls -la data/fear* && cat data/fear_status.json
-      - run: python -c "import gzip,base64;b=base64.b64encode(gzip.compress(open('data/fear.json','rb').read(),9)).decode();[print('Z'+b[i:i+8000]) for i in range(0,len(b),8000)]"
+      - run: python3 -u probe_dg.py
+        env:
+          K: ${{ secrets.DATA_GO_KR_KEY }}
