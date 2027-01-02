@@ -8,17 +8,31 @@ def call(u,**p):
     except urllib.error.HTTPError as e: t=f"HTTP {e.code} "+e.read().decode("utf-8","replace")
     except Exception as e: t=type(e).__name__+" "+str(e)
     return t.replace(K,"***").replace(raw,"***").replace(urllib.parse.quote(K,safe=""),"***")
-J=dict(resultType="json",numOfRows=3,pageNo=1)
-T=[]
-for s in ["GetDerivativeProductInfoService_V3","service/GetDerivativeProductInfoService"]:
-    for o in ["getOptionsPriceInfo_V3","getOptionsPriceInfo"]: T.append((s,o,dict(J,basDt="20261229")))
-for s in ["GetMarketIndexInfoService_V3","service/GetMarketIndexInfoService"]:
-    for o in ["getDerivationProductMarketIndex_V3","getDerivationProductMarketIndex"]: T.append((s,o,dict(J,basDt="20261229",numOfRows=40)))
-for s in ["GetKofiaStatisticsInfoService_V3","service/GetKofiaStatisticsInfoService","GetKofiaStatisticsInfoService"]:
-    for o in ["getGrantingOfCreditBalanceInfo","getSecuritiesMarketTotalCapitalInfo"]:
-        T.append((s,o,J)); T.append((s,o+"_V3",J))
-def one(t):
-    return t,call(B+t[0]+"/"+t[1],**t[2])
-with ThreadPoolExecutor(5) as ex:
-    for t,r in ex.map(one,T): print("##",t[0],t[1],len(r),re.sub(r"\s+"," ",r)[:1500])
-print("## 관세청",call("https://apis.data.go.kr/1220000/Itemtrade/getItemtradeList",strtYymm="202609",endYymm="202611",hsSgn="854232")[:1200])
+
+import time,collections
+O=B+"GetDerivativeProductInfoService_V3/getOptionsPriceInfo_V3"; X=B+"GetMarketIndexInfoService_V3/getDerivationProductMarketIndex_V3"
+def items(u,**p):
+    t0=time.time(); t=call(u,resultType="json",**p)
+    try: b=json.loads(t)["response"]["body"]; it=(b.get("items") or {}).get("item") or []
+    except Exception: print("ERR",t[:300]); return 0,[],time.time()-t0
+    return b["totalCount"],it,time.time()-t0
+def day(d):
+    out=[];pg=1
+    while True:
+        n,it,s=items(O,basDt=d,numOfRows=10000,pageNo=pg); out+=it; print("##",d,"쪽",pg,"전체",n,"받음",len(it),round(s,1),"초")
+        if not it or len(out)>=n: return d,out
+        pg+=1
+with ThreadPoolExecutor(3) as ex: R=dict(ex.map(day,["20261229","20261230","20241210"]))
+for d,o in R.items():
+    c=collections.defaultdict(lambda:[0,0,0,0,""])
+    for x in o:
+        m=re.search(r"\s([CP])\s",x["itmsNm"]); k="CP".find(m.group(1)) if m else 2
+        q=c[x["prdCtg"]]; q[k]+=float(x["trqu"]); q[3]+=1; q[4]=q[4] or x["itmsNm"]+" "+x["isinCd"]
+    print("##",d); [print("##  ",k,v) for k,v in sorted(c.items()) if "코스" in k or "옵션" in k and v[3]>800]
+    n=collections.Counter(re.sub(r"\s[CP]\s.*","",x["itmsNm"]) for x in o if "코스" in x["prdCtg"]); print("## 이름",dict(n))
+n,it,s=items(X,basDt="20261230",numOfRows=1000,pageNo=1); print("## 변동성",[(x["idxNm"],x["clpr"]) for x in it if "변동성" in x["idxNm"] or "VK" in x["idxNm"].upper()],s)
+n,it,s=items(X,idxNm="코스피 200 변동성지수",numOfRows=1500,pageNo=1); print("## VKOSPI",n,len(it),round(s,1),it[:2],it[-1:])
+for h in ["260101","20261231"]: pass
+n,it,s=items(O,basDt="20261231",numOfRows=1,pageNo=1); print("## 12/31",n)
+n,it,s=items(O,basDt="20261229",prdCtg="파생 옵션 코스피200",numOfRows=1,pageNo=1); print("## prdCtg 거르기",n)
+n,it,s=items(O,basDt="20261229",likeItmsNm="코스닥150",numOfRows=1,pageNo=1); print("## 이름 거르기",n,it)
