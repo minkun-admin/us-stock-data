@@ -10,6 +10,6 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u probe_dg.py
+      - run: pip install -q pandas numpy && python3 -u probe_dg.py
         env:
-          K: ${{ secrets.DATA_GO_KR_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
