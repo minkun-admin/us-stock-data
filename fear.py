@@ -262,7 +262,8 @@ def main():
 
 # ---------- 국내 풋콜레이쇼 (공공데이터포털) ----------
 KR_API = "https://apis.data.go.kr/1160100/"
-KR_FILL = 260  # 한 번 실행에 새로 채우는 최대 날 수(처음 두 번만 오래 걸린다)
+KR_FILL = 260  # 한 번 실행에 새로 채우는 최대 날 수
+KR_SEC = 720  # 옛날 값 채우기에 쓰는 최대 시간(초). 서버가 느리면 여기서 멈추고 다음 실행이 이어서 받는다
 KR_MIN = 500   # 하루 거래량(계약)이 이보다 적으면 비율이 튀어서 쓰지 않는다
 
 
@@ -313,7 +314,11 @@ def kr_putcall(cache):
         days = [d.strftime("%Y-%m-%d") for d in pd.bdate_range(end=dt.date.today(), periods=LOOK + SHOW)]
         todo, bad = [d for d in reversed(days) if d not in have][:KR_FILL], []
 
+        end = time.time() + KR_SEC
+
         def one(d):
+            if time.time() > end:
+                return d, None, None
             try:
                 r = [kr_get("GetDerivativeProductInfoService_V3/getOptionsPriceInfo_V3", basDt=d.replace("-", ""), likeItmsNm=n) for n in ("코스피", "코스닥")]
                 return d, r, None
@@ -324,6 +329,8 @@ def kr_putcall(cache):
             for d, r, err in ex.map(one, todo):
                 if err:
                     bad.append(f"{d} {err}")
+                elif r is None:
+                    continue  # 시간이 다 됨
                 elif r[0]:
                     have[d] = [kr_day(r[0]), kr_day(r[1])]
                 elif (dt.date.today() - dt.date.fromisoformat(d)).days > 7:

@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # 앞 실행이 끝나길 기다렸다가 도는 경우에도 방금 저장된 데이터에서 이어서 하게
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
